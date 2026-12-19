@@ -53,7 +53,22 @@ export function LanguageProvider({
   const stored = useSyncExternalStore(subscribeLanguage, getLanguage, getServerLanguage);
   const router = useRouter();
   const pathname = usePathname();
-  const lang = forcedLang ?? stored;
+
+  // 优先级：显式 forcedLang → URL 前缀 → localStorage/浏览器语言
+  //
+  // 中间这层「URL 前缀」是必须的，原因在于 Provider 有两层：
+  //   app/layout.tsx          <LanguageProvider>        ← 无 forcedLang，Navbar/BottomNav 在这层
+  //   app/[lang]/layout.tsx     <LanguageProvider forcedLang>  ← 只包住页面内容
+  // forcedLang 只到得了内层，导航在外层，服务端渲染时 getServerLanguage()
+  // 直接返回 'en' —— 结果 /ms/products 的首屏 HTML 里底栏是 "Products / Create"，
+  // 要等 hydration 之后才跳成 "Produk / Cipta"。
+  //
+  // 影响不只是闪一下：Google 抓到的是英文导航，会干扰它对 /ms/* 和 /zh/*
+  // 的语言判断，而那正是做多语言路由想要的 SEO 收益。
+  //
+  // usePathname() 在 App Router 里服务端渲染客户端组件时就能拿到正确路径，
+  // 所以这一行同时修好了服务端和客户端，不需要改任何 layout。
+  const lang = forcedLang ?? pathLocale(pathname) ?? stored;
 
   // 用户直接打开 /ms/... 时，把该语言同步进 localStorage，
   // 这样他之后点到无前缀页面也还是马来文，体验连贯。
