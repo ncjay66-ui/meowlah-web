@@ -111,6 +111,8 @@ const T: Record<string, Record<Lang, string>> = {
   'nav.products':   { en: 'Products', zh: '产品',   bm: 'Produk'   },
   'nav.cats':       { en: 'Cats',     zh: '猫咪',   bm: 'Kucing'   },
   'nav.me':         { en: 'Me',       zh: '我',     bm: 'Saya'     },
+  // 和 community.html 的 create_cta 取同一组译文，两边底栏文字必须一致
+  'nav.create':     { en: 'Create',   zh: '发布',   bm: 'Kongsi'   },
   // Category tabs
   'cat.all':          { en: 'All',          zh: '全部', bm: 'Semua'           },
   'cat.wet':          { en: 'Wet Food',     zh: '湿粮', bm: 'Makanan Basah'   },
