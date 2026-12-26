@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { ApiNotFoundError, getProduct, type ProductDetail } from './api';
-import { catalogueProducts, hasRejectedImage, labelSourceId } from './catalogue';
+import { catalogueProducts, labelSourceId, reviewedImage } from './catalogue';
 import { malaysiaProducts } from './malaysia';
 import { withCheckedPrice } from './prices';
 
@@ -32,6 +32,7 @@ export const loadProduct = cache(async (id: string): Promise<ProductDetail> => {
   }
   // summary 可能带着空的 score / nutrition（精选资料如此），不能盖掉刚读到的
   if (summary) product = { ...product, ...summary, nutrition: product.nutrition, score: product.score, prices: product.prices };
-  if (hasRejectedImage(id)) product = { ...product, image_url: null };
+  const image = reviewedImage(id);
+  if (!curated && image !== undefined) product = { ...product, image_url: image };
   return withCheckedPrice(product);
 });

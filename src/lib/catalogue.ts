@@ -8,8 +8,8 @@ import { hasPublishedScore, merchantLink } from './shopping';
 export const isCatSupply = (p: Product) => ['toys','litter','litter_box','scratchers','carrier'].includes(p.category);
 const hasAffiliateOffer = (p: Product) => !!(merchantLink(p, 'shopee')?.affiliate || merchantLink(p, 'lazada')?.affiliate);
 const libraryById = new Map((library as Product[]).map(p => [p.id, p]));
-/** 目录里 image_url 为 null = 人工看过、原图和产品对不上。详情页不能再退回数据库里的旧图。 */
-export const hasRejectedImage = (id: string) => libraryById.has(id) && !libraryById.get(id)!.image_url;
+/** 目录里核对过的图。null = 原图和产品对不上；undefined = 目录没有这款。详情页一律以此为准，不用数据库里的旧图。 */
+export const reviewedImage = (id: string) => libraryById.get(id)?.image_url;
 /** 精选商品的标签资料来自数据库里的哪个产品：同一配方、不同包装的共用一份标签（same_label_as）。 */
 export function labelSourceId(p: MalaysiaProduct): string | null {
   return p.same_label_as ?? (/^[0-9a-f-]{36}$/.test(p.id) ? p.id : null);
