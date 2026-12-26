@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { Product } from './api';
 import { LANG_TO_PREFIX, HREFLANG, OG_LOCALE, type Lang } from './locale';
 import { halalStatus, marketReview, type HalalStatus } from './malaysia';
+import { priceSource } from './prices';
 import { hasPublishedScore } from './shopping';
 
 export const SITE = 'https://www.meowlah.com';
@@ -266,7 +267,9 @@ export function buildProductJsonLd(p: Product, lang: Lang = 'en') {
   if (p.weight_g) data.weight = { '@type': 'QuantitativeValue', value: p.weight_g, unitCode: 'GRM' };
   if (p.country_origin) data.countryOfOrigin = p.country_origin;
 
-  if (p.price_myr != null) {
+  // 价格来自我们没有购买链接的商店时只作参考，不能声明成这里买得到的报价
+  const checkedAt = priceSource(p.id);
+  if (p.price_myr != null && (!checkedAt || checkedAt.source === 'Lazada')) {
     data.offers = {
       '@type': 'Offer',
       price: p.price_myr.toFixed(2),

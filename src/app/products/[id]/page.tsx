@@ -8,6 +8,7 @@ import { catalogueProducts, isCatSupply } from '@/lib/catalogue';
 import CatSupplyDetail from '@/components/CatSupplyDetail';
 import ProductDetailView from '@/components/ProductDetailView';
 import BackButton from '@/components/BackButton';
+import { withCheckedPrice } from '@/lib/prices';
 import { buildProductMetadata, buildProductJsonLd } from '@/lib/seo';
 
 /**
@@ -24,7 +25,7 @@ const loadProduct = cache(async (id: string) => {
       return { ...summary, nutrition: null, score: null, prices: [], halal_cert_no: null };
     }));
   if (summary) product = { ...product, ...summary };
-  return product;
+  return withCheckedPrice(product);
 });
 
 export async function generateMetadata({

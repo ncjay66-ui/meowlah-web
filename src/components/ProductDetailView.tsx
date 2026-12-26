@@ -5,6 +5,7 @@ import FlavourLinks from './FlavourLinks';
 import MarketEvidence from './MarketEvidence';
 import ShoppingImage from './ShoppingImage';
 import { referencePrice, purpose, scoreGroupLabel, SCORED_DIMENSIONS, words } from '@/lib/shopping';
+import { priceSource } from '@/lib/prices';
 import { ProductDetail, CATEGORY_COLORS } from '@/lib/api';
 import { isCatSupply } from '@/lib/catalogue';
 import { useLang, useTrans, getCategoryLabel, getDimLabel, Lang } from '@/lib/language';
@@ -206,6 +207,7 @@ export default function ProductDetailView({ product }: Props) {
   const paws = score ? scoreToPaws(score.final_score) : 0;
 
   const displayPrice = referencePrice(product);
+  const checkedPrice = priceSource(product.id);
   const w = (en: string, zh: string, bm: string) => words(lang, en, zh, bm);
   // 详情接口的 score 里不一定带 food_purpose，以产品本身的分类为准
   const isComplementary = (score?.food_purpose ?? product?.food_purpose) === 'complementary';
@@ -287,6 +289,13 @@ export default function ProductDetailView({ product }: Props) {
                 {product.weight_g && (
                   <p className="text-[11px] text-gray-400 mt-0.5">
                     {product.weight_g}g · RM {(Number(displayPrice) / product.weight_g * 100).toFixed(2)}/100g
+                  </p>
+                )}
+                {checkedPrice && (
+                  <p className="text-[11px] text-gray-500 mt-0.5">
+                    {w('Price from', '价格来源', 'Harga daripada')}{' '}
+                    {checkedPrice.source === 'Lazada' ? 'Lazada' : <a href={checkedPrice.url} target="_blank" rel="noopener nofollow" className="underline">{checkedPrice.source}</a>}
+                    {' · '}{w('checked', '核对于', 'disemak')} {checkedPrice.checked_at}
                   </p>
                 )}
               </div>

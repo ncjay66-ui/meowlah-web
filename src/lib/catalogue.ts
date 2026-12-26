@@ -1,5 +1,6 @@
 import library from '@/data/product-library.json';
 import type { Product, ProductFilters } from './api';
+import { withCheckedPrice } from './prices';
 import { malaysiaProducts, halalStatus, marketReview } from './malaysia';
 import type { Lang } from './language';
 import { hasPublishedScore, merchantLink } from './shopping';
@@ -12,7 +13,7 @@ function withSyncedScore(p: Product): Product {
   const l = libraryById.get(p.id);
   return l ? { ...p, final_score: l.final_score, grade: l.grade, score_status: l.score_status, score_version: l.score_version } : p;
 }
-export const catalogueProducts: Product[] = [...malaysiaProducts.map(withSyncedScore), ...(library as Product[]).filter(p => !malaysiaProducts.some(m => m.id === p.id))]
+export const catalogueProducts: Product[] = [...malaysiaProducts.map(withSyncedScore), ...(library as Product[]).filter(p => !malaysiaProducts.some(m => m.id === p.id)).map(withCheckedPrice)]
   .filter((p,index,items)=>items.findIndex(other=>other.id===p.id)===index)
   .filter(p => !!p.image_url && hasAffiliateOffer(p) && marketReview(p.id)?.availability !== 'out_of_stock_observed');
 /**

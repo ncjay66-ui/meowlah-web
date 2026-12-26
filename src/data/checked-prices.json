@@ -1,0 +1,610 @@
+{
+ "83bee1af-be95-4d51-a7e4-38e381497dba": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "c63f3550-fec2-42a7-8b0e-4895ea189f12": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "87c63ce5-ac1e-47df-a369-4c858172363f": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "f38b202e-2762-4c6e-a894-fc0e60305fe7": {
+  "price": 2.7,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i1109886055.html",
+  "checked_at": "2026-12-26"
+ },
+ "43d7451c-70a3-49d8-b79e-fe6e69507908": {
+  "price": 4.6,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/sheba-85g-tuna-white-meat-in-jelly-wet-canned-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "1cb97cf8-7ffb-4e54-a328-5f6ad079937c": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "5fb89e8b-4471-4298-8139-0adf9ad3a1f8": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "7cb1a2e0-a55b-4adf-afcb-14d7f3c42c3f": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "0433e8d1-20f1-4030-b340-b067a11bbfa9": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "3c8ee4f5-39ce-43a0-b37a-5a215ac858ae": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "393c59cd-6845-4caa-b618-aeca41a84440": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "766a2a78-1606-46e9-9d6a-9d86e24e04cf": {
+  "price": 123.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/acana-1-8kg-wild-prairie-cat-dry-cat-food-new",
+  "checked_at": "2026-12-26"
+ },
+ "f70c2f2e-c4d7-4052-8963-9660bf6f367e": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "af4b6486-0e86-4f09-bff9-1bfeca1e1e9e": {
+  "price": 156.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/orijen-cat-kitten-1-8kg-dry-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "282351f4-bdcd-4e55-be11-f10259a9884a": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "91e1001e-6439-4b72-8245-2dce913cd403": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "a5ac2500-104e-486d-bbe9-383d95553c30": {
+  "price": 174.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/orijen-six-fish-cat-1-8kg-dry-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "a97dc7fd-f9be-4748-9bfe-4f55d2fd2e11": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "44932c68-41f0-4522-b354-334043114d0b": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "4ae62d32-26ac-4430-b66b-a0344db6d28f": {
+  "price": 156.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/orijen-cat-kitten-1-8kg-dry-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "33bbca84-804d-4ab4-b0cb-9dd6a6e8cd5b": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "d4947b91-4969-4350-bba5-bd9421b9cf6a": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "48ffe21a-4164-4784-b44f-f8ee12574b0f": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "9d7c50e8-6966-4c98-b047-a66b2b7e911a": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "733f98e2-7aec-4c45-820f-12b982fdda14": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "b2a95402-db44-4930-bd50-2c4de3b68d3b": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "0a183862-59d8-4429-a8ac-dda8609a159e": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "b696187c-236e-45ff-a496-75232b8ae7a7": {
+  "price": 169.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/instinct-cat-original-2kg-kitten-grain-free-recipe-with-real-chicken-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 2000
+ },
+ "52c1812a-b877-478d-b98d-3c8319b5c6d9": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "f48938bd-6914-4885-b0cd-9504f6a4cba6": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "5a585e19-f885-4aee-ba47-9f6f88821747": {
+  "price": 180.18,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4780021117.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1800
+ },
+ "45ffb0d1-2e5e-44a4-b415-07ab92542e7d": {
+  "price": 200.97,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4780055039.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1800
+ },
+ "989a0219-90a9-44ef-a42b-fb3f7e89a952": {
+  "price": 188.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4775828628.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1800
+ },
+ "c6459c01-058b-43a1-bc71-226013d209ab": {
+  "price": 185.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i18273671.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 8000
+ },
+ "99502113-1ebe-458a-b003-232ad191d7bd": {
+  "price": 240.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/brit-care-cat-grain-free-7kg-hair-care-healthy-shiny-coat-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 7000
+ },
+ "e019f993-798d-45e4-80ec-1465ff4b39df": {
+  "price": 92.5,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/royal-canin-persian-adult-dry-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "375196ee-da8f-435f-9adc-bf059c2f3ca2": {
+  "price": 59.1,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i481108870.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1020
+ },
+ "cf872bc4-2328-49a3-9bf6-87918b63fdc0": {
+  "price": 289.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3471160738.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 7500
+ },
+ "a6c9fb66-2f93-4da8-8005-69667ce885b0": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "54a6c1a7-dc6f-427c-a4ca-c3a7f58653db": {
+  "price": 399.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i2131095393.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 15000
+ },
+ "55ce443d-5be0-4b96-9765-b4457af4a5f1": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "dc390b46-9534-40a3-9567-635f5e019290": {
+  "price": 200.4,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/purina-one-6-6kg-indoor-advantage-chicken-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 6600
+ },
+ "8935b189-a6cf-4b7a-bae1-7162ab721a00": {
+  "price": 200.4,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/purina-one-6-6kg-healthy-adult-salmon-tuna-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 6600
+ },
+ "e0222749-2aa4-4047-aa5a-850e96b3fb33": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "32ed5281-07d7-49d6-831d-4c3101556136": {
+  "price": 134.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4480434835.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1800
+ },
+ "7389c173-9006-4a25-96f0-ba13dc84c73c": {
+  "price": 142.07,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4779752494.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1800
+ },
+ "358eb246-61f9-4ee2-b4fd-7e6b31706b06": {
+  "price": 240.7,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4262869237.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 4500
+ },
+ "8cc58b58-420c-4fb3-8e9f-289087dfdfcc": {
+  "price": 324.56,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4779738860.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 4500
+ },
+ "70dd12e9-2ff1-40bb-9ade-f6e1b11e0a42": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "04a8500d-ea63-4399-87a5-a3ea2c747f1c": {
+  "price": 34.9,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4469109236.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 800
+ },
+ "08a24eba-d125-4217-affb-b2d57b234cb1": {
+  "price": 254.6,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4206448826.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 13000
+ },
+ "243de5fc-dbbc-42df-a9d4-90097b8c7f5f": {
+  "price": 166.7,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4791405414.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 7000
+ },
+ "250c6ccc-16d6-4de2-a583-038606e5e013": {
+  "price": 49.73,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3745630663.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 2000
+ },
+ "27a4a782-f146-416c-986c-f1efc694dc77": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "27eed8b4-2766-498e-a106-6535810c5fce": {
+  "price": 94.5,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4047281792.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 2000
+ },
+ "4bd18045-42c2-476c-904b-bdc453d4554d": {
+  "price": 150.72,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i1771274226.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "4c50ccf1-95be-40a0-9b8b-9536a4aa1278": {
+  "price": 16.39,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4579100045.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1100
+ },
+ "60970eb7-4c5d-43c9-919b-5cb33fcb4a29": {
+  "price": 169.1,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i435863344.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "64606e58-9190-43c1-89bd-31e1209d2547": {
+  "price": 98.5,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/royal-canin-hair-skin-33-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 2000
+ },
+ "6ad6d8a8-708a-45ba-8f26-58aafbd7d44d": {
+  "price": 157.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3270938835.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 7000
+ },
+ "a42a3f0f-16a4-4569-b9a1-5f7bb00e45d2": {
+  "price": 99.11,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3347058135.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 2000
+ },
+ "bfc35e0c-99e0-4374-91a7-9cc9e45e5a09": {
+  "price": 140.7,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i1492508464.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "c146a4b9-848d-458b-965f-7678fbc5456a": {
+  "price": 179.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4674595638.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "d2f8c388-89be-47ac-acd3-3a7f7a789eb4": {
+  "price": 166.7,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4791667139.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 7000
+ },
+ "d3d97045-e460-413c-9713-3a6baf7143e7": {
+  "price": 14.89,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i2211821485.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 1100
+ },
+ "ebf46a1e-65b9-40a7-b147-66df7ada7019": {
+  "price": 139.9,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/royal-canin-fit-32-4kg-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "ec31a233-405a-4f60-8987-d8f93bdbfd6e": {
+  "price": 339.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4746612181.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 10000
+ },
+ "f8a253d5-7191-42e4-8d08-a0fb6aa01ff2": {
+  "price": 150.6,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/royal-canin-indoor-27-4kg-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "fc25bd47-1566-43fd-af2c-a880676f119b": {
+  "price": 180.6,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/royal-canin-hair-skin-33-4kg-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "fcd42be8-dca8-4e14-a5ed-bef0b8a83ea4": {
+  "price": 233.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3778915730.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 15000
+ },
+ "add93ad8-b06d-5646-9035-c2cf252a9a37": {
+  "price": 1.95,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-pouch-80g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "023321ff-4b77-5193-89fd-7f46a6932242": {
+  "price": 1.95,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-pouch-80g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "1dc646e6-df37-5f36-b11c-a8946648098d": {
+  "price": 1.95,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-pouch-80g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "035c2462-518c-5244-9f7a-e2aaaa9482cc": {
+  "price": 1.95,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-pouch-80g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "9e0894c8-aa4e-5f32-9f7c-ee9b3ed3b6a0": {
+  "price": 1.95,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-pouch-80g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "e8e2fb06-92f0-51f3-9768-f64cc6d5ade9": {
+  "price": 1.95,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-pouch-80g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "b84be228-a790-5aa1-8166-71063f8ac33c": {
+  "price": 1.95,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-pouch-80g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "21e9d5f6-b386-506a-9307-d9591f213bb4": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "de3ec86f-cf4e-5241-99a1-bbd8878a1965": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "022e4dfd-a436-5698-b89b-c7fae1ab49d1": {
+  "price": 14.9,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-1-1kg-hairball-control-chicken-tuna-dry-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "24a70fce-9d72-56e4-b4ca-af9e6e973fb5": {
+  "price": 14.9,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-1-1kg-indoor-dry-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "2d701404-ff0e-5b26-91ad-4afdb197c4b5": {
+  "price": 14.9,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/whiskas-11kg-urinary-care-dry-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "8a7be4ad-1af1-508f-b243-99aca18eadec": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "f37db546-933f-5738-8ba3-e48e1e840d3d": {
+  "price": 2.7,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/sheba-pouch-70g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "55a87380-ad02-5569-86ad-7576ca3fc414": {
+  "price": 2.7,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/sheba-pouch-70g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "eb3f18ad-2e0d-5829-a09b-c6a413398700": {
+  "price": 2.7,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/sheba-pouch-70g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "0ef347e1-b382-5a29-99a6-a904c3e2897b": {
+  "price": 2.7,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/sheba-pouch-70g-wet-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "e0c674a6-b4c5-5e32-a87e-e73c3a7c6e53": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "9a10242f-c69d-57f4-b617-51fe998b36d7": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "aa8ab37f-2d73-4848-a113-88d6918905b8": {
+  "price": 9.9,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3996106039.html",
+  "checked_at": "2026-12-26"
+ },
+ "314c931c-2807-4b7a-9483-9aefa34168e6": {
+  "price": 339.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/instinct-cat-raw-boost-4-5kg-grain-free-recipe-with-real-chicken-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 4500
+ },
+ "13f6f581-863d-4288-a5fa-88db2da316ad": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "5f2fb1ff-9f50-457b-b223-4aac28647cfb": {
+  "price": 11.1,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3986231312.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 450
+ },
+ "ab85a3f4-a8a6-41b0-a98a-02bb78672eb9": {
+  "price": 11.1,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3986240219.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 450
+ },
+ "996f36cb-6159-4f6e-a486-2d4ce2d0b02b": {
+  "price": 2.15,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i395622340.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 80
+ },
+ "e1a15971-c38c-4528-aa68-9d8d0bc560da": {
+  "price": 474.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i4261671750.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 15000
+ },
+ "3a341da4-e9f2-49dd-abfe-537f56e0ce5f": {
+  "price": 416.3,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i3106637295.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 10000
+ },
+ "e90159e8-57dd-4a56-9fd8-c72cd5adcf99": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "1d9717bd-5e97-4311-bbaf-83a817cfee3f": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "8e7d1128-0170-4958-b475-cea68780c767": {
+  "price": null,
+  "checked_at": "2026-12-26"
+ },
+ "e6133d0e-3658-4556-8af3-f93ddfa45525": {
+  "price": 195.4,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i446597084.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ },
+ "17679721-08e7-468a-8101-62851bfe2f3a": {
+  "price": 249.5,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i2029400690.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 13000
+ },
+ "7e28751b-3b74-4632-acbf-272ad161a775": {
+  "price": 4.0,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/cindy-s-recipe-original-broth-tuna-with-chicken-80g-wet-canned-cat-food",
+  "checked_at": "2026-12-26"
+ },
+ "e1686525-99bd-4569-8d0e-4404ccdfc438": {
+  "price": 396.24,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i1771268358.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 10000
+ },
+ "38fab81b-6025-4563-9fac-c8a1a9e7374b": {
+  "price": 329.0,
+  "source": "Lazada",
+  "url": "https://www.lazada.com.my/products/pdp-i14900968338.html",
+  "checked_at": "2026-12-26",
+  "weight_g": 10000
+ },
+ "6274d031-fc99-4bb8-ae1d-9c9080db5932": {
+  "price": 166.9,
+  "source": "Petico.my",
+  "url": "https://petico.my/product/royal-canin-persian-adult-dry-cat-food",
+  "checked_at": "2026-12-26",
+  "weight_g": 4000
+ }
+}
