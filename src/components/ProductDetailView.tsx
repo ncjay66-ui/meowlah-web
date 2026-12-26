@@ -335,7 +335,8 @@ export default function ProductDetailView({ product }: Props) {
         <summary className="cursor-pointer font-semibold">{w('About this data & score', '数据与评分依据', 'Tentang data & skor')}</summary>
         <p className="mt-3">{w('Source recorded in catalogue:', '商品资料记录的来源：', 'Sumber dalam katalog:')} {nutrition?.source_url
           ? <a href={nutrition.source_url} target="_blank" rel="noopener nofollow" className="underline text-emerald-700">{(() => { try { return new URL(nutrition.source_url).hostname.replace(/^www\./, ''); } catch { return w('Label source', '标签来源', 'Sumber label'); } })()}</a>
-          : nutrition?.source || w('Not provided', '暂未提供', 'Tidak diberikan')}</p>
+          : nutrition?.source || w('Not provided', '暂未提供', 'Tidak diberikan')}
+          {nutrition?.source_url && /lazada|shopee/.test(nutrition.source_url) && ` · ${w('label text supplied by the seller, not checked against the pack', '由卖家提供的标签文字，未与实物包装核对', 'teks label daripada penjual, belum disemak dengan pek sebenar')}`}</p>
         <p className="mt-2">{w('Score calculated:', '评分计算时间：', 'Skor dikira:')} {score?.computed_at && Number.isFinite(Date.parse(score.computed_at)) ? new Date(score.computed_at).toISOString().slice(0,10) : '—'}</p>
         <p className="mt-2">{w('The score summarises available nutrition data. It does not establish suitability for every cat or verify the current merchant listing.', '评分概括现有营养资料，不代表适合每只猫，也不等于已核验商家的当前商品。', 'Skor merumuskan data nutrisi yang ada, bukan jaminan kesesuaian untuk setiap kucing atau pengesahan penyenaraian penjual.')}</p>
       </details>
