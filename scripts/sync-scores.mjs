@@ -49,7 +49,8 @@ async function fetchAll() {
     const items = data.items ?? [];
     out.push(...items);
     process.stdout.write(`\r  fetched ${out.length} / ${data.total ?? '?'}`);
-    if (items.length < 100) break;
+    // 按总数判断是否翻完；某一页不满 100 条不代表后面没有了
+    if (!items.length || page * 100 >= (data.total ?? 0)) break;
   }
   process.stdout.write('\n');
   return out;

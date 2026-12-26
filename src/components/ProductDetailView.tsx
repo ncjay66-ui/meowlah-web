@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import BuyingOptions from './BuyingOptions';
+import FlavourLinks from './FlavourLinks';
 import MarketEvidence from './MarketEvidence';
 import ShoppingImage from './ShoppingImage';
 import { referencePrice, purpose, scoreGroupLabel, SCORED_DIMENSIONS, words } from '@/lib/shopping';
@@ -318,6 +319,7 @@ export default function ProductDetailView({ product }: Props) {
         </div>
       </div>
 
+      <FlavourLinks id={product.id} />
       <MarketEvidence id={product.id} />
       <div ref={buyRef}><BuyingOptions product={product} /></div>
       <details className="bg-white rounded-2xl p-5 text-sm text-gray-600">
