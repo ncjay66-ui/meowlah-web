@@ -11,7 +11,7 @@ export interface MarketReview {
   certificate_image?: string; certifier?: string; certificate_number?: string; certificate_scope?: string; variant_required?: boolean;
   life_stage: string;
 }
-export type MalaysiaProduct = ProductDetail & { review: MarketReview };
+export type MalaysiaProduct = ProductDetail & { review: MarketReview; same_label_as?: string };
 export const malaysiaProducts = [...data, ...supplies] as MalaysiaProduct[];
 export function marketReview(id: string) { return malaysiaProducts.find(p => p.id === id)?.review; }
 export function marketSalesEvidence(id: string) {

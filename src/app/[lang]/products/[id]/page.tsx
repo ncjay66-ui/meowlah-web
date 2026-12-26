@@ -1,10 +1,9 @@
-import { cache } from 'react';
 import type { Metadata } from 'next';
-import { getProduct, ApiNotFoundError } from '@/lib/api';
+import { ApiNotFoundError } from '@/lib/api';
+import { loadProduct } from '@/lib/load-product';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { malaysiaProducts } from '@/lib/malaysia';
-import { catalogueProducts, isCatSupply } from '@/lib/catalogue';
+import { isCatSupply } from '@/lib/catalogue';
 // ⚠️ 从纯模块 locale 导入，不要从 language.tsx（'use client'）
 import { PREFIX_TO_LANG, type Lang } from '@/lib/locale';
 import CatSupplyDetail from '@/components/CatSupplyDetail';
@@ -36,22 +35,6 @@ const ERR: Record<Lang, { title: string; body: string; retry: string; back: stri
     back: '返回全部产品',
   },
 };
-
-/**
- * 与 /products/[id] 完全相同的数据加载逻辑，只是外面套了语言。
- * React cache() 让 generateMetadata 与页面组件共用一次加载。
- */
-const loadProduct = cache(async (id: string) => {
-  const summary = catalogueProducts.find((p) => p.id === id);
-  let product =
-    malaysiaProducts.find((p) => p.id === id) ??
-    (await getProduct(id).catch((err) => {
-      if (!summary || err instanceof ApiNotFoundError) throw err;
-      return { ...summary, nutrition: null, score: null, prices: [], halal_cert_no: null };
-    }));
-  if (summary) product = { ...product, ...summary };
-  return product;
-});
 
 export async function generateMetadata({
   params,

@@ -273,12 +273,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3d4",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Applaws%20Tuna%20Fillet%20with%20Prawn%20in%20Broth&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJam",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 4.5,
     "price_per_protein_g": null,
     "name": "Applaws Tuna Fillet with Prawn in Broth",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.5.0"
   },
   {
     "id": "05ecc849-5429-4804-b7c1-416497e309a7",
@@ -11890,17 +11891,18 @@
     "is_prescription": false,
     "food_purpose": "complete",
     "country_origin": null,
-    "image_url": null,
+    "image_url": "/products/media/library-cf933f3a13b819e846e5.webp",
     "shopee_url": "https://shopee.com.my/search?keyword=LeaH%20Kitten%20Formula%20Trial%20Pack%20(1-11%20month)%20Makanan%20Kucing%20Tanpa%20Bijirin%20Kecil%20G",
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4724397747.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=LeaH%20Kitten%20Formula%20Trial%20Pack%20(1-11%20month)%20Makanan%20Kucing%20Tanpa%20Bijirin%20Kecil%20G",
     "affiliate_lazada": "https://www.lazada.com.my/products/pdp-i4724397747.html",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 58.8,
     "price_per_protein_g": null,
     "name": "LeaH Kitten Formula Trial Pack (1-11 month) Makanan Kucing Tanpa Bijirin Kecil Grain Free Dry Cat Food Kibble 无谷幼猫粮",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.5.0"
   },
   {
     "id": "32efdca2-cd1a-4dc5-93db-e5c602d836dc",
@@ -12647,12 +12649,13 @@
     "lazada_url": null,
     "affiliate_shopee": "https://shopee.com.my/search?keyword=LeaH%202.2kg%20Hair%20and%20Skin%20Gemuk%20(34%25%20Protein)%20Premium%20Makanan%20Kucing%20Tanpa%20Bijirin%20Cat%20Kibbles%20BSH&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJGT",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 32.9,
     "price_per_protein_g": null,
     "name": "LeaH 2.2kg Hair and Skin Gemuk (34% Protein) Premium Makanan Kucing Tanpa Bijirin Cat Kibbles BSH",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.5.0"
   },
   {
     "id": "5658576a-4a91-4fcf-bef6-6b903aef1935",
@@ -13870,17 +13873,18 @@
     "is_prescription": false,
     "food_purpose": "complete",
     "country_origin": null,
-    "image_url": null,
+    "image_url": "/products/media/library-05160cbb42799cf22532.webp",
     "shopee_url": "https://shopee.com.my/product/639747016/25075873663",
     "lazada_url": null,
     "affiliate_shopee": "https://shopee.com.my/search?keyword=LeaH%208kg%20Hair%20and%20Skin%20Gemuk%20Makanan%20Kucing%20Tanpa%20Bijirin%20Grain%20Free%20Premium%20Dry%20Cat%20Food%20BSH%20%E6%97%A0%E8%B0%B7%E7%8C%AB%E7%B2%AE&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJru",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 32.9,
     "price_per_protein_g": null,
     "name": "LeaH 8kg Hair and Skin Gemuk Makanan Kucing Tanpa Bijirin Grain Free Premium Dry Cat Food BSH 无谷猫粮",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.5.0"
   },
   {
     "id": "877470f5-c724-4f33-a3b4-3a2af986ebd9",

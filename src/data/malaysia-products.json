@@ -157,7 +157,8 @@
       "halal_source": "https://leahcatfood.com/pages/about-us",
       "certificate_expires": null,
       "life_stage": "2_months_plus"
-    }
+    },
+    "same_label_as": "5639b7fa-f2cc-45f3-8f29-afed7e0a9fe0"
   },
   {
     "id": "5639b7fa-f2cc-45f3-8f29-afed7e0a9fe0",
@@ -321,7 +322,8 @@
       "halal_source": null,
       "certificate_expires": null,
       "life_stage": "adult_1_plus"
-    }
+    },
+    "same_label_as": "add93ad8-b06d-5646-9035-c2cf252a9a37"
   },
   {
     "id": "my-whiskas-senior-80",
@@ -401,7 +403,8 @@
       "halal_source": null,
       "certificate_expires": null,
       "life_stage": "adult_1_to_7"
-    }
+    },
+    "same_label_as": "ebf46a1e-65b9-40a7-b147-66df7ada7019"
   },
   {
     "id": "a1a374dd-f2d0-4095-a38a-55b3f75aebf0",

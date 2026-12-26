@@ -1,33 +1,13 @@
-import { cache } from 'react';
 import type { Metadata } from 'next';
-import { getProduct, ApiNotFoundError } from '@/lib/api';
+import { ApiNotFoundError } from '@/lib/api';
+import { loadProduct } from '@/lib/load-product';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { malaysiaProducts } from '@/lib/malaysia';
-import { catalogueProducts, hasRejectedImage, isCatSupply } from '@/lib/catalogue';
+import { isCatSupply } from '@/lib/catalogue';
 import CatSupplyDetail from '@/components/CatSupplyDetail';
 import ProductDetailView from '@/components/ProductDetailView';
 import BackButton from '@/components/BackButton';
-import { withCheckedPrice } from '@/lib/prices';
 import { buildProductMetadata, buildProductJsonLd } from '@/lib/seo';
-
-/**
- * 产品加载逻辑抽出来 + 用 React cache() 包住。
- * 这样 generateMetadata 和页面组件在同一次请求里共用结果，不会重复打 API。
- * 合并逻辑与原先完全一致，没有改动行为。
- */
-const loadProduct = cache(async (id: string) => {
-  const summary = catalogueProducts.find((p) => p.id === id);
-  let product =
-    malaysiaProducts.find((p) => p.id === id) ??
-    (await getProduct(id).catch((err) => {
-      if (!summary || err instanceof ApiNotFoundError) throw err;
-      return { ...summary, nutrition: null, score: null, prices: [], halal_cert_no: null };
-    }));
-  if (summary) product = { ...product, ...summary };
-  if (hasRejectedImage(id)) product = { ...product, image_url: null };
-  return withCheckedPrice(product);
-});
 
 export async function generateMetadata({
   params,

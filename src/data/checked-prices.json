@@ -602,5 +602,16 @@
   "url": "https://petico.my/product/royal-canin-persian-adult-dry-cat-food",
   "checked_at": "2026-12-26",
   "weight_g": 4000
+ },
+ "8730ed11-82bd-422b-b584-f794f6438034": {
+  "price": 189.9,
+  "source": "leahcatfood.com",
+  "url": "https://leahcatfood.com/products/8kg-leah-hair-and-skin-gemuk",
+  "checked_at": "2026-12-26",
+  "weight_g": 8000
+ },
+ "32983ef5-05b5-467f-b78f-f6ec2f6b73e0": {
+  "price": null,
+  "checked_at": "2026-12-26"
  }
 }

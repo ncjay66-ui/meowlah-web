@@ -1,7 +1,7 @@
 import library from '@/data/product-library.json';
 import type { Product, ProductFilters } from './api';
 import { withCheckedPrice } from './prices';
-import { malaysiaProducts, halalStatus, marketReview } from './malaysia';
+import { malaysiaProducts, type MalaysiaProduct, halalStatus, marketReview } from './malaysia';
 import type { Lang } from './language';
 import { hasPublishedScore, merchantLink } from './shopping';
 
@@ -10,9 +10,13 @@ const hasAffiliateOffer = (p: Product) => !!(merchantLink(p, 'shopee')?.affiliat
 const libraryById = new Map((library as Product[]).map(p => [p.id, p]));
 /** 目录里 image_url 为 null = 人工看过、原图和产品对不上。详情页不能再退回数据库里的旧图。 */
 export const hasRejectedImage = (id: string) => libraryById.has(id) && !libraryById.get(id)!.image_url;
+/** 精选商品的标签资料来自数据库里的哪个产品：同一配方、不同包装的共用一份标签（same_label_as）。 */
+export function labelSourceId(p: MalaysiaProduct): string | null {
+  return p.same_label_as ?? (/^[0-9a-f-]{36}$/.test(p.id) ? p.id : null);
+}
 /** 精选商品是人工维护的静态数据，不含最新评分；评分字段一律以 sync-scores 同步来的为准。 */
-function withSyncedScore(p: Product): Product {
-  const l = libraryById.get(p.id);
+function withSyncedScore(p: MalaysiaProduct): Product {
+  const l = libraryById.get(labelSourceId(p) ?? p.id);
   return l ? { ...p, final_score: l.final_score, grade: l.grade, score_status: l.score_status, score_version: l.score_version } : p;
 }
 export const catalogueProducts: Product[] = [...malaysiaProducts.map(withSyncedScore), ...(library as Product[]).filter(p => !malaysiaProducts.some(m => m.id === p.id)).map(withCheckedPrice)]
