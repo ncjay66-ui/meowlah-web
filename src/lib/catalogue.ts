@@ -8,6 +8,8 @@ import { hasPublishedScore, merchantLink } from './shopping';
 export const isCatSupply = (p: Product) => ['toys','litter','litter_box','scratchers','carrier'].includes(p.category);
 const hasAffiliateOffer = (p: Product) => !!(merchantLink(p, 'shopee')?.affiliate || merchantLink(p, 'lazada')?.affiliate);
 const libraryById = new Map((library as Product[]).map(p => [p.id, p]));
+/** 目录里 image_url 为 null = 人工看过、原图和产品对不上。详情页不能再退回数据库里的旧图。 */
+export const hasRejectedImage = (id: string) => libraryById.has(id) && !libraryById.get(id)!.image_url;
 /** 精选商品是人工维护的静态数据，不含最新评分；评分字段一律以 sync-scores 同步来的为准。 */
 function withSyncedScore(p: Product): Product {
   const l = libraryById.get(p.id);

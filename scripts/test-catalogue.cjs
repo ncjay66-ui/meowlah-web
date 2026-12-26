@@ -8,7 +8,8 @@ const market=JSON.parse(fs.readFileSync('src/data/malaysia-products.json','utf8'
 const supplies=JSON.parse(fs.readFileSync('src/data/cat-supplies.json','utf8'));
 const shopping=compile('src/lib/shopping.ts');
 const malaysia=compile('src/lib/malaysia.ts',{'@/data/malaysia-products.json':market,'@/data/cat-supplies.json':supplies});
-const catalogue=compile('src/lib/catalogue.ts',{'@/data/product-library.json':library,'./malaysia':malaysia,'./shopping':shopping});
+const prices=compile('src/lib/prices.ts',{'@/data/checked-prices.json':JSON.parse(fs.readFileSync('src/data/checked-prices.json','utf8'))});
+const catalogue=compile('src/lib/catalogue.ts',{'./prices':prices,'@/data/product-library.json':library,'./malaysia':malaysia,'./shopping':shopping});
 const imageUrl=compile('src/lib/image-url.ts');
 assert.equal(new Set(catalogue.catalogueProducts.map(p=>p.id)).size,catalogue.catalogueProducts.length);
 assert.ok(catalogue.catalogueProducts.length < library.length+market.length+supplies.length,'duplicates and products missing affiliate offers must be removed');

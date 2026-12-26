@@ -4,7 +4,7 @@ import { getProduct, ApiNotFoundError } from '@/lib/api';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { malaysiaProducts } from '@/lib/malaysia';
-import { catalogueProducts, isCatSupply } from '@/lib/catalogue';
+import { catalogueProducts, hasRejectedImage, isCatSupply } from '@/lib/catalogue';
 import CatSupplyDetail from '@/components/CatSupplyDetail';
 import ProductDetailView from '@/components/ProductDetailView';
 import BackButton from '@/components/BackButton';
@@ -25,6 +25,7 @@ const loadProduct = cache(async (id: string) => {
       return { ...summary, nutrition: null, score: null, prices: [], halal_cert_no: null };
     }));
   if (summary) product = { ...product, ...summary };
+  if (hasRejectedImage(id)) product = { ...product, image_url: null };
   return withCheckedPrice(product);
 });
 

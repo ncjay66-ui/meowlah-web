@@ -10,17 +10,17 @@ const LISTING: Record<Lang, { title: string; description: string }> = {
   en: {
     title: 'Cat Food Malaysia — Independent Scores, Prices & Halal Evidence',
     description:
-      'Compare 600+ cat foods sold in Malaysia by independent nutrition score, price per 100g and halal evidence. Ratings are never paid for.',
+      'Compare 600+ cat products sold in Malaysia by price per 100g and halal evidence, with label-based nutrition scores for 100+ foods. Ratings are never paid for.',
   },
   bm: {
     title: 'Makanan Kucing Malaysia — Skor, Harga & Bukti Halal',
     description:
-      'Bandingkan 600+ makanan kucing di Malaysia ikut skor pemakanan bebas, harga per 100g dan bukti halal. Skor kami tidak pernah dibayar.',
+      'Bandingkan 600+ produk kucing di Malaysia ikut harga per 100g dan bukti halal, dengan skor nutrisi berasaskan label untuk 100+ makanan. Skor tidak pernah dibayar.',
   },
   zh: {
     title: '马来西亚猫粮榜 — 独立评分、价格与清真证据',
     description:
-      '按独立营养评分、每 100 克价格和清真证据，比较马来西亚在售的 600+ 款猫粮。评分从不接受付费。',
+      '按每 100 克价格和清真证据比较马来西亚在售的 600+ 款猫咪产品，其中 100+ 款有依据标签的营养评分。评分从不接受付费。',
   },
 };
 

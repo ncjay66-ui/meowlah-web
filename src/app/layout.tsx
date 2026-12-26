@@ -8,7 +8,7 @@ import { LanguageProvider } from '@/lib/language';
 const SITE = 'https://www.meowlah.com';
 const DEFAULT_TITLE = 'MeowLah — Independent Cat Food Scores for Malaysia';
 const DEFAULT_DESCRIPTION =
-  'Independent nutrition scores, real prices and halal evidence for 600+ cat foods sold in Malaysia. We are not paid to change ratings.';
+  'Nutrition scores for 100+ cat foods based on published labels, plus reference prices and halal evidence for 600+ cat products in Malaysia. Ratings are never paid for.';
 
 export const metadata: Metadata = {
   // metadataBase 必须有：否则 OG 图片用相对路径，分享到 WhatsApp/FB 不显示
