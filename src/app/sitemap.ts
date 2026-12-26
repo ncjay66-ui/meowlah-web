@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { catalogueProducts } from '@/lib/catalogue';
+import { catalogueProducts, imageHeldOutProducts } from '@/lib/catalogue';
 import { SITE, HREFLANG, productUrl } from '@/lib/seo';
 
 /**
@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const seen = new Set<string>();
-  const products = catalogueProducts.filter((p) => {
+  const products = [...catalogueProducts, ...imageHeldOutProducts].filter((p) => {
     if (!p.id || seen.has(p.id)) return false;
     seen.add(p.id);
     return true;

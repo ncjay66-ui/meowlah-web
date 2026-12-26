@@ -32,6 +32,11 @@ function scoredFirst(items: Product[]): Product[] {
     .sort((a, b) => a.rank - b.rank).map(x => x.p);
   return [...ranked, ...items.filter(p => !hasPublishedScore(p))];
 }
+/**
+ * 原图对不上而暂不进列表的产品。页面本身仍有价格、清真和购买资料，也有人从 Google 搜进来，
+ * 所以 sitemap 要继续收录（列表页不显示）。
+ */
+export const imageHeldOutProducts: Product[] = (library as Product[]).filter(p => !p.image_url && hasAffiliateOffer(p)).map(withCheckedPrice);
 type CatalogueResult = { items: Product[]; total: number; widened?: boolean };
 export function selectCatalogue(filters: ProductFilters, query: string, halal: string, scope: string, lang: Lang): CatalogueResult {
   const q = query.trim().toLowerCase();
