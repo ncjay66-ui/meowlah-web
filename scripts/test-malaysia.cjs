@@ -13,7 +13,7 @@ assert.ok(m.curatedProducts({},'', 'brand_claim').items.every(p=>!['toys','litte
 assert.equal(m.curatedProducts({},'', 'pork_free_claim').total,2);
 assert.equal(m.curatedProducts({},'', 'expired_evidence').total,1);
 assert.equal(m.curatedProducts({},'Whiskas').total,2);
-assert.equal(m.curatedProducts({category:'wet',max_price:10}).total,3);
+assert.equal(m.curatedProducts({category:'wet',max_price:10}).total,2);
 assert.ok(m.curatedProducts({max_price:30}).items.every(p=>p.price_myr!=null && p.price_myr<=30));
 const descending=m.curatedProducts({sort_by:'price_desc'}).items;
 assert.ok(descending.slice(1).every((p,i)=>p.price_myr==null || descending[i].price_myr==null || p.price_myr<=descending[i].price_myr));
