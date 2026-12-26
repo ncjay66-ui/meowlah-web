@@ -14,7 +14,7 @@ const LIMITS = { protein: 95, fat: 70, moisture: 99, ash: 20, fiber: 15, calcium
 type NumberKey = typeof NUMBERS[number];
 type Form = Record<NumberKey | 'brand' | 'product_name' | 'category' | 'food_purpose' | 'weight_g' | 'ingredients', string> & { is_prescription: boolean };
 interface ReadResult extends Partial<Record<NumberKey, number | null>> {
-  readable: boolean; impossible?: boolean; unit?: string; animal: string; brand: string; product_name: string; category: string | null;
+  readable: boolean; impossible?: boolean; unit?: string; unsure?: string[]; animal: string; brand: string; product_name: string; category: string | null;
   food_purpose: string | null; is_prescription: boolean; weight_g: number | null; ingredients: string;
 }
 interface Report {
@@ -73,6 +73,8 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
   const [noCamera, setNoCamera] = useState(false);
   const [preview, setPreview] = useState('');
   const [unclear, setUnclear] = useState(false);
+  /** 包装上有、但 AI 几次读得不一样的栏位。客人补上后就不再算。 */
+  const [unsure, setUnsure] = useState<string[]>([]);
   const [impossible, setImpossible] = useState(false);
   const [converted, setConverted] = useState(false);
   const [fromPhoto, setFromPhoto] = useState(false);
@@ -160,7 +162,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
         stay(); return;
       }
       setForm(filled); setFromPhoto(true);
-      setUnclear(!d.readable); setImpossible(!!d.impossible); setConverted(['per_serving', 'g_per_kg'].includes(d.unit ?? ''));
+      setUnclear(!d.readable); setUnsure(d.unsure ?? []); setImpossible(!!d.impossible); setConverted(['per_serving', 'g_per_kg'].includes(d.unit ?? ''));
       // 还缺配料或主要数字：说明缺什么，请客人再拍那一面，不丢整张表格给客人
       if (REQUIRED.slice(2).some(k => !filled[k].trim())) { go('more'); return; }
       if (!filled.category || !filled.food_purpose) { go('ask'); return; }
@@ -223,7 +225,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
     window.addEventListener('meowlah:scan', listen);
     return () => window.removeEventListener('meowlah:scan', listen);
   }, []);
-  const manual = () => { setNotice(''); setUnclear(false); setImpossible(false); if (step === 'photo') setFromPhoto(false); go('check'); };
+  const manual = () => { setNotice(''); setUnclear(false); setImpossible(false); if (step === 'photo') setUnsure([]); if (step === 'photo') setFromPhoto(false); go('check'); };
   const names: Record<NumberKey, string> = {
     protein: w('Protein', '蛋白质', 'Protein'), fat: w('Fat', '脂肪', 'Lemak'), moisture: w('Moisture', '水分', 'Kelembapan'),
     ash: w('Ash', '灰分', 'Abu'), fiber: w('Fibre', '纤维', 'Serat'), calcium: w('Calcium', '钙', 'Kalsium'), phosphorus: w('Phosphorus', '磷', 'Fosforus'),
@@ -239,6 +241,9 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
     : noIngredients ? w('Now the ingredient list', '现在拍配料表', 'Sekarang senarai bahan')
     : missingNumbers.length === 1 && missingNumbers[0] === 'moisture' ? w('Now the side that shows moisture', '现在拍写有水分（Moisture）的那一面', 'Sekarang sisi yang menunjukkan kelembapan (Moisture)') : w('Now the analysis table (protein, fat, moisture)', '现在拍营养表（蛋白质、脂肪、水分）', 'Sekarang jadual analisis (protein, lemak, kelembapan)');
   const set = (k: keyof Form, v: string | boolean) => setForm(f => ({ ...f, [k]: v }));
+  const doubtful = NUMBERS.filter(k => unsure.includes(k) && label?.[k] == null);
+  const undeclared = (report?.not_declared ?? []).filter(k => !doubtful.includes(k as NumberKey));
+  const list = (keys: readonly string[]) => keys.map(k => names[k as NumberKey]).join(w(', ', '、', ', '));
   const published = match && hasPublishedScore(match) ? match : null;
   const compareScore = published?.final_score ?? report?.final_score ?? null;
   const picks = label && !label.is_prescription ? recommend(label, compareScore, match ? [match.id] : candidates.map(p => p.id)) : [];
@@ -326,12 +331,13 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
         <dl>{SCORED_DIMENSIONS[label.food_purpose].filter(k => report.dimension_scores[k] != null).map(k => <div key={k}><dt>{dimensions[k]}</dt><dd><i style={{ width: `${Math.max(2, Math.min(100, report.dimension_scores[k]))}%` }} /></dd><span>{Math.round(report.dimension_scores[k])}</span></div>)}</dl>
         <ul>
           <li>{w('Without water, protein is', '去掉水分后，蛋白质占', 'Tanpa air, protein ialah')} {report.dm_protein.toFixed(1)}%{w(' and fat is ', '，脂肪占 ', ' dan lemak ialah ')}{report.dm_fat.toFixed(1)}%</li>
-          {report.not_declared.length > 0 && <li>{w('Not shown on the label: ', '标签没有写：', 'Tiada pada label: ')}{report.not_declared.map(k => names[k as NumberKey]).join(w(', ', '、', ', '))}</li>}
+          {undeclared.length > 0 && <li>{w('Not shown on the label: ', '标签没有写：', 'Tiada pada label: ')}{list(undeclared)}</li>}
+          {doubtful.length > 0 && <li>{w('On the label but not clear in the photo: ', '标签上有，但照片里看不清：', 'Ada pada label tetapi tidak jelas dalam gambar: ')}{list(doubtful)}</li>}
           {report.flagged.length > 0 && <li>{w('Ingredients to note: ', '需要留意的成分：', 'Bahan untuk diberi perhatian: ')}{report.flagged.map(f => words(lang, f.name_en, f.name_zh || f.name_en, f.name_bm || f.name_en)).join(w(', ', '、', ', '))}</li>}
         </ul>
       </div>}
 
-      {fromPhoto && unclear && <div className="scan-warn"><strong>{w('Some text was hard to read.', '有些字看不太清楚。', 'Sesetengah teks sukar dibaca.')}</strong><p>{w('Compare the numbers below with the pack, or take a clearer photo.', '请拿下面的数字和包装对一下，或再拍清楚一点。', 'Bandingkan nombor di bawah dengan pek, atau ambil gambar yang lebih jelas.')}</p></div>}
+      {fromPhoto && unclear && <div className="scan-warn"><strong>{doubtful.length ? `${w('Hard to read: ', '看不太清楚：', 'Sukar dibaca: ')}${list(doubtful)}` : w('Some text was hard to read.', '有些字看不太清楚。', 'Sesetengah teks sukar dibaca.')}</strong><p>{doubtful.length ? w('We left it blank instead of guessing. Tap “Something wrong? Correct it” to add it from the pack.', '我们没有猜，先留空。可以点「有错？点这里修改」照包装补上。', 'Kami biarkan kosong dan tidak meneka. Ketik “Ada kesilapan? Betulkan” untuk mengisinya daripada pek.') : w('Compare the numbers below with the pack, or take a clearer photo.', '请拿下面的数字和包装对一下，或再拍清楚一点。', 'Bandingkan nombor di bawah dengan pek, atau ambil gambar yang lebih jelas.')}</p></div>}
       <div className="scan-block"><h2>{w('On the label', '标签上写的', 'Pada label')}</h2>
         <ul className="scan-values">{NUMBERS.filter(k => label[k] != null).map(k => <li key={k}><span>{names[k]}</span><b>{label[k]}%</b></li>)}</ul>
         {fromPhoto && converted && <p className="scan-tip">{w('This label lists grams, not percentages. We converted them.', '这张标签写的是克数，已换算成百分比。', 'Label ini menggunakan gram, bukan peratus. Kami telah menukarkannya.')}</p>}
