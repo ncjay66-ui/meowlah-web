@@ -154,7 +154,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
       const text = (v: unknown) => v == null ? '' : String(v);
       const filled: Form = { ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).filter(k => k !== 'is_prescription').map(k => [k, text(d[k as keyof ReadResult])])), is_prescription: d.is_prescription };
       if (!filled.ingredients && !filled.protein && !filled.fat) {
-        setError(w('We could not find an ingredient list or analysis table in this photo. Move closer and try again.', '照片里找不到配料表或营养表。请靠近一点再拍。', 'Senarai bahan atau jadual analisis tidak ditemui dalam gambar ini. Dekatkan kamera dan cuba lagi.'));
+        setError(!d.readable ? w('This photo is not clear enough to read reliably, so we did not score it. Hold steady, tap the text to focus, and try again.', '照片不够清楚，读出来的内容不可靠，所以没有评分。请拿稳手机，点一下文字对焦再拍。', 'Gambar ini tidak cukup jelas untuk dibaca dengan tepat, jadi kami tidak memberi skor. Pegang dengan stabil, ketik teks untuk fokus, dan cuba lagi.') : w('We could not find an ingredient list or analysis table in this photo. Move closer and try again.', '照片里找不到配料表或营养表。请靠近一点再拍。', 'Senarai bahan atau jadual analisis tidak ditemui dalam gambar ini. Dekatkan kamera dan cuba lagi.'));
         stay(); return;
       }
       setForm(filled); setFromPhoto(true);
