@@ -1,10 +1,12 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
 import BuyingOptions from './BuyingOptions';
 import FlavourLinks from './FlavourLinks';
 import MarketEvidence from './MarketEvidence';
 import ShoppingImage from './ShoppingImage';
 import { referencePrice, purpose, scoreGroupLabel, SCORED_DIMENSIONS, words } from '@/lib/shopping';
+import { localePath } from '@/lib/locale';
 import { priceSource } from '@/lib/prices';
 import { ProductDetail, CATEGORY_COLORS } from '@/lib/api';
 import { isCatSupply } from '@/lib/catalogue';
@@ -15,12 +17,12 @@ const CAT_EMOJI: Record<string, string> = {
 };
 
 const GRADE_STYLES: Record<string, { bg: string; text: string; label: string }> = {
-  S: { bg: 'bg-violet-500',  text: 'text-white', label: '极品 Outstanding' },
-  A: { bg: 'bg-emerald-500', text: 'text-white', label: '优秀 Excellent' },
-  B: { bg: 'bg-lime-500',    text: 'text-white', label: '良好 Good' },
-  C: { bg: 'bg-yellow-400',  text: 'text-white', label: '一般 Average' },
-  D: { bg: 'bg-orange-500',  text: 'text-white', label: '偏低 Below Avg' },
-  F: { bg: 'bg-red-500',     text: 'text-white', label: '差 Poor' },
+  S: { bg: 'bg-violet-500',  text: 'text-white', label: '很高 Very high' },
+  A: { bg: 'bg-emerald-500', text: 'text-white', label: '高 High' },
+  B: { bg: 'bg-lime-500',    text: 'text-white', label: '中上 Upper middle' },
+  C: { bg: 'bg-yellow-400',  text: 'text-white', label: '中等 Middle' },
+  D: { bg: 'bg-orange-500',  text: 'text-white', label: '较低 Lower' },
+  F: { bg: 'bg-red-500',     text: 'text-white', label: '低 Low' },
 };
 
 // Good animal protein ingredients to highlight green
@@ -385,7 +387,7 @@ export default function ProductDetailView({ product }: Props) {
               {score.hydration_score != null && score.hydration_score >= 70 && (
                 <span className="text-[12px] font-semibold px-3 py-1 rounded-full bg-sky-50 text-sky-700">
                   💧 {lang === 'zh'
-                    ? `骗水指标 ${Math.round(score.hydration_score)}`
+                    ? `含水参考 ${Math.round(score.hydration_score)}`
                     : lang === 'bm'
                     ? `Skor Hidrasi ${Math.round(score.hydration_score)}`
                     : `Hydration ${Math.round(score.hydration_score)}`}
@@ -422,9 +424,10 @@ export default function ProductDetailView({ product }: Props) {
               {!isComplementary && (
                 <p className="text-[10px] text-gray-400 mt-1">{w(
                   '* Wet and dry foods are graded separately; do not compare grades across the two. Label transparency (20%) checks whether ash, calcium and phosphorus are declared, whether main ingredients are named with percentages, and whether “and/or” is used. It does not say which food is more nutritious.',
-                  '* 湿粮与干粮分开评级，两者的等级不宜直接比较。标签透明度占 20%：看有没有申报灰分、钙、磷，主料是否写明名称与比例，有没有用 and/or 含糊带过；不代表哪款更营养。',
+                  '* 湿粮与干粮分开评级，两者的等级不宜直接比较。标签透明度占 20%：看有没有申报灰分、钙、磷，主料是否写明名称与比例，有没有用 and/or 的写法；不代表哪款更营养。',
                   '* Makanan basah dan kering digred berasingan; jangan banding gred antara keduanya. Ketelusan label (20%) menyemak sama ada abu, kalsium dan fosforus dinyatakan, bahan utama dinamakan dengan peratusan, dan sama ada “and/or” digunakan. Ia tidak menunjukkan makanan mana lebih berkhasiat.')}</p>
               )}
+              <p className="text-[12px] mt-2"><Link href={localePath('/how-we-score', lang)} className="underline text-emerald-700">{w('How we score, and how to report a correction', '评分方法与更正申请', 'Cara kami menilai dan cara memohon pembetulan')}</Link></p>
             </div>
           )}
         </div>

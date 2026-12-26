@@ -232,9 +232,9 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
     ash: w('Ash', '灰分', 'Abu'), fiber: w('Fibre', '纤维', 'Serat'), calcium: w('Calcium', '钙', 'Kalsium'), phosphorus: w('Phosphorus', '磷', 'Fosforus'),
   };
   const dimensions: Record<string, string> = {
-    protein: names.protein, fat: names.fat, ingredient_quality: w('Ingredient quality', '原料质量', 'Kualiti bahan'),
+    protein: names.protein, fat: names.fat, ingredient_quality: w('Animal protein position', '动物蛋白排位', 'Kedudukan protein haiwan'),
     calcium_phosphorus: w('Calcium : phosphorus', '钙磷比', 'Kalsium : fosforus'), label_transparency: w('Label transparency', '标签透明度', 'Ketelusan label'),
-    protein_source: w('Protein source', '蛋白来源', 'Sumber protein'), ingredient_purity: w('Ingredient purity', '原料纯净度', 'Ketulenan bahan'),
+    protein_source: w('Animal protein position', '动物蛋白排位', 'Kedudukan protein haiwan'), ingredient_purity: w('Additive check', '添加物检查', 'Semakan bahan tambahan'),
   };
   const noIngredients = !form.ingredients.trim();
   const missingNumbers = (['protein', 'fat', 'moisture'] as const).filter(k => !form[k].trim());
@@ -363,7 +363,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
         <button className="shop-primary" disabled={!keep || busy || !label.brand || label.product_name.length < 2} onClick={() => void submit()}>{busy ? w('Sending…', '提交中…', 'Menghantar…') : w('Share this label', '提交标签', 'Kongsi label ini')}</button>
         {(!label.brand || label.product_name.length < 2) && <p className="scan-tip">{w('Tap “Something wrong? Correct it” and add the brand and product name first.', '请先点「有错？点这里修改」补上品牌和产品名称。', 'Ketik “Ada kesilapan? Betulkan” dan isi jenama serta nama produk dahulu.')}</p>}</>}</div>}
       <button className="shop-primary scan-main" onClick={restart}>{w('Scan another', '再拍一款', 'Imbas yang lain')}</button>
-      <p className="scan-tip">{w('Scores compare label information within one food type. They are not veterinary advice.', '评分只在同类食品之间比较标签资料，不代替兽医建议。', 'Skor membandingkan maklumat label dalam jenis yang sama. Ia bukan nasihat veterinar.')}</p>
+      <p className="scan-tip">{w('Scores compare label information within one food type. They are not veterinary advice.', '评分只在同类食品之间比较标签资料，不代替兽医建议。', 'Skor membandingkan maklumat label dalam jenis yang sama. Ia bukan nasihat veterinar.')} <Link href={localePath('/how-we-score', lang)} className="scan-link">{w('How we score', '评分方法', 'Cara kami menilai')}</Link></p>
     </section>}
     {error && <p className="scan-error" role="alert">{error}</p>}
   </div>;

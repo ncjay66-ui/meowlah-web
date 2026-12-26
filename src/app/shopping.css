@@ -644,6 +644,19 @@ label.scan-text-button{width:max-content;max-width:100%}
 .scan-camera-zoom button{min-width:48px;height:40px;border-radius:20px;background:#0009;font-weight:700;font-size:13px}
 .scan-camera-zoom button[aria-pressed=true]{background:#fff;color:#111}
 .scan-camera-side input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.scan-link{color:#1f6b4d;text-decoration:underline;font-weight:600}
+.method-intro{font-size:16px;line-height:1.65;margin:10px 0 20px}
+.method-text{font-size:14px;line-height:1.65;margin-top:12px}
+.method-list{padding-left:20px;list-style:disc;font-size:14px;line-height:1.65}
+.method-list li{margin-bottom:6px}
+.method-parts{list-style:none;padding:0}
+.method-parts li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:11px 0;border-top:1px solid #eef0eb;font-size:14px;line-height:1.55}
+.method-parts b{font-size:18px;color:#2f7a52}
+.method-parts p{color:#4f5b53}
+.method-form{margin-top:14px}
+.method-form>label:not(.scan-check){display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700;margin-bottom:12px}
+.method-done{display:block;padding:12px 14px;border-radius:10px}
+.method-done::before{content:none!important}
 .shop-camera{width:19px;height:19px;flex:none}
 .shop-hero-scan a{display:block}
 .shop-hero-scan svg{width:46px;height:46px;color:#3e7a57;margin-bottom:10px}

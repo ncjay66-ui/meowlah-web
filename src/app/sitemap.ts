@@ -52,6 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: langAlternates((l) => (l === 'en' ? `${SITE}/scan` : `${SITE}/${l === 'bm' ? 'ms' : 'zh'}/scan`)),
     },
     {
+      url: `${SITE}/how-we-score`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      alternates: langAlternates((l) => (l === 'en' ? `${SITE}/how-we-score` : `${SITE}/${l === 'bm' ? 'ms' : 'zh'}/how-we-score`)),
+    },
+    {
       url: `${SITE}/community`,
       lastModified,
       changeFrequency: 'weekly',
