@@ -4,8 +4,9 @@ import Link from 'next/link';
 import type { Product } from '@/lib/api';
 import { localePath, type Lang } from '@/lib/locale';
 import { hasPublishedScore, merchantLink, money, recordShoppingEvent, scoreGroupLabel, SCORED_DIMENSIONS, words, type Merchant } from '@/lib/shopping';
-import { findCandidates, recommend, scanAllowedIn, type ScanLabel } from '@/lib/scan-match';
+import { findCandidates, lifeStageOf, recommend, scanAllowedIn, type ScanLabel } from '@/lib/scan-match';
 import ScanCamera, { encodeFile } from './ScanCamera';
+import LabelReading from './LabelReading';
 import ShoppingImage from './ShoppingImage';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://meowlah-production.up.railway.app';
@@ -330,7 +331,6 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
           <small>{fromPhoto ? w('Read from your photo by AI, not checked by MeowLah. Compare the numbers below with the pack.', 'AI 读取自你的照片，未经 MeowLah 核实。请拿下面的数字和包装对一下。', 'Dibaca oleh AI daripada gambar anda, belum disahkan oleh MeowLah. Bandingkan nombor di bawah dengan pek.') : w('Based on the label you entered. Not checked by MeowLah.', '根据你提供的标签计算，未经 MeowLah 核实。', 'Berdasarkan label yang anda berikan. Belum disahkan oleh MeowLah.')}</small></div>
         <dl>{SCORED_DIMENSIONS[label.food_purpose].filter(k => report.dimension_scores[k] != null).map(k => <div key={k}><dt>{dimensions[k]}</dt><dd><i style={{ width: `${Math.max(2, Math.min(100, report.dimension_scores[k]))}%` }} /></dd><span>{Math.round(report.dimension_scores[k])}</span></div>)}</dl>
         <ul>
-          <li>{w('Without water, protein is', '去掉水分后，蛋白质占', 'Tanpa air, protein ialah')} {report.dm_protein.toFixed(1)}%{w(' and fat is ', '，脂肪占 ', ' dan lemak ialah ')}{report.dm_fat.toFixed(1)}%</li>
           {undeclared.length > 0 && <li>{w('Not shown on the label: ', '标签没有写：', 'Tiada pada label: ')}{list(undeclared)}</li>}
           {doubtful.length > 0 && <li>{w('On the label but not clear in the photo: ', '标签上有，但照片里看不清：', 'Ada pada label tetapi tidak jelas dalam gambar: ')}{list(doubtful)}</li>}
           {report.flagged.length > 0 && <li>{w('Ingredients to note: ', '需要留意的成分：', 'Bahan untuk diberi perhatian: ')}{report.flagged.map(f => words(lang, f.name_en, f.name_zh || f.name_en, f.name_bm || f.name_en)).join(w(', ', '、', ', '))}</li>}
@@ -341,10 +341,11 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
       <div className="scan-block"><h2>{w('On the label', '标签上写的', 'Pada label')}</h2>
         <ul className="scan-values">{NUMBERS.filter(k => label[k] != null).map(k => <li key={k}><span>{names[k]}</span><b>{label[k]}%</b></li>)}</ul>
         {fromPhoto && converted && <p className="scan-tip">{w('This label lists grams, not percentages. We converted them.', '这张标签写的是克数，已换算成百分比。', 'Label ini menggunakan gram, bukan peratus. Kami telah menukarkannya.')}</p>}
-        <details><summary>{w('Ingredients', '配料表', 'Bahan')}</summary><p>{label.ingredients}</p></details>
         <div className="scan-links"><button onClick={() => { setNotice(''); go('check'); }}>{w('Something wrong? Correct it', '有错？点这里修改', 'Ada kesilapan? Betulkan')}</button>
           {fromPhoto && !photos.front && allowed && (noCamera ? <label className="scan-file">{w('Add front photo', '加拍正面找同款', 'Tambah gambar depan')}<input type="file" accept="image/*" capture="environment" onChange={e => { void pick('front', e.target.files?.[0]); e.target.value = ''; }} /></label>
             : <button onClick={() => setCamera('front')}>{w('Add front photo to find the product', '加拍正面找同款', 'Tambah gambar depan untuk mencari produk')}</button>)}</div></div>
+
+      <LabelReading lang={lang} numbers={label} ingredients={label.ingredients} complete={label.food_purpose === 'complete' && !label.is_prescription} kitten={lifeStageOf(label.product_name) === 'kitten'} />
 
       {candidates.length > 0 && !match && <div className="scan-block"><h2>{w('Is it one of these?', '是其中一款吗？', 'Adakah salah satu daripada ini?')}</h2>
         <div className="scan-candidates">{candidates.map(p => <button key={p.id} onClick={() => setMatch(p)}><span className="scan-card-image"><ShoppingImage key={p.image_url} url={p.image_url} name={p.name_en} /></span><span>{p.name_en}{p.weight_g ? ` · ${p.weight_g}g` : ''}</span></button>)}</div>

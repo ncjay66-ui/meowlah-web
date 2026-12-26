@@ -39,5 +39,16 @@ assert.ok(s.recommend({category:'dry',food_purpose:'complete',product_name:'Kitt
 assert.deepEqual(s.recommend({category:'dry',food_purpose:'complete',product_name:'Tuna'},100),[]);
 for(const z of ['Asia/Kuala_Lumpur','Asia/Kuching','Asia/Singapore','Asia/Jakarta','Europe/Moscow',undefined]) assert.equal(s.scanAllowedIn(z),true,String(z));
 for(const z of ['Europe/London','Europe/Berlin','Europe/Zurich','Atlantic/Reykjavik','Asia/Nicosia']) assert.equal(s.scanAllowedIn(z),false,z);
+
+const g=load('@/lib/ingredients',__filename), l=load('@/lib/label-reading',__filename);
+const kinds=t=>g.parseIngredients(t).map(i=>i.kind).join();
+assert.equal(kinds('Chicken, Water Sufficient for Processing, Lamb Heart, Lamb Lung, New Zealand Green Mussel, Flaxseed Flakes, Dried Kelp, Taurine, Vitamin E Supplement.'),'meat,water,organ,organ,meat,fibre,fibre,nutrient,nutrient');
+assert.equal(kinds('Corn, Poultry by-product meal, Chicken by-products, Corn gluten meal, Rice bran, Tuna meal, Animal fat, Beef Meat and Bone Meal, Meat and animal derivatives (chicken 14%), Natural chicken flavour, Colours'),'grain,unnamed,byproduct,plantprotein,grain,meal,fat,meal,unnamed,flavour,additive');
+assert.deepEqual(g.parseIngredients('Ingredients: Chicken fat (preserved with mixed tocopherols, citric acid), Salmon (26%), Zyxwv')
+  .map(i=>[i.kind,i.percent]),[['fat',null],['meat',26],['unknown',null]],'brackets stay together; unknown stays unknown');
+const d=l.dryMatter({protein:11,fat:5,moisture:80,ash:null,fiber:1.6});
+assert.deepEqual([Math.round(d.protein),Math.round(d.fat),Math.round(d.fiber),Math.round(d.rest),d.restIncludes],[55,25,8,12,['ash']]);
+assert.equal(l.dryMatter({protein:60,fat:40,moisture:10,ash:null,fiber:null}).rest,null,'impossible totals are not drawn');
+const f=l.firstFive(g.parseIngredients('Water, Corn, Chicken meal, Rice, Tuna, Fish oil'));assert.deepEqual([f.total,f.animal,f.first.kind],[5,2,'grain']);
 console.log(`PASS: scan self-match ${found}/${scored.length}; recommendations same type, life stage, ranked by score; region gate`);
 if(missed.length)console.log('missed:',missed.join(' ; '));
