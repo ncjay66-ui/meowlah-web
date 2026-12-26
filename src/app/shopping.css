@@ -165,6 +165,11 @@
 .shop-note{font-size:12px;
   color:#73796f;
   line-height:1.7}
+.shop-widened{margin:0 0 12px;
+  padding:10px 12px;
+  background:#f6efe2;
+  color:#5f5138;
+  border-radius:10px}
 .shop-score-help{margin:0 0 12px;
   padding:10px 12px;
   background:#fff;

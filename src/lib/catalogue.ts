@@ -2,14 +2,35 @@ import library from '@/data/product-library.json';
 import type { Product, ProductFilters } from './api';
 import { malaysiaProducts, halalStatus, marketReview } from './malaysia';
 import type { Lang } from './language';
-import { merchantLink } from './shopping';
+import { hasPublishedScore, merchantLink } from './shopping';
 
 export const isCatSupply = (p: Product) => ['toys','litter','litter_box','scratchers','carrier'].includes(p.category);
 const hasAffiliateOffer = (p: Product) => !!(merchantLink(p, 'shopee')?.affiliate || merchantLink(p, 'lazada')?.affiliate);
-export const catalogueProducts: Product[] = [...malaysiaProducts, ...(library as Product[]).filter(p => !malaysiaProducts.some(m => m.id === p.id))]
+const libraryById = new Map((library as Product[]).map(p => [p.id, p]));
+/** 精选商品是人工维护的静态数据，不含最新评分；评分字段一律以 sync-scores 同步来的为准。 */
+function withSyncedScore(p: Product): Product {
+  const l = libraryById.get(p.id);
+  return l ? { ...p, final_score: l.final_score, grade: l.grade, score_status: l.score_status, score_version: l.score_version } : p;
+}
+export const catalogueProducts: Product[] = [...malaysiaProducts.map(withSyncedScore), ...(library as Product[]).filter(p => !malaysiaProducts.some(m => m.id === p.id))]
   .filter((p,index,items)=>items.findIndex(other=>other.id===p.id)===index)
   .filter(p => !!p.image_url && hasAffiliateOffer(p) && marketReview(p.id)?.availability !== 'out_of_stock_observed');
-export function selectCatalogue(filters: ProductFilters, query: string, halal: string, scope: string, lang: Lang) {
+/**
+ * 有评分的排前面。湿粮、干粮、冻干、零食的等级不能互相比较，
+ * 所以只在各组内按分数排，再按名次轮流取（各组第 1、各组第 2……），不跨组比分。
+ * 没评分的保持原顺序。
+ */
+function scoredFirst(items: Product[]): Product[] {
+  const group = (p: Product) => p.food_purpose === 'complementary' ? 'z_treat' : p.category;
+  const groups = new Map<string, Product[]>();
+  for (const p of items) if (hasPublishedScore(p)) groups.set(group(p), [...(groups.get(group(p)) ?? []), p]);
+  const ranked = [...groups].sort(([a], [b]) => a < b ? -1 : 1)
+    .flatMap(([, list]) => [...list].sort((a, b) => b.final_score! - a.final_score!).map((p, rank) => ({ p, rank })))
+    .sort((a, b) => a.rank - b.rank).map(x => x.p);
+  return [...ranked, ...items.filter(p => !hasPublishedScore(p))];
+}
+type CatalogueResult = { items: Product[]; total: number; widened?: boolean };
+export function selectCatalogue(filters: ProductFilters, query: string, halal: string, scope: string, lang: Lang): CatalogueResult {
   const q = query.trim().toLowerCase();
   let items = catalogueProducts.filter(p => (!q || `${p.name_en} ${p.name_zh || ''} ${p.name_bm || ''} ${p.brand}`.toLowerCase().includes(q)) &&
     (!filters.category || p.category === filters.category) && (!filters.is_local_brand || p.is_local_brand) &&
@@ -19,6 +40,12 @@ export function selectCatalogue(filters: ProductFilters, query: string, halal: s
     const r = marketReview(p.id); if (!r) return false;
     return lang !== 'bm' || isCatSupply(p) || ['verified','brand_claim','pork_free_claim'].includes(halalStatus(r));
   });
+  // 精选里没有符合条件的，就改为显示全部商品，由页面说明，不让访客看到空页
+  if (scope === 'recommended' && !items.length) {
+    const all = selectCatalogue(filters, query, halal, 'all', lang);
+    return all.total ? { ...all, widened: true } : all;
+  }
+  if (!filters.sort_by || filters.sort_by === 'score_desc') items = scoredFirst(items);
   const priority = (p: Product) => isCatSupply(p) ? 3 : ({verified:0,brand_claim:1,pork_free_claim:2,expired_evidence:4,unverified:5})[halalStatus(marketReview(p.id))];
   if (lang === 'bm' && filters.sort_by === 'score_desc') items = [...items].sort((a,b)=>priority(a)-priority(b));
   if (filters.sort_by?.startsWith('price')) items = [...items].sort((a,b)=>a.price_myr==null ? b.price_myr==null?0:1 : b.price_myr==null?-1:(a.price_myr-b.price_myr)*(filters.sort_by==='price_asc'?1:-1));
