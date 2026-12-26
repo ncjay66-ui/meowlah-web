@@ -3,7 +3,8 @@ import type { Lang } from '@/lib/locale';
 import { LANG_TO_PREFIX } from '@/lib/locale';
 import { halalLabel, type HalalStatus } from '@/lib/malaysia';
 import { buildHalalReport, type HalalEntry } from '@/lib/halal-report';
-import { halalCopy as C, regulatorySources } from '@/lib/halal-copy';
+import { halalCopy as C, muftiSource, regulatorySources } from '@/lib/halal-copy';
+import { halalBrandCopy as B, halalBrands } from '@/lib/halal-brands';
 
 /**
  * 服务端组件（没有 'use client'）—— 内容必须出现在 HTML 里，
@@ -88,6 +89,42 @@ export default function HalalReport({ lang }: { lang: Lang }) {
             ))}
           </ul>
         </div>
+      </Section>
+
+      {/* 常被问到的品牌 */}
+      <Section title={B.heading[lang]}>
+        <p className="mb-3">{B.intro[lang]}</p>
+        <nav className="flex flex-wrap gap-2 mb-4" aria-label={B.heading[lang]}>
+          {halalBrands.map((b) => (
+            <a key={b.slug} href={`#${b.slug}`} className="min-h-11 inline-flex items-center rounded-full border border-gray-200 bg-white px-4 text-[13px] font-semibold text-gray-800">{b.name}</a>
+          ))}
+        </nav>
+        <div className="space-y-3">
+          {halalBrands.map((b) => (
+            <section key={b.slug} id={b.slug} className="scroll-mt-20 bg-white rounded-2xl border border-gray-100 p-4">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <h3 className="text-[15px] font-bold text-gray-900">{B.question[lang](b.name)}</h3>
+                <span className={`shrink-0 text-[11px] px-2 py-1 rounded-full border ${TIER_STYLE[b.status].chip}`}>{halalLabel(b.status, lang)}</span>
+              </div>
+              <p className="mt-2 font-medium text-gray-900">{b.answer[lang]}</p>
+              <ul className="mt-2 list-disc pl-5 space-y-1 text-[13px]">
+                {b.found[lang].map((f) => <li key={f}>{f}</li>)}
+              </ul>
+              <p className="mt-3 text-[12px] text-gray-500">
+                {C.checkedLabel[lang]} {b.checkedAt} · {C.sourceLabel[lang]}:{' '}
+                {b.sources.map((s, i) => (
+                  <span key={s.url}>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="text-sky-700 hover:underline">{s.label}</a></span>
+                ))}
+              </p>
+            </section>
+          ))}
+        </div>
+      </Section>
+
+      {/* 宗教司署的说明 */}
+      <Section title={C.muftiHeading[lang]}>
+        <p>{C.muftiBody[lang]}</p>
+        <p className="mt-2 text-[12px]"><a href={muftiSource.url} target="_blank" rel="nofollow noopener noreferrer" className="text-sky-700 hover:underline">{muftiSource.label}</a></p>
       </Section>
 
       {/* 那该看什么 */}

@@ -70,7 +70,7 @@ function toEntry(p: Product): HalalEntry {
     expires: r?.certificate_expires ?? null,
     scope: r?.certificate_scope ?? null,
     source: r?.halal_source ?? null,
-    checkedAt: r?.checked_at ?? null,
+    checkedAt: r?.halal_checked_at ?? r?.checked_at ?? null,
     variantRequired: r?.variant_required ?? false,
   };
 }

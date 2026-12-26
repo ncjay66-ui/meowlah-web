@@ -72,6 +72,19 @@ export const halalCopy = {
     zh: '需要说明：DVS 那份声明针对的是「动物饲料」这个大类，起因是一个关于家禽饲料的问题。宠物食品是否完全适用同一定义，是业界的理解，声明本身并未逐字写明。若情况有变，我们会更新本页。',
   } as L<string>,
 
+  // ── 宗教司署对宠物食品的说明 ───────────────────────────────
+  muftiHeading: {
+    en: 'What the Federal Territory Mufti’s office says about pet food',
+    bm: 'Apa kata Jabatan Mufti Wilayah Persekutuan tentang makanan haiwan',
+    zh: '联邦直辖区宗教司署怎么说宠物食品',
+  } as L<string>,
+
+  muftiBody: {
+    en: 'In October 2025 the office answered this question directly (Irsyad Hukum no. 937). It said pet food does not need a halal logo, because that duty applies to people and not to animals, and that it is enough for owners to know what the product contains. It also said owners should make sure the food contains no prohibited or najis ingredients: if the label shows pork, pork derivatives or doubtful ingredients, najis mughallazah can pass to people through direct contact or the cat’s saliva. In short, read the ingredient list — words like “pork” and “pork derivatives”, and vague ones like “meat derivatives”.',
+    bm: 'Pada Oktober 2025, jabatan itu menjawab soalan ini secara langsung (Irsyad Hukum Siri ke-937). Ia menyatakan tiada keperluan meletakkan logo halal pada makanan haiwan, kerana taklif syarak terpakai kepada manusia dan bukan haiwan, dan memadai pemilik mengetahui kandungan produk. Ia juga menyatakan pemilik perlu memastikan makanan itu tidak mengandungi bahan yang haram dan bernajis: jika label menunjukkan pork, pork derivatives atau bahan yang meragukan, najis mughallazah boleh berpindah melalui sentuhan langsung atau jilatan air liur haiwan. Ringkasnya, baca senarai bahan — perkataan seperti “pork” dan “pork derivatives”, serta istilah kabur seperti “meat derivatives”.',
+    zh: '2025 年 10 月，该署直接回答过这个问题（Irsyad Hukum 第 937 号）。它说明：宠物食品不需要清真标志，因为这项宗教义务适用于人，不适用于动物，主人知道产品含有什么就足够。它同时指出，主人应确保食品不含违禁或不洁的成分：如果标签写有 pork、pork derivatives 或存疑的成分，重度不洁（najis mughallazah）可能通过直接接触或猫的唾液传给人。简单说，要看成分表 —— 留意 “pork”、“pork derivatives”，以及 “meat derivatives” 这类含糊的写法。',
+  } as L<string>,
+
   // ── 那该看什么？────────────────────────────────────────────
   lookForHeading: {
     en: 'So what should you look for instead?',
@@ -223,7 +236,20 @@ export const halalCopy = {
  * 监管一节的引用来源 —— 每条都是可点开核对的公开报道/官方页面。
  * 这是整页可信度的支点，不要删，也不要加没亲自核对过的链接。
  */
+export const muftiSource = {
+  label: 'Pejabat Mufti Wilayah Persekutuan — Irsyad Hukum Siri ke-937 (11 Okt 2025)',
+  url: 'https://muftiwp.gov.my/en/artikel/irsyad-fatwa/irsyad-fatwa-umum-cat/6392-irsyad-hukum-siri-ke-937-makanan-haiwan-adakah-perlu-halal-dan-suci',
+};
+
 export const regulatorySources: { label: Record<Lang, string>; url: string }[] = [
+  {
+    label: {
+      en: 'JAKIM Halal Management Division — “to date JAKIM has never given any halal confirmation to animal food products” (in a reply about livestock feed)',
+      bm: 'Bahagian Pengurusan Halal JAKIM — “sehingga kini JAKIM tidak pernah memberi sebarang pengesahan halal kepada produk makanan haiwan” (penjelasan isu makanan haiwan ternakan)',
+      zh: 'JAKIM 清真管理处 ——「至今 JAKIM 从未给予任何动物食品清真确认」（回应牲畜饲料传言时的说明）',
+    },
+    url: 'https://sites.google.com/islam.gov.my/skkbph/isu-isu-tular-halal/lain-lain',
+  },
   {
     label: {
       en: 'Dept. of Veterinary Services via Bernama, 2 June 2023 — "Halal certification by Jakim does not cover animal feed"',

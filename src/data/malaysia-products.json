@@ -233,11 +233,12 @@
       "merchant": "POWERCAT Official Store · Shopee",
       "buy_url": "https://shopee.com.my/powercat.os",
       "product_source": "https://powercat.my/product/fresh-chicken/",
-      "halal_status": "pork_free_claim",
-      "halal_source": "https://powercat.my/contact-us/",
+      "halal_status": "brand_claim",
+      "halal_source": "https://powercat.my/about-us/",
       "certificate_expires": null,
       "life_stage": "adult_1_plus",
-      "buy_kind": "store"
+      "buy_kind": "store",
+      "halal_checked_at": "2026-12-26"
     }
   },
   {
@@ -274,11 +275,12 @@
       "merchant": "POWERCAT Official Store · Shopee",
       "buy_url": "https://shopee.com.my/powercat.os",
       "product_source": "https://powercat.my/product/fresh-chicken/",
-      "halal_status": "pork_free_claim",
-      "halal_source": "https://powercat.my/contact-us/",
+      "halal_status": "brand_claim",
+      "halal_source": "https://powercat.my/about-us/",
       "certificate_expires": null,
       "life_stage": "adult_1_plus",
-      "buy_kind": "store"
+      "buy_kind": "store",
+      "halal_checked_at": "2026-12-26"
     }
   },
   {

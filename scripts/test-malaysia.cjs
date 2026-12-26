@@ -8,9 +8,9 @@ new Function('module','exports','require',code)(moduleRecord,moduleRecord.export
 const m=moduleRecord.exports;
 assert.equal(new Set(data.map(p=>p.id)).size,data.length);
 assert.equal(m.curatedProducts({is_halal:true}).total,0);
-assert.equal(m.curatedProducts({},'', 'brand_claim').total,4);
+assert.equal(m.curatedProducts({},'', 'brand_claim').total,6);
 assert.ok(m.curatedProducts({},'', 'brand_claim').items.every(p=>!['toys','litter','litter_box','scratchers','carrier'].includes(p.category)),'halal evidence filters apply only to cat food');
-assert.equal(m.curatedProducts({},'', 'pork_free_claim').total,4);
+assert.equal(m.curatedProducts({},'', 'pork_free_claim').total,2);
 assert.equal(m.curatedProducts({},'', 'expired_evidence').total,1);
 assert.equal(m.curatedProducts({},'Whiskas').total,2);
 assert.equal(m.curatedProducts({category:'wet',max_price:10}).total,3);

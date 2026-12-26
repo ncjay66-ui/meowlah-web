@@ -7,7 +7,7 @@ export interface MarketReview {
   checked_at: string; market: string; availability: string; region: string;
   merchant: string; buy_url: string; product_source: string; buy_kind?: string;
   sales_evidence?: { sold?: string; rating?: number; reviews?: number; ships_from?: string; source?: string; note?: string };
-  halal_status: HalalStatus; halal_source: string | null; certificate_expires: string | null;
+  halal_status: HalalStatus; halal_checked_at?: string; halal_source: string | null; certificate_expires: string | null;
   certificate_image?: string; certifier?: string; certificate_number?: string; certificate_scope?: string; variant_required?: boolean;
   life_stage: string;
 }
