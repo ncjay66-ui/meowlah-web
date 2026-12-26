@@ -19,11 +19,11 @@ export interface Product {
 
 export interface ProductNutritionDetail {
   protein_pct: number; fat_pct: number; moisture_pct: number;
-  ash_pct: number; fiber_pct: number;
+  ash_pct: number | null; fiber_pct: number | null; // null = 标签未申报
   calcium_pct: number | null; phosphorus_pct: number | null;
   taurine_mg: number | null; carb_pct_calc: number | null;
   ingredients_raw: string | null; flagged_ingredients: string[] | null;
-  verified: boolean; source: string | null;
+  verified: boolean; source: string | null; source_url?: string | null;
 }
 
 export interface ProductScoreDetail {

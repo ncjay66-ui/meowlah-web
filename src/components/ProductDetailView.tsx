@@ -197,7 +197,8 @@ export default function ProductDetailView({ product }: Props) {
     return () => observer.disconnect();
   }, []);
 
-  const nutrition = product.nutrition;
+  // 未核验的营养值是录入时的占位数字（例如一律 30/10/10），不能当作标签数据展示
+  const nutrition = product.nutrition?.verified ? product.nutrition : null;
   const score = product.score_status === 'current' && product.score_version &&
     product.score?.engine_version === product.score_version ? product.score : null;
   const gradeStyle = score?.grade ? (GRADE_STYLES[score.grade] ?? GRADE_STYLES['C']) : null;
@@ -319,7 +320,9 @@ export default function ProductDetailView({ product }: Props) {
       <div ref={buyRef}><BuyingOptions product={product} /></div>
       <details className="bg-white rounded-2xl p-5 text-sm text-gray-600">
         <summary className="cursor-pointer font-semibold">{w('About this data & score', '数据与评分依据', 'Tentang data & skor')}</summary>
-        <p className="mt-3">{w('Source recorded in catalogue:', '商品资料记录的来源：', 'Sumber dalam katalog:')} {nutrition?.source || w('Not provided', '暂未提供', 'Tidak diberikan')}</p>
+        <p className="mt-3">{w('Source recorded in catalogue:', '商品资料记录的来源：', 'Sumber dalam katalog:')} {nutrition?.source_url
+          ? <a href={nutrition.source_url} target="_blank" rel="noopener nofollow" className="underline text-emerald-700">{(() => { try { return new URL(nutrition.source_url).hostname.replace(/^www\./, ''); } catch { return w('Label source', '标签来源', 'Sumber label'); } })()}</a>
+          : nutrition?.source || w('Not provided', '暂未提供', 'Tidak diberikan')}</p>
         <p className="mt-2">{w('Score calculated:', '评分计算时间：', 'Skor dikira:')} {score?.computed_at && Number.isFinite(Date.parse(score.computed_at)) ? new Date(score.computed_at).toISOString().slice(0,10) : '—'}</p>
         <p className="mt-2">{w('The score summarises available nutrition data. It does not establish suitability for every cat or verify the current merchant listing.', '评分概括现有营养资料，不代表适合每只猫，也不等于已核验商家的当前商品。', 'Skor merumuskan data nutrisi yang ada, bukan jaminan kesesuaian untuk setiap kucing atau pengesahan penyenaraian penjual.')}</p>
       </details>
@@ -442,8 +445,9 @@ export default function ProductDetailView({ product }: Props) {
               <NutritionBar label={tr('nutr.moisture')} value={nutrition.moisture_pct} color="bg-sky-400" max={100} />
             </div>
             <div>
-              <NutritionBar label={tr('nutr.fiber')} value={nutrition.fiber_pct} color="bg-lime-500" max={10} />
-              <NutritionBar label={tr('nutr.ash')} value={nutrition.ash_pct} color="bg-gray-400" max={15} />
+              {nutrition.fiber_pct != null && <NutritionBar label={tr('nutr.fiber')} value={nutrition.fiber_pct} color="bg-lime-500" max={10} />}
+              {nutrition.ash_pct != null && <NutritionBar label={tr('nutr.ash')} value={nutrition.ash_pct} color="bg-gray-400" max={15} />}
+              {nutrition.ash_pct == null && <p className="text-[11px] text-gray-400">{w('Ash: not declared on label', '灰分：标签未申报', 'Abu: tidak dinyatakan pada label')}</p>}
               {carbDm != null && (
                 <NutritionBar
                   label={tr('nutr.carbs')}
