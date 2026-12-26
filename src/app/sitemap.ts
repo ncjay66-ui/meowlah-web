@@ -45,6 +45,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ),
     },
     {
+      url: `${SITE}/scan`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+      alternates: langAlternates((l) => (l === 'en' ? `${SITE}/scan` : `${SITE}/${l === 'bm' ? 'ms' : 'zh'}/scan`)),
+    },
+    {
       url: `${SITE}/community`,
       lastModified,
       changeFrequency: 'weekly',

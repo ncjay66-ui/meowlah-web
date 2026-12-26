@@ -545,3 +545,53 @@ html{scroll-behavior:auto}
 
 /* Malaysian catalogue evidence */
 .shop-evidence{background:#f1f5ee;border:1px solid #dbe5d5;border-radius:20px;padding:24px;margin:24px 0;color:#294a39}.shop-evidence h2{font-size:22px;margin:10px 0;font-weight:700}.shop-evidence p{font-size:14px;line-height:1.8;margin:8px 0}.shop-evidence-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px}.shop-evidence-links a{text-decoration:underline;font-size:13px}.shop-evidence-guide{display:inline-block;font-size:13px;font-weight:600;color:#1f6b4d;text-decoration:underline;text-underline-offset:3px}.shop-evidence-guide:hover{opacity:.78}.shop-halal-status{display:block;font-size:11px;line-height:1.6;color:#655431;background:#f7f1e5;border-radius:7px;padding:6px 8px;margin:10px 0}.shop-toolbar{flex-wrap:wrap}.shop-toolbar select{max-width:280px}.shop-market-intro{margin:16px 0 22px;padding:17px 20px}.shop-market-intro h2{font-size:19px;margin:6px 0}.shop-market-intro p{font-size:12px;line-height:1.6;margin:5px 0}@media(max-width:600px){.shop-evidence{padding:18px}.shop-market-intro{padding:14px 16px;margin:12px 0 18px}.shop-market-intro h2{font-size:17px}.shop-market-intro p{font-size:11px}.shop-toolbar select{max-width:235px}}
+
+/* 拍照分析 /scan */
+.scan{max-width:720px}
+.scan h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:8px 0}
+.scan h2{font-size:19px;margin-bottom:10px}
+.scan-steps{display:flex;gap:8px;list-style:none;margin:18px 0 22px;padding:0;font-size:13px}
+.scan-steps li{flex:1;border-top:3px solid #dfe5dc;padding-top:7px;color:#68736c}
+.scan-steps li[aria-current]{border-color:#253f31;color:#253f31;font-weight:700}
+.scan-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scan-photo{position:relative;border:2px dashed #b9c4b7;border-radius:16px;padding:26px 14px;text-align:center;cursor:pointer;background:#fff;display:flex;flex-direction:column;gap:6px;justify-content:center;min-height:140px}
+.scan-photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.scan-photo:focus-within{outline:3px solid #7ea08b}
+.scan-photo span{font-size:12px;color:#5c675f}
+.scan-photo-done{border:2px solid #3e7a57;background:#eef6f0}
+.scan-tip{font-size:13px;color:#5c675f;margin:12px 0;line-height:1.5}
+.scan-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:14px 0}
+.scan-check input{width:20px;height:20px;flex:none}
+.scan-main{width:100%;min-height:50px;font-size:16px;justify-content:center;text-align:center}
+.scan button:disabled{opacity:.45;cursor:not-allowed}
+.scan-text-button{display:block;margin:12px auto 0;padding:10px;text-decoration:underline;font-size:14px;color:#253f31}
+.scan-fields,.scan-numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.scan-numbers{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.scan-fields label,.scan-numbers label,.scan-wide{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.scan-wide{margin-bottom:12px}
+.scan form input:not([type=checkbox]),.scan select,.scan textarea{width:100%;min-height:44px;border:1px solid #c9d1c6;border-radius:10px;padding:9px 11px;font-size:16px;font-weight:400;background:#fff;color:#243b32}
+.scan-warn,.scan-error{border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px;background:#fff5dc;color:#6b4c00}
+.scan-error{background:#fdeceb;color:#96231c}
+.scan-score,.scan-block{background:#fff;border:1px solid #e5e8e1;border-radius:18px;padding:18px;margin-bottom:16px}
+.scan-score{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.scan-score dl,.scan-score ul{grid-column:1/-1}
+.scan-score small{color:#7a5a00}
+.scan-grade{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:900;color:#fff;background:#2f7a52}
+.scan-grade-S{background:#6b46c1}.scan-grade-C{background:#8a6a00}.scan-grade-D{background:#b4530a}.scan-grade-F{background:#b3261e}
+.scan-score dl div{display:grid;grid-template-columns:130px 1fr 30px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+.scan-score dd{height:8px;background:#e9eee7;border-radius:8px;overflow:hidden}
+.scan-score dd i{display:block;height:100%;background:#3e7a57}
+.scan-score ul{padding-left:18px;list-style:disc;font-size:13px;line-height:1.7}
+.scan-card{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:12px 0;border-top:1px solid #eef0eb;font-size:14px}
+.scan-card p{margin:4px 0 8px;color:#5c675f}
+.scan-card-image{display:block;width:84px;height:84px}
+.scan-card-image img{width:100%;height:100%;object-fit:contain}
+.scan-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.scan-links a{padding:9px 13px;border-radius:10px;border:1px solid #c9d1c6;font-weight:700;font-size:13px}
+.scan-links .scan-buy{color:#fff;border:0;background:#c93b1c}
+.scan-links .scan-buy-lazada{background:#10156f}
+.scan-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.scan-candidates button{border:1px solid #d7ddd4;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;text-align:center}
+.shop-scan-entry{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:16px 20px;border-radius:16px;background:#253f31;color:#fff}
+.shop-scan-entry strong{display:block;font-size:17px}
+.shop-scan-entry small{opacity:.85;font-size:13px}
