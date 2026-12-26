@@ -606,6 +606,13 @@ label.scan-text-button{width:max-content;max-width:100%}
 .scan-links button,.scan-links .scan-file{padding:9px 13px;border-radius:10px;border:1px solid #c9d1c6;font-weight:700;font-size:13px}
 .scan-ask>div{display:grid;gap:10px}
 .scan-ask button{min-height:54px;border-radius:12px;border:2px solid #3e7a57;font-weight:700;font-size:16px;background:#fff}
+.feed-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.feed-fields label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}
+.feed-fields input,.feed-fields select{width:100%;min-height:44px;border:1px solid #c9d1c6;border-radius:10px;padding:8px 10px;font-size:16px;font-weight:400;background:#fff;color:#243b32}
+.feed-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}
+.feed-result div{background:#eaf4ec;border-radius:12px;padding:11px 12px}
+.feed-result strong{display:block;font-size:17px;color:#1f5a38}
+.feed-result span{font-size:12px;color:#4f5b53}
 .read-embed .scan-block{border:0;border-radius:16px;padding:20px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
 .read-embed .scan-block:last-child{margin-bottom:0}
 .read-embed h2{font-size:15px;font-weight:700;margin-bottom:10px;color:#1f2937}

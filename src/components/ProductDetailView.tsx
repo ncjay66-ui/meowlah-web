@@ -3,11 +3,13 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import BuyingOptions from './BuyingOptions';
 import FlavourLinks from './FlavourLinks';
+import FeedingCostCard from './FeedingCostCard';
 import LabelReading from './LabelReading';
 import MarketEvidence from './MarketEvidence';
 import ShoppingImage from './ShoppingImage';
 import { referencePrice, purpose, scoreGroupLabel, SCORED_DIMENSIONS, words } from '@/lib/shopping';
 import { localePath } from '@/lib/locale';
+import { labelEnergy, packGrams } from '@/lib/feeding-cost';
 import { lifeStageOf } from '@/lib/scan-match';
 import { priceSource } from '@/lib/prices';
 import { ProductDetail, CATEGORY_COLORS } from '@/lib/api';
@@ -128,6 +130,8 @@ export default function ProductDetailView({ product }: Props) {
   // 详情接口的 score 里不一定带 food_purpose，以产品本身的分类为准
   const isComplementary = (score?.food_purpose ?? product?.food_purpose) === 'complementary';
 
+  const energy = labelEnergy(product.id);
+  const youngCat = lifeStageOf(product.name_en) === 'kitten' || /\b(junior|second age)\b/i.test(product.name_en);
   const isWet = (nutrition?.moisture_pct ?? 0) > 25;
   // 旧资料是名称，审核入库的可能是整条记录；一律只取名称
   const flagged = (nutrition?.flagged_ingredients ?? []).map(f => typeof f === 'string' ? f : f.name_en).filter(Boolean);
@@ -401,6 +405,11 @@ export default function ProductDetailView({ product }: Props) {
             </div>
           )}
         </div>
+      )}
+
+      {/* 只有品牌公布热量的成猫主食才显示；幼猫的需求不同 */}
+      {energy && product.food_purpose === 'complete' && !product.is_prescription && !youngCat && (
+        <div className="read-embed"><FeedingCostCard key={product.id} lang={lang} kcal={energy.kcal_per_kg} kcalSource={energy.source} price={displayPrice ? Number(displayPrice) : null} grams={packGrams(product)} /></div>
       )}
 
       {/* ── 标签讲解：与拍照结果页共用同一个组件 ── */}

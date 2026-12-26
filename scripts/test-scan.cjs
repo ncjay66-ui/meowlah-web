@@ -50,5 +50,12 @@ const d=l.dryMatter({protein:11,fat:5,moisture:80,ash:null,fiber:1.6});
 assert.deepEqual([Math.round(d.protein),Math.round(d.fat),Math.round(d.fiber),Math.round(d.rest),d.restIncludes],[55,25,8,12,['ash']]);
 assert.equal(l.dryMatter({protein:60,fat:40,moisture:10,ash:null,fiber:null}).rest,null,'impossible totals are not drawn');
 const f=l.firstFive(g.parseIngredients('Water, Corn, Chicken meal, Rice, Tuna, Fish oil'));assert.deepEqual([f.total,f.animal,f.first.kind],[5,2,'grain']);
+const fc=load('@/lib/feeding-cost',__filename);
+const c4=fc.feedingCost(4,3440,30,1200);   // 4 kg 的猫：189.8–253.1 kcal
+assert.deepEqual([c4.grams.map(Math.round),c4.day.map(x=>+x.toFixed(2)),c4.packDays.map(Math.round)],[[55,74],[1.38,1.84],[16,22]]);
+assert.equal(fc.feedingCost(4,3440,0,1200),null);assert.equal(fc.feedingCost(4,NaN,30,1200),null);
+assert.deepEqual([['Whiskas Tuna 1.2kg',1200],['Sheba 70g x 24',null],['RC (400g/2kg/4kg)',null],['Kenko 18kg (4 x 4.5kg)',null],['No size',null],['Purina 10kg + Free Blind',null]].map(([n])=>fc.packGrams({weight_g:null,name_en:n})),[1200,null,null,null,null,null]);
+const energy=load('@/data/label-energy.json',__filename);
+for(const [id,e] of Object.entries(energy)){const p=catalogueProducts.find(x=>x.id===id);if(!p)continue;const [lo,hi]=p.category==='dry'?[3000,4600]:[450,1600];assert.ok(e.kcal_per_kg>=lo&&e.kcal_per_kg<=hi,`${p.name_en} ${e.kcal_per_kg}`);assert.match(e.source,/^https:/);}
 console.log(`PASS: scan self-match ${found}/${scored.length}; recommendations same type, life stage, ranked by score; region gate`);
 if(missed.length)console.log('missed:',missed.join(' ; '));

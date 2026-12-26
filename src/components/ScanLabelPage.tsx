@@ -6,6 +6,7 @@ import { localePath, type Lang } from '@/lib/locale';
 import { hasPublishedScore, merchantLink, money, recordShoppingEvent, scoreGroupLabel, SCORED_DIMENSIONS, words, type Merchant } from '@/lib/shopping';
 import { findCandidates, lifeStageOf, recommend, scanAllowedIn, type ScanLabel } from '@/lib/scan-match';
 import ScanCamera, { encodeFile } from './ScanCamera';
+import FeedingCostCard from './FeedingCostCard';
 import LabelReading from './LabelReading';
 import ShoppingImage from './ShoppingImage';
 
@@ -13,17 +14,17 @@ const API = process.env.NEXT_PUBLIC_API_URL || 'https://meowlah-production.up.ra
 const NUMBERS = ['protein', 'fat', 'moisture', 'ash', 'fiber', 'calcium', 'phosphorus'] as const;
 const LIMITS = { protein: 95, fat: 70, moisture: 99, ash: 20, fiber: 15, calcium: 5, phosphorus: 5 };
 type NumberKey = typeof NUMBERS[number];
-type Form = Record<NumberKey | 'brand' | 'product_name' | 'category' | 'food_purpose' | 'weight_g' | 'ingredients', string> & { is_prescription: boolean };
+type Form = Record<NumberKey | 'brand' | 'product_name' | 'category' | 'food_purpose' | 'weight_g' | 'ingredients' | 'kcal_per_kg', string> & { is_prescription: boolean };
 interface ReadResult extends Partial<Record<NumberKey, number | null>> {
   readable: boolean; impossible?: boolean; unit?: string; unsure?: string[]; animal: string; brand: string; product_name: string; category: string | null;
-  food_purpose: string | null; is_prescription: boolean; weight_g: number | null; ingredients: string;
+  food_purpose: string | null; is_prescription: boolean; weight_g: number | null; ingredients: string; kcal_per_kg?: number | null;
 }
 interface Report {
   not_applicable?: boolean; grade: string; final_score: number; dimension_scores: Record<string, number>;
   dm_protein: number; dm_fat: number; not_declared: string[];
   flagged: { name_en: string; name_zh: string | null; name_bm: string | null; reason_en?: string | null; reason_zh?: string | null; reason_bm?: string | null }[];
 }
-const EMPTY: Form = { brand: '', product_name: '', category: '', food_purpose: '', weight_g: '', ingredients: '', protein: '', fat: '', moisture: '', ash: '', fiber: '', calcium: '', phosphorus: '', is_prescription: false };
+const EMPTY: Form = { brand: '', product_name: '', category: '', food_purpose: '', weight_g: '', ingredients: '', protein: '', fat: '', moisture: '', ash: '', fiber: '', calcium: '', phosphorus: '', kcal_per_kg: '', is_prescription: false };
 
 const CONSENT_KEY = 'ml_scan_consent';
 /** 评分必需的栏位；AI 没读到的才请客人补，其余直接出结果。 */
@@ -178,7 +179,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
       food_purpose: f.food_purpose as ScanLabel['food_purpose'], is_prescription: f.is_prescription,
       weight_g: num(f.weight_g), ingredients: f.ingredients.trim(),
       protein: Number(f.protein), fat: Number(f.fat), moisture: Number(f.moisture),
-      ash: num(f.ash), fiber: num(f.fiber), calcium: num(f.calcium), phosphorus: num(f.phosphorus),
+      ash: num(f.ash), fiber: num(f.fiber), calcium: num(f.calcium), phosphorus: num(f.phosphorus), kcal_per_kg: num(f.kcal_per_kg),
     };
     setReport(await post('/scan/score', { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }));
     setLabel(d); setMatch(null); setSent(false); setKeep(false);
@@ -316,6 +317,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
         <label>{w('Type *', '类型 *', 'Jenis *')}<select required value={form.category} onChange={e => set('category', e.target.value)}><option value="">{w('Choose', '请选择', 'Pilih')}</option><option value="dry">{w('Dry', '干粮', 'Kering')}</option><option value="wet">{w('Wet', '湿粮', 'Basah')}</option><option value="freeze_dried">{w('Freeze-dried', '冻干', 'Kering beku')}</option><option value="treat">{w('Treat', '零食', 'Snek')}</option></select></label>
         <label>{w('The pack says *', '包装标示 *', 'Pek menyatakan *')}<select required value={form.food_purpose} onChange={e => set('food_purpose', e.target.value)}><option value="">{w('Choose', '请选择', 'Pilih')}</option><option value="complete">{w('Complete food (main meal)', '主食 / Complete', 'Makanan lengkap')}</option><option value="complementary">{w('Complementary or treat', '辅食、零食 / Complementary', 'Pelengkap atau snek')}</option></select></label>
         <label>{w('Net weight (g)', '净重（克）', 'Berat bersih (g)')}<input inputMode="numeric" type="number" min={1} max={50000} step={1} value={form.weight_g} onChange={e => set('weight_g', e.target.value)} /></label>
+        <label>{w('Energy (kcal/kg)', '热量（kcal/kg）', 'Tenaga (kcal/kg)')}<input inputMode="numeric" type="number" min={200} max={7000} step={1} value={form.kcal_per_kg} onChange={e => set('kcal_per_kg', e.target.value)} /></label>
       </div>
       <label className="scan-wide">{w('Ingredients *', '配料表 *', 'Bahan *')}<textarea required minLength={5} maxLength={5000} rows={6} value={form.ingredients} onChange={e => set('ingredients', e.target.value)} /></label>
       <div className="scan-numbers">{NUMBERS.map((k, i) => <label key={k}>{names[k]} %{i < 3 ? ' *' : ''}<input required={i < 3} inputMode="decimal" type="number" min={k === 'protein' ? 0.01 : 0} max={LIMITS[k]} step="any" value={form[k]} onChange={e => set(k, e.target.value)} /></label>)}</div>
@@ -344,6 +346,8 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
         <div className="scan-links"><button onClick={() => { setNotice(''); go('check'); }}>{w('Something wrong? Correct it', '有错？点这里修改', 'Ada kesilapan? Betulkan')}</button>
           {fromPhoto && !photos.front && allowed && (noCamera ? <label className="scan-file">{w('Add front photo', '加拍正面找同款', 'Tambah gambar depan')}<input type="file" accept="image/*" capture="environment" onChange={e => { void pick('front', e.target.files?.[0]); e.target.value = ''; }} /></label>
             : <button onClick={() => setCamera('front')}>{w('Add front photo to find the product', '加拍正面找同款', 'Tambah gambar depan untuk mencari produk')}</button>)}</div></div>
+
+      {label.food_purpose === 'complete' && !label.is_prescription && lifeStageOf(label.product_name) !== 'kitten' && <FeedingCostCard key={`${label.kcal_per_kg}-${label.weight_g}`} lang={lang} kcal={label.kcal_per_kg} price={null} grams={label.weight_g} />}
 
       <LabelReading lang={lang} numbers={label} ingredients={label.ingredients} complete={label.food_purpose === 'complete' && !label.is_prescription} kitten={lifeStageOf(label.product_name) === 'kitten'} />
 

@@ -10,6 +10,7 @@ export interface ScanLabel {
   is_prescription: boolean; weight_g: number | null; ingredients: string;
   protein: number; fat: number; moisture: number;
   ash: number | null; fiber: number | null; calcium: number | null; phosphorus: number | null;
+  kcal_per_kg: number | null;
 }
 
 const words = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f'’`]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
