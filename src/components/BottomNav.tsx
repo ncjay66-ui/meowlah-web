@@ -74,6 +74,8 @@ export default function BottomNav() {
         <Link
           href={localePath('/scan', lang)}
           aria-current={scanning ? 'page' : undefined}
+          // 已经在拍照页时，再点一次 = 重新打开相机
+          onClick={e => { if (scanning) { e.preventDefault(); window.dispatchEvent(new Event('meowlah:scan')); } }}
           className="flex flex-col items-center justify-center transition-transform active:scale-95"
           style={{
             width: 60, height: 48, gap: 2, borderRadius: 14,

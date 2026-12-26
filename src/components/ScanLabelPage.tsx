@@ -5,6 +5,7 @@ import type { Product } from '@/lib/api';
 import { localePath, type Lang } from '@/lib/locale';
 import { hasPublishedScore, merchantLink, money, recordShoppingEvent, scoreGroupLabel, SCORED_DIMENSIONS, words, type Merchant } from '@/lib/shopping';
 import { findCandidates, recommend, scanAllowedIn, type ScanLabel } from '@/lib/scan-match';
+import ScanCamera, { encode } from './ScanCamera';
 import ShoppingImage from './ShoppingImage';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://meowlah-production.up.railway.app';
@@ -23,19 +24,18 @@ interface Report {
 }
 const EMPTY: Form = { brand: '', product_name: '', category: '', food_purpose: '', weight_g: '', ingredients: '', protein: '', fat: '', moisture: '', ash: '', fiber: '', calcium: '', phosphorus: '', is_prescription: false };
 
-/** 缩小并重新编码：上传更快，也去掉照片里的 GPS 等资料。 */
+const CONSENT_KEY = 'ml_scan_consent';
+/** 评分必需的栏位；AI 没读到的才请客人补，其余直接出结果。 */
+const REQUIRED = ['category', 'food_purpose', 'ingredients', 'protein', 'fat', 'moisture'] as const;
+type Photos = { back: Blob | null; front: Blob | null };
+
 async function shrink(file: File): Promise<Blob> {
   const url = URL.createObjectURL(file);
   try {
     const img = new Image();
     img.src = url;
     await img.decode();
-    const scale = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.round(img.naturalWidth * scale);
-    canvas.height = Math.round(img.naturalHeight * scale);
-    canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
-    return await new Promise((ok, fail) => canvas.toBlob(b => b ? ok(b) : fail(new Error('encode')), 'image/jpeg', 0.85));
+    return await encode(img, img.naturalWidth, img.naturalHeight);
   } finally { URL.revokeObjectURL(url); }
 }
 
@@ -50,9 +50,13 @@ async function post(path: string, init: RequestInit) {
 
 export default function ScanLabelPage({ lang }: { lang: Lang }) {
   const w = (en: string, zh: string, bm: string) => words(lang, en, zh, bm);
-  const [step, setStep] = useState<'photo' | 'check' | 'result'>('photo');
-  const [photos, setPhotos] = useState<{ back: Blob | null; front: Blob | null }>({ back: null, front: null });
+  const [step, setStep] = useState<'photo' | 'ask' | 'check' | 'result'>('photo');
+  const [photos, setPhotos] = useState<Photos>({ back: null, front: null });
   const [consent, setConsent] = useState(false);
+  const [camera, setCamera] = useState<'back' | 'front' | null>(null);
+  const [noCamera, setNoCamera] = useState(false);
+  const [preview, setPreview] = useState('');
+  const [fromPhoto, setFromPhoto] = useState(false);
   const [form, setForm] = useState<Form>(EMPTY);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -69,10 +73,21 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
 
   useEffect(() => {
     let active = true;
-    queueMicrotask(() => { if (active) setAllowed(scanAllowedIn(Intl.DateTimeFormat().resolvedOptions().timeZone)); });
+    queueMicrotask(() => {
+      if (!active) return;
+      const ok = scanAllowedIn(Intl.DateTimeFormat().resolvedOptions().timeZone);
+      setAllowed(ok);
+      let agreed = false;
+      try { agreed = localStorage.getItem(CONSENT_KEY) === '1'; } catch { /* 无痕模式：每次都问 */ }
+      if (!ok || !agreed) return;
+      setConsent(true);
+      // 手机上同意过就直接开相机；电脑多半要选图，不自动开镜头
+      if (window.matchMedia('(pointer: coarse)').matches) setCamera('back');
+    });
     fetch(`${API}/scan/products`).then(r => r.ok ? r.json() : null).then(d => { if (active && Array.isArray(d?.items)) setApproved(d.items); }).catch(() => { /* 只影响匹配，不影响评分 */ });
     return () => { active = false; };
   }, []);
+  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const go = (next: typeof step) => { setStep(next); setError(''); requestAnimationFrame(() => top.current?.scrollIntoView()); };
   const errorText = (code: string) => ({
@@ -86,50 +101,82 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
   } as Record<string, string>)[code] ?? w('We could not read the photo just now. Try again, or type in the label.', '暂时无法读取照片，请重试，或手动输入标签。', 'Gambar tidak dapat dibaca buat masa ini. Cuba lagi, atau taip label.');
   const fail = (e: unknown) => setError(errorText(e instanceof ApiError ? e.message : 'server'));
 
-  async function pick(side: 'back' | 'front', file?: File) {
-    if (!file) return;
-    setError('');
-    try { const small = await shrink(file); setPhotos(p => ({ ...p, [side]: small })); }
-    catch { setError(errorText('not_a_photo')); }
+  function agree(value: boolean) {
+    setConsent(value);
+    try { if (value) localStorage.setItem(CONSENT_KEY, '1'); else localStorage.removeItem(CONSENT_KEY); } catch { /* 只影响下次是否再问 */ }
   }
 
-  async function read() {
-    if (!photos.back || !consent) return;
-    setBusy(true); setError('');
+  /** 拍完或选完照片就直接识别，不需要再按一次。 */
+  async function handlePhoto(side: 'back' | 'front', photo: Blob) {
+    const next = side === 'back' ? { back: photo, front: null } : { ...photos, front: photo };
+    setCamera(null); setPhotos(next); setPreview(URL.createObjectURL(photo));
+    if (!next.back) return;
+    await read(next);
+  }
+  async function pick(side: 'back' | 'front', file?: File) {
+    if (!file) return;
+    setCamera(null); setError('');
+    let small: Blob;
+    try { small = await shrink(file); } catch { setError(errorText('not_a_photo')); return; }
+    await handlePhoto(side, small);
+  }
+
+  async function read(shots: Photos) {
+    // 加拍正面失败时，保留原来的结果
+    const stay = () => { if (shots.front && report) setStep('result'); };
+    setBusy(true); setError(''); setStep('photo');
     try {
       const body = new FormData();
-      body.append('back', photos.back, 'back.jpg');
-      if (photos.front) body.append('front', photos.front, 'front.jpg');
+      body.append('back', shots.back!, 'back.jpg');
+      if (shots.front) body.append('front', shots.front, 'front.jpg');
       body.append('consent', 'true');
       const d: ReadResult = await post('/scan/read', { body });
       if (['dog', 'other'].includes(d.animal)) {
         setError(w('This pack does not look like cat food. MeowLah only scores cat food.', '这包看起来不是猫粮。MeowLah 只给猫粮评分。', 'Pek ini nampaknya bukan makanan kucing. MeowLah hanya menilai makanan kucing.'));
-        return;
+        stay(); return;
       }
       const text = (v: unknown) => v == null ? '' : String(v);
-      setForm({ ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).filter(k => k !== 'is_prescription').map(k => [k, text(d[k as keyof ReadResult])])), is_prescription: d.is_prescription });
-      setNotice(!d.readable ? w('Parts of the label were hard to read. Fill in the blanks, or go back and retake the photo.', '标签有些地方看不清。请补上空白处，或返回重拍。', 'Sebahagian label sukar dibaca. Isi ruang kosong, atau kembali dan ambil gambar semula.') : '');
+      const filled: Form = { ...EMPTY, ...Object.fromEntries(Object.keys(EMPTY).filter(k => k !== 'is_prescription').map(k => [k, text(d[k as keyof ReadResult])])), is_prescription: d.is_prescription };
+      if (!filled.ingredients && !filled.protein && !filled.fat) {
+        setError(w('We could not find an ingredient list or analysis table in this photo. Move closer and try again.', '照片里找不到配料表或营养表。请靠近一点再拍。', 'Senarai bahan atau jadual analisis tidak ditemui dalam gambar ini. Dekatkan kamera dan cuba lagi.'));
+        stay(); return;
+      }
+      setForm(filled); setFromPhoto(true);
+      if (d.readable && REQUIRED.every(k => filled[k].trim())) { await scoreForm(filled); return; }
+      // 只差类型或用途（包装常常没写）：问一题就好，不用看整张表格
+      if (d.readable && REQUIRED.slice(2).every(k => filled[k].trim())) { go('ask'); return; }
+      setNotice(d.readable ? w('Almost there. The pack photo did not show the highlighted items. Please fill them in.', '就差一点：照片里没有标出颜色的几项，请补上。', 'Hampir siap. Gambar tidak menunjukkan ruang yang ditanda. Sila isi.') : w('Parts of the label were hard to read. Check every number, or go back and retake the photo.', '标签有些地方看不清。请核对每个数字，或返回重拍。', 'Sebahagian label sukar dibaca. Semak setiap nombor, atau kembali dan ambil gambar semula.'));
       go('check');
-    } catch (e) { fail(e); } finally { setBusy(false); }
+    } catch (e) { fail(e); stay(); } finally { setBusy(false); }
+  }
+
+  async function scoreForm(f: Form) {
+    const num = (s: string) => s.trim() === '' ? null : Number(s);
+    const d: ScanLabel = {
+      brand: f.brand.trim(), product_name: f.product_name.trim(), category: f.category as ScanLabel['category'],
+      food_purpose: f.food_purpose as ScanLabel['food_purpose'], is_prescription: f.is_prescription,
+      weight_g: num(f.weight_g), ingredients: f.ingredients.trim(),
+      protein: Number(f.protein), fat: Number(f.fat), moisture: Number(f.moisture),
+      ash: num(f.ash), fiber: num(f.fiber), calcium: num(f.calcium), phosphorus: num(f.phosphorus),
+    };
+    setReport(await post('/scan/score', { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }));
+    setLabel(d); setMatch(null); setSent(false); setKeep(false);
+    setCandidates(findCandidates(d.brand, d.product_name, d.weight_g, approved));
+    go('result');
+  }
+
+  async function answer(k: 'category' | 'food_purpose', v: string) {
+    const f = { ...form, [k]: v };
+    setForm(f);
+    if (!f.category || !f.food_purpose) return;
+    setBusy(true); setError('');
+    try { await scoreForm(f); } catch (e) { fail(e); } finally { setBusy(false); }
   }
 
   async function score(e: FormEvent) {
     e.preventDefault();
-    const num = (s: string) => s.trim() === '' ? null : Number(s);
-    const d: ScanLabel = {
-      brand: form.brand.trim(), product_name: form.product_name.trim(), category: form.category as ScanLabel['category'],
-      food_purpose: form.food_purpose as ScanLabel['food_purpose'], is_prescription: form.is_prescription,
-      weight_g: num(form.weight_g), ingredients: form.ingredients.trim(),
-      protein: Number(form.protein), fat: Number(form.fat), moisture: Number(form.moisture),
-      ash: num(form.ash), fiber: num(form.fiber), calcium: num(form.calcium), phosphorus: num(form.phosphorus),
-    };
     setBusy(true); setError('');
-    try {
-      setReport(await post('/scan/score', { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }));
-      setLabel(d); setMatch(null); setSent(false); setKeep(false);
-      setCandidates(findCandidates(d.brand, d.product_name, d.weight_g, approved));
-      go('result');
-    } catch (err) { fail(err); } finally { setBusy(false); }
+    try { await scoreForm(form); } catch (err) { fail(err); } finally { setBusy(false); }
   }
 
   async function submit() {
@@ -147,8 +194,18 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
     } catch (e) { fail(e); } finally { setBusy(false); }
   }
 
-  const restart = () => { setPhotos({ back: null, front: null }); setForm(EMPTY); setNotice(''); setReport(null); setLabel(null); setMatch(null); go('photo'); };
-  const manual = () => { setNotice(''); go('check'); };
+  const restart = () => {
+    setPhotos({ back: null, front: null }); setPreview(''); setForm(EMPTY); setNotice(''); setReport(null); setLabel(null); setMatch(null); setFromPhoto(false); go('photo');
+    if (allowed && consent && !noCamera) setCamera('back');
+  };
+  const again = useRef(restart);
+  useEffect(() => { again.current = () => { if (!busy) restart(); }; });
+  useEffect(() => {
+    const listen = () => again.current();
+    window.addEventListener('meowlah:scan', listen);
+    return () => window.removeEventListener('meowlah:scan', listen);
+  }, []);
+  const manual = () => { setNotice(''); setFromPhoto(false); go('check'); };
   const names: Record<NumberKey, string> = {
     protein: w('Protein', '蛋白质', 'Protein'), fat: w('Fat', '脂肪', 'Lemak'), moisture: w('Moisture', '水分', 'Kelembapan'),
     ash: w('Ash', '灰分', 'Abu'), fiber: w('Fibre', '纤维', 'Serat'), calcium: w('Calcium', '钙', 'Kalsium'), phosphorus: w('Phosphorus', '磷', 'Fosforus'),
@@ -180,22 +237,34 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
       <span className="shop-eyebrow">{w('IN THE SHOP? CHECK BEFORE YOU BUY', '逛街时，先看懂再买', 'DI KEDAI? SEMAK SEBELUM BELI')}</span>
       <h1>{w('Scan a cat food label', '拍照分析猫粮标签', 'Imbas label makanan kucing')}</h1>
       <p>{w('Photograph the ingredients and analysis table on the back. We score it with the same method as our catalogue.', '拍下包装背面的配料表和营养表，我们用和产品库相同的方法评分。', 'Ambil gambar senarai bahan dan jadual analisis di belakang pek. Kami menilainya dengan kaedah yang sama seperti katalog kami.')}</p>
-      <ol className="scan-steps">{([['photo', w('Photo', '拍照', 'Gambar')], ['check', w('Check', '核对', 'Semak')], ['result', w('Result', '结果', 'Keputusan')]] as const).map(([k, t], i) => <li key={k} aria-current={step === k ? 'step' : undefined}>{i + 1}. {t}</li>)}</ol>
+      <ol className="scan-steps">{([['photo', w('Photo', '拍照', 'Gambar')], ['check', w('Check', '核对', 'Semak')], ['result', w('Result', '结果', 'Keputusan')]] as const).map(([k, t], i) => <li key={k} aria-current={(step === 'ask' ? 'check' : step) === k ? 'step' : undefined}>{i + 1}. {t}</li>)}</ol>
     </header>
 
+    {camera && <ScanCamera lang={lang} side={camera} onShot={photo => void handlePhoto(camera, photo)} onFile={file => void pick(camera, file)} onClose={() => setCamera(null)}
+      onUnavailable={() => { setCamera(null); setNoCamera(true); }} />}
+
     {step === 'photo' && <section>
-      {allowed ? <>
-        <div className="scan-photos">{(['back', 'front'] as const).map(side => <label key={side} className={`scan-photo${photos[side] ? ' scan-photo-done' : ''}`}>
-          <input type="file" accept="image/*" onChange={e => { void pick(side, e.target.files?.[0]); e.target.value = ''; }} />
-          <b>{side === 'back' ? w('Back of pack', '包装背面', 'Belakang pek') : w('Front of pack', '包装正面', 'Depan pek')}</b>
-          <span>{photos[side] ? w('Photo added · tap to change', '已选照片 · 点一下可更换', 'Gambar ditambah · ketik untuk tukar') : side === 'back' ? w('Required: ingredients and analysis table', '必拍：配料表和营养表', 'Wajib: bahan dan jadual analisis') : w('Optional: helps us find the product', '选拍：帮助找到同一款', 'Pilihan: membantu mencari produk')}</span>
-        </label>)}</div>
-        <p className="scan-tip">{w('Hold the pack flat, fill the frame and avoid glare. Keep people and personal details out of the photo.', '把包装拉平、靠近拍满画面、避开反光。请不要拍到人或个人资料。', 'Ratakan pek, penuhkan bingkai dan elakkan silau. Jangan masukkan orang atau maklumat peribadi.')}</p>
-        <label className="scan-check"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} /><span>{w('I am 18 or older, and I agree that Google’s Gemini AI reads these photos. Google may use them to improve its products and people at Google may review them. MeowLah does not store them at this step.', '我已满 18 岁，并同意由 Google 的 Gemini AI 读取这些照片。Google 可能用它们改进产品，也可能有人工查看。MeowLah 在这一步不保存照片。', 'Saya berumur 18 tahun ke atas dan bersetuju AI Gemini Google membaca gambar ini. Google boleh menggunakannya untuk menambah baik produknya dan kakitangannya mungkin menyemaknya. MeowLah tidak menyimpannya pada langkah ini.')}</span></label>
-        <button className="shop-primary scan-main" disabled={!photos.back || !consent || busy} onClick={() => void read()}>{busy ? w('Reading the label…', '正在读取标签…', 'Membaca label…') : w('Read the label', '读取标签', 'Baca label')}</button>
+      {busy ? <div className="scan-reading" role="status">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {preview && <img src={preview} alt="" />}
+        <strong>{w('Reading the label…', '正在读取标签…', 'Membaca label…')}</strong><p>{w('This usually takes a few seconds.', '通常需要几秒钟。', 'Biasanya mengambil beberapa saat.')}</p></div>
+      : allowed ? <>
+        <label className="scan-check"><input type="checkbox" checked={consent} onChange={e => agree(e.target.checked)} /><span>{w('I am 18 or older, and I agree that Google’s Gemini AI reads these photos. Google may use them to improve its products and people at Google may review them. MeowLah does not store them at this step.', '我已满 18 岁，并同意由 Google 的 Gemini AI 读取这些照片。Google 可能用它们改进产品，也可能有人工查看。MeowLah 在这一步不保存照片。', 'Saya berumur 18 tahun ke atas dan bersetuju AI Gemini Google membaca gambar ini. Google boleh menggunakannya untuk menambah baik produknya dan kakitangannya mungkin menyemaknya. MeowLah tidak menyimpannya pada langkah ini.')}</span></label>
+        {noCamera ? <>
+          <p className="scan-warn" role="status">{w('We could not open the camera inside this page. Allow camera access in your browser, or use the button below.', '无法在页面里打开相机。请在浏览器允许使用相机，或用下面的按钮。', 'Kamera tidak dapat dibuka dalam halaman ini. Benarkan akses kamera dalam pelayar, atau gunakan butang di bawah.')}</p>
+          <label className={`shop-primary scan-main scan-file${consent ? '' : ' scan-file-off'}`}>{w('Take a photo', '拍照', 'Ambil gambar')}<input type="file" accept="image/*" capture="environment" disabled={!consent} onChange={e => { void pick('back', e.target.files?.[0]); e.target.value = ''; }} /></label>
+        </> : <button className="shop-primary scan-main" disabled={!consent} onClick={() => { setError(''); setCamera('back'); }}>{w('Open camera', '打开相机', 'Buka kamera')}</button>}
+        <label className={`scan-text-button scan-file${consent ? '' : ' scan-file-off'}`}>{w('Choose from album', '从相册选择', 'Pilih dari album')}<input type="file" accept="image/*" disabled={!consent} onChange={e => { void pick('back', e.target.files?.[0]); e.target.value = ''; }} /></label>
+        <p className="scan-tip">{w('Photograph the back of the pack: hold it flat, fill the frame and avoid glare. Keep people and personal details out of the photo.', '拍包装背面：拉平、靠近拍满画面、避开反光。请不要拍到人或个人资料。', 'Ambil gambar belakang pek: ratakan, penuhkan bingkai dan elakkan silau. Jangan masukkan orang atau maklumat peribadi.')}</p>
       </> : <p className="scan-tip">{w('Photo reading is not available in your region. You can type in the label instead.', '你所在的地区不提供照片识别，可以手动输入标签。', 'Bacaan gambar tidak tersedia di wilayah anda. Anda boleh menaip label.')}</p>}
-      <button className="scan-text-button" onClick={manual}>{w('Type in the label instead', '改为手动输入', 'Taip label sendiri')}</button>
+      {!busy && <button className="scan-text-button" onClick={manual}>{w('Type in the label instead', '改为手动输入', 'Taip label sendiri')}</button>}
     </section>}
+
+    {step === 'ask' && <section className="scan-block scan-ask"><h2>{!form.category ? w('What type of food is this?', '这是哪一种？', 'Apakah jenis makanan ini?') : w('What does the pack say?', '包装上写的是？', 'Apakah yang tertulis pada pek?')}</h2>
+      <div>{(!form.category ? [['dry', w('Dry', '干粮', 'Kering')], ['wet', w('Wet', '湿粮', 'Basah')], ['freeze_dried', w('Freeze-dried', '冻干', 'Kering beku')], ['treat', w('Treat', '零食', 'Snek')]]
+        : [['complete', w('Complete food, main meal', '主食 / Complete', 'Makanan lengkap')], ['complementary', w('Complementary or treat', '辅食、零食 / Complementary', 'Pelengkap atau snek')]]).map(([v, t]) =>
+        <button key={v} disabled={busy} onClick={() => void answer(form.category ? 'food_purpose' : 'category', v)}>{t}</button>)}</div>
+      <p className="scan-tip">{w('The photo did not show this, and it decides how the food is scored.', '照片里没有写，但这会决定用哪一套标准评分。', 'Gambar tidak menunjukkannya, tetapi ia menentukan cara makanan dinilai.')}</p></section>}
 
     {step === 'check' && <form onSubmit={score}>
       <h2>{w('Check against the pack', '请对照包装核对', 'Semak dengan pek')}</h2>
@@ -219,7 +288,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
       {report.not_applicable ? <div className="scan-warn"><strong>{w('Prescription diets are not scored.', '处方粮不参与评分。', 'Diet preskripsi tidak dinilai.')}</strong><p>{w('Please follow your vet’s advice for this food.', '请按照兽医的指示使用。', 'Sila ikut nasihat doktor haiwan anda.')}</p></div> : <div className="scan-score">
         <div className={`scan-grade scan-grade-${report.grade}`}>{report.grade}</div>
         <div><strong>{scoreGroupLabel(label, lang)} · {Math.round(report.final_score)}/100</strong><p>{[label.brand, label.product_name].filter(Boolean).join(' ')}</p>
-          <small>{w('Based on the label you entered. Not checked by MeowLah.', '根据你提供的标签计算，未经 MeowLah 核实。', 'Berdasarkan label yang anda berikan. Belum disahkan oleh MeowLah.')}</small></div>
+          <small>{fromPhoto ? w('Read from your photo by AI, not checked by MeowLah. Compare the numbers below with the pack.', 'AI 读取自你的照片，未经 MeowLah 核实。请拿下面的数字和包装对一下。', 'Dibaca oleh AI daripada gambar anda, belum disahkan oleh MeowLah. Bandingkan nombor di bawah dengan pek.') : w('Based on the label you entered. Not checked by MeowLah.', '根据你提供的标签计算，未经 MeowLah 核实。', 'Berdasarkan label yang anda berikan. Belum disahkan oleh MeowLah.')}</small></div>
         <dl>{SCORED_DIMENSIONS[label.food_purpose].filter(k => report.dimension_scores[k] != null).map(k => <div key={k}><dt>{dimensions[k]}</dt><dd><i style={{ width: `${Math.max(2, Math.min(100, report.dimension_scores[k]))}%` }} /></dd><span>{Math.round(report.dimension_scores[k])}</span></div>)}</dl>
         <ul>
           <li>{w('Without water, protein is', '去掉水分后，蛋白质占', 'Tanpa air, protein ialah')} {report.dm_protein.toFixed(1)}%{w(' and fat is ', '，脂肪占 ', ' dan lemak ialah ')}{report.dm_fat.toFixed(1)}%</li>
@@ -227,6 +296,13 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
           {report.flagged.length > 0 && <li>{w('Ingredients to note: ', '需要留意的成分：', 'Bahan untuk diberi perhatian: ')}{report.flagged.map(f => words(lang, f.name_en, f.name_zh || f.name_en, f.name_bm || f.name_en)).join(w(', ', '、', ', '))}</li>}
         </ul>
       </div>}
+
+      <div className="scan-block"><h2>{w('On the label', '标签上写的', 'Pada label')}</h2>
+        <ul className="scan-values">{NUMBERS.filter(k => label[k] != null).map(k => <li key={k}><span>{names[k]}</span><b>{label[k]}%</b></li>)}</ul>
+        <details><summary>{w('Ingredients', '配料表', 'Bahan')}</summary><p>{label.ingredients}</p></details>
+        <div className="scan-links"><button onClick={() => { setNotice(''); go('check'); }}>{w('Something wrong? Correct it', '有错？点这里修改', 'Ada kesilapan? Betulkan')}</button>
+          {fromPhoto && !photos.front && allowed && (noCamera ? <label className="scan-file">{w('Add front photo', '加拍正面找同款', 'Tambah gambar depan')}<input type="file" accept="image/*" capture="environment" onChange={e => { void pick('front', e.target.files?.[0]); e.target.value = ''; }} /></label>
+            : <button onClick={() => setCamera('front')}>{w('Add front photo to find the product', '加拍正面找同款', 'Tambah gambar depan untuk mencari produk')}</button>)}</div></div>
 
       {candidates.length > 0 && !match && <div className="scan-block"><h2>{w('Is it one of these?', '是其中一款吗？', 'Adakah salah satu daripada ini?')}</h2>
         <div className="scan-candidates">{candidates.map(p => <button key={p.id} onClick={() => setMatch(p)}><span className="scan-card-image"><ShoppingImage key={p.image_url} url={p.image_url} name={p.name_en} /></span><span>{p.name_en}{p.weight_g ? ` · ${p.weight_g}g` : ''}</span></button>)}</div>
@@ -240,11 +316,10 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
       {!published && (match || !candidates.length) && photos.back && <div className="scan-block scan-share">{sent ? <p role="status"><strong>{w('Thank you! We will check the label before publishing it.', '谢谢！我们核对标签后才会公开。', 'Terima kasih! Kami akan menyemak label sebelum menerbitkannya.')}</strong></p> : <>
         <h2>{w('Help other cat owners', '帮助其他猫奴', 'Bantu pemilik kucing lain')}</h2>
         <p>{w('We do not have a checked score for this food yet. Share your label so we can review and add it.', '我们还没有这款的正式评分。提交标签，我们核对后就能加入产品库。', 'Kami belum mempunyai skor yang disahkan untuk makanan ini. Kongsi label anda supaya kami boleh menyemak dan menambahnya.')}</p>
-        <label className="scan-check"><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)} /><span>{w('I took these photos, and I agree that MeowLah stores them for review. They are deleted after review, or after 90 days.', '照片由我拍摄，我同意 MeowLah 保存照片用于审核。审核后或满 90 天即删除。', 'Saya mengambil gambar ini dan bersetuju MeowLah menyimpannya untuk semakan. Ia dipadam selepas semakan atau selepas 90 hari.')}</span></label>
+        <label className="scan-check"><input type="checkbox" checked={keep} onChange={e => setKeep(e.target.checked)} /><span>{w('I checked the numbers above against the pack. I took these photos, and I agree that MeowLah stores them for review. They are deleted after review, or after 90 days.', '我已对照包装核对上面的数字。照片由我拍摄，我同意 MeowLah 保存照片用于审核。审核后或满 90 天即删除。', 'Saya telah menyemak nombor di atas dengan pek. Saya mengambil gambar ini dan bersetuju MeowLah menyimpannya untuk semakan. Ia dipadam selepas semakan atau selepas 90 hari.')}</span></label>
         <button className="shop-primary" disabled={!keep || busy || !label.brand || label.product_name.length < 2} onClick={() => void submit()}>{busy ? w('Sending…', '提交中…', 'Menghantar…') : w('Share this label', '提交标签', 'Kongsi label ini')}</button>
-        {(!label.brand || label.product_name.length < 2) && <p className="scan-tip">{w('Go back and add the brand and product name first.', '请先返回补上品牌和产品名称。', 'Kembali dan isi jenama serta nama produk dahulu.')}</p>}</>}</div>}
-      <button className="scan-text-button" onClick={() => go('check')}>← {w('Correct the label', '修改标签资料', 'Betulkan label')}</button>
-      <button className="scan-text-button" onClick={restart}>{w('Scan another', '再拍一款', 'Imbas yang lain')}</button>
+        {(!label.brand || label.product_name.length < 2) && <p className="scan-tip">{w('Tap “Something wrong? Correct it” and add the brand and product name first.', '请先点「有错？点这里修改」补上品牌和产品名称。', 'Ketik “Ada kesilapan? Betulkan” dan isi jenama serta nama produk dahulu.')}</p>}</>}</div>}
+      <button className="shop-primary scan-main" onClick={restart}>{w('Scan another', '再拍一款', 'Imbas yang lain')}</button>
       <p className="scan-tip">{w('Scores compare label information within one food type. They are not veterinary advice.', '评分只在同类食品之间比较标签资料，不代替兽医建议。', 'Skor membandingkan maklumat label dalam jenis yang sama. Ia bukan nasihat veterinar.')}</p>
     </section>}
     {error && <p className="scan-error" role="alert">{error}</p>}
