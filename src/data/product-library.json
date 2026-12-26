@@ -17,13 +17,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC2HF",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Rawz%2096%25%20Tuna%20%26%20Chicken%20Liver&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqGX",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 13.5,
     "price_per_protein_g": 0.136,
     "name": "Rawz 96% Tuna & Chicken Liver",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "5b155f0b-5052-4e43-82e5-d4944433a17a",
@@ -74,7 +74,7 @@
     "price_per_protein_g": 0.1368,
     "name": "Tiki Cat Puka Puka Luau Succulent Chicken",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "88dbda29-22bd-4547-b37e-d351a142534e",
@@ -94,13 +94,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWWI",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Stella%20%26%20Chewy's%20Freeze-Dried%20Raw%20Salmon%20Dinner&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqDo",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 180,
     "price_per_protein_g": 1.3089,
     "name": "Stella & Chewy's Freeze-Dried Raw Salmon Dinner",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "db37b6ea-40c0-40d5-aee0-69eb17165323",
@@ -120,13 +120,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC2GQ",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Catz%20Finefood%20No.%209%20Tuna%20%26%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqG7",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 6.8,
     "price_per_protein_g": 0.1569,
     "name": "Catz Finefood No. 9 Tuna & Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "c63f3550-fec2-42a7-8b0e-4895ea189f12",
@@ -146,12 +146,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC2tp",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Animonda%20Carny%20Adult%20Beef%20%26%20Chicken%20Wet%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqG6",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 7.9,
     "price_per_protein_g": null,
     "name": "Animonda Carny Adult Beef & Chicken Wet Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "a152d0bd-7cc1-49da-a4fe-8225d9cc8d31",
@@ -171,13 +172,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC2uy",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Fussie%20Cat%20Market%20Fresh%20Salmon&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqG5",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 9.2,
     "price_per_protein_g": 0.0965,
     "name": "Fussie Cat Market Fresh Salmon",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "965ce78b-03ab-43be-b6b4-bf530592e806",
@@ -322,13 +323,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWOl",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Kit%20Cat%20Creamy%20Treats%20Tuna%20%26%20Scallop&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqy3",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 5.6,
     "price_per_protein_g": null,
     "name": "Kit Cat Creamy Treats Tuna & Scallop",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "a3903673-69c1-439a-9d5f-4388066dfa10",
@@ -373,13 +374,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdBx",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Kit%20Cat%20Creamy%20Treats%20Tuna%20%26%20Liver&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqwi",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 2.2,
     "price_per_protein_g": null,
     "name": "Kit Cat Creamy Treats Tuna & Liver",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "b451c286-f2ac-4aee-a2bb-4531ca73235a",
@@ -499,13 +500,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC2BJ",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Petcubes%20Salmon%20%26%20Pumpkin%20Gently%20Cooked&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAquV",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 42,
     "price_per_protein_g": 0.084,
     "name": "Petcubes Salmon & Pumpkin Gently Cooked",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "1b4b4bf4-27e5-4385-8e2f-68d21fc224b7",
@@ -525,13 +526,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC2wE",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Hound%20%26%20Gatos%20Chicken%20%26%20Chicken%20Liver&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAquf",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 12,
     "price_per_protein_g": 0.1302,
     "name": "Hound & Gatos Chicken & Chicken Liver",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "9d325f3c-f15c-4515-b7e3-18693f8960dc",
@@ -726,13 +727,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdZv",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Smoliv%20Tuna%20%26%20Pumpkin%20Grain-Free&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqGp",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 1.23,
     "price_per_protein_g": 0.0228,
     "name": "Smoliv Tuna & Pumpkin Grain-Free",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "e8522aba-d41c-4e71-912c-59434c1e6e40",
@@ -902,13 +903,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdXu",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Smoliv%20Chicken%20%26%20Sweet%20Potato%20Grain-Free&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqGC",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 5.5,
     "price_per_protein_g": 0.11,
     "name": "Smoliv Chicken & Sweet Potato Grain-Free",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "51306cec-8c9e-4142-ad9c-ae93c2badb2c",
@@ -953,13 +954,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCd1s",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Petcubes%20Cooked%20Chicken%20%26%20Fish&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAquK",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 29,
     "price_per_protein_g": 0.1269,
     "name": "Petcubes Cooked Chicken & Fish",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "7a1f74ce-7201-4265-b5fb-aeada546ced6",
@@ -1129,13 +1130,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdVy",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Hound%20%26%20Gatos%2098%25%20Chicken%20Pate&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqFT",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 29.5,
     "price_per_protein_g": 0.1467,
     "name": "Hound & Gatos 98% Chicken Pate",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "dbeba690-3d41-4733-8e3a-b380d181549a",
@@ -1430,13 +1431,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdk2",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Catz%20Finefood%20No.%20507%20Duck%20%26%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqvX",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 7.9,
     "price_per_protein_g": 0.1619,
     "name": "Catz Finefood No. 507 Duck & Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "e4dc020e-f013-4e79-9839-13436d13cb78",
@@ -1456,13 +1457,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdPs",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Fancy%20Feast%20Grilled%20Tuna%20in%20Gravy&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqFD",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 3.8,
     "price_per_protein_g": 0.0805,
     "name": "Fancy Feast Grilled Tuna in Gravy",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "4ea7233d-cd14-4b18-9b8f-cdc652e05e90",
@@ -1533,12 +1534,12 @@
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nature's%20Variety%20Instinct%20Grain-Free%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqvV",
     "grade": "A",
-    "final_score": 85.6,
+    "final_score": 82.4,
     "price_myr": 168,
     "price_per_protein_g": 0.1787,
     "name": "Nature's Variety Instinct Grain-Free Chicken",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "0e0c6af0-3ba3-4a86-a6d6-76df3b2fc964",
@@ -1658,13 +1659,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWHY",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Applaws%20Tuna%20Fillet%20in%20Broth&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqBu",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 4.5,
     "price_per_protein_g": null,
     "name": "Applaws Tuna Fillet in Broth",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "f38b202e-2762-4c6e-a894-fc0e60305fe7",
@@ -1684,12 +1685,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i1109886055.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Sheba%20Pouch%20Tuna%2070g%20Wet%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AArWx",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 93.3,
     "price_myr": 2.7,
     "price_per_protein_g": null,
     "name": "Sheba Pouch Tuna 70g Wet Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "79f098e0-744f-431b-afac-b65ad4eb14ee",
@@ -1810,12 +1812,12 @@
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Sheba%20Premium%20Tuna%20in%20Jelly&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqvn",
     "grade": "S",
-    "final_score": 100,
+    "final_score": 94.6,
     "price_myr": 3.1,
     "price_per_protein_g": 0.0729,
     "name": "Sheba Premium Tuna in Jelly",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "b6e2368f-1c50-4a75-ad97-ce9f7de9ef0c",
@@ -1860,13 +1862,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdMq",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nutripe%20Pure%20Salmon%20%26%20Green%20Tripe&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqvK",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 6.8,
     "price_per_protein_g": 0.1432,
     "name": "Nutripe Pure Salmon & Green Tripe",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "9b5dde05-bce4-4df0-a0c7-352b6b130681",
@@ -1936,13 +1938,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWrr",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nekko%20Tuna%20Puree%20Treat&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqBR",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 8,
     "price_per_protein_g": 0.2476,
     "name": "Nekko Tuna Puree Treat",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "45ad9848-ff5e-4c4e-ba7b-ffe0bea2da27",
@@ -2037,12 +2039,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdJh",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Bozita%20Chunks%20in%20Gravy%20Chicken%20Wet%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqEc",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 94.6,
     "price_myr": 11.9,
     "price_per_protein_g": null,
     "name": "Bozita Chunks in Gravy Chicken Wet Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "5fb89e8b-4471-4298-8139-0adf9ad3a1f8",
@@ -2062,12 +2065,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdqi",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Bozita%20Chunks%20in%20Jelly%20Salmon%20Wet%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqE2",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 94.6,
     "price_myr": 11.9,
     "price_per_protein_g": null,
     "name": "Bozita Chunks in Jelly Salmon Wet Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "6902a1a1-fc1e-4a6b-8bbe-6e56d6c540a1",
@@ -2337,13 +2341,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdtE",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Purina%20Pro%20Plan%20Adult%20Salmon%20%26%20Rice&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqEL",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 85,
     "price_per_protein_g": 0.1247,
     "name": "Purina Pro Plan Adult Salmon & Rice",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "8f6531c9-c54e-40aa-b4c4-993fc557a891",
@@ -3463,13 +3467,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdFO",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Hill's%20Science%20Diet%20Kitten%20Chicken%20%26%20Barley&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqEx",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 115,
     "price_per_protein_g": 0.1733,
     "name": "Hill's Science Diet Kitten Chicken & Barley",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "7cb1a2e0-a55b-4adf-afcb-14d7f3c42c3f",
@@ -3489,12 +3493,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdv2",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Fussie%20Cat%20Premium%20Tuna%20with%20Salmon%20Wet%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqEz",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 95,
     "price_myr": 3.8,
     "price_per_protein_g": null,
     "name": "Fussie Cat Premium Tuna with Salmon Wet Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "381a48e0-5e79-4ad8-b934-df1095ad6d31",
@@ -3589,13 +3594,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdDp",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Hill's%20Science%20Diet%20Adult%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqw1",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 110,
     "price_per_protein_g": 0.175,
     "name": "Hill's Science Diet Adult Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "c8d48484-3714-4b33-9b5f-5e685c5b2def",
@@ -3615,13 +3620,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdxR",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Monge%20Grill%20Tuna%20with%20Anchovy%20in%20Jelly&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqwc",
-    "grade": "S",
-    "final_score": 95,
+    "grade": null,
+    "final_score": null,
     "price_myr": 4.8,
     "price_per_protein_g": 0.0753,
     "name": "Monge Grill Tuna with Anchovy in Jelly",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "aabcbeba-4da5-42a7-86cc-a4575f42ea00",
@@ -4316,12 +4321,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4728959974.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Wanpy%20Grain%20Free%20Complete%20Food%20For%20Adult%20Cat%20Tuna%20Recipe%201.5kg%20%2F%208kg",
     "affiliate_lazada": "https://www.lazada.com.my/products/pdp-i4728959974.html",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 169,
     "price_per_protein_g": null,
     "name": "Wanpy Grain Free Complete Food For Adult Cat Tuna Recipe 1.5kg / 8kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "3b9b7584-ef02-483c-8f83-05b80e100ad0",
@@ -4422,7 +4428,7 @@
     "price_per_protein_g": 0.1174,
     "name": "Go! Solutions Carnivore Grain Free Chicken, Turkey & Duck",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "393c59cd-6845-4caa-b618-aeca41a84440",
@@ -4442,12 +4448,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW3d",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nulo%20Freestyle%20Adult%20Salmon%20%26%20Lentils%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqx4",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 135,
     "price_per_protein_g": null,
     "name": "Nulo Freestyle Adult Salmon & Lentils Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "38ae0273-e3e3-43f5-8b93-973f9b094168",
@@ -4542,13 +4549,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWUP",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Blue%20Buffalo%20Wilderness%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqxj",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 150,
     "price_per_protein_g": 0.1875,
     "name": "Blue Buffalo Wilderness Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "766a2a78-1606-46e9-9d6a-9d86e24e04cf",
@@ -4574,7 +4581,7 @@
     "price_per_protein_g": 0.2444,
     "name": "Acana Wild Prairie Cat & Kitten",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "f7227e6c-3ac1-435e-84f7-38c940c138e9",
@@ -4619,13 +4626,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW6S",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Addiction%20Grain-Free%20Wild%20Kangaroo%20%26%20Apples&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqD6",
-    "grade": "A",
-    "final_score": 85,
+    "grade": null,
+    "final_score": null,
     "price_myr": 185,
     "price_per_protein_g": 0.8732,
     "name": "Addiction Grain-Free Wild Kangaroo & Apples",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "b67fe682-b737-45ed-a098-a1584b3f7ba0",
@@ -4670,12 +4677,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW5L",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Instinct%20Original%20Grain-Free%20Real%20Chicken%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqxL",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 82.4,
     "price_myr": 98,
     "price_per_protein_g": null,
     "name": "Instinct Original Grain-Free Real Chicken Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "fc318d28-579a-4e3b-a668-ec5d9b232a08",
@@ -4695,13 +4703,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWZ5",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Wellness%20CORE%20Grain-Free%20Indoor&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqDn",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 148,
     "price_per_protein_g": 0.1626,
     "name": "Wellness CORE Grain-Free Indoor",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "2ef24a7d-4d76-4d4d-b92b-129b185b3410",
@@ -4721,13 +4729,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW4a",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Addiction%20Grain-Free%20New%20Zealand%20Salmon%20%26%20Potato&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqDz",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 188,
     "price_per_protein_g": 0.9317,
     "name": "Addiction Grain-Free New Zealand Salmon & Potato",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "af4b6486-0e86-4f09-bff9-1bfeca1e1e9e",
@@ -4753,7 +4761,7 @@
     "price_per_protein_g": 0.2738,
     "name": "Orijen Cat & Kitten",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "2a8779ce-d992-4455-a154-a7abcc8fa17b",
@@ -4773,13 +4781,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW19",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Solid%20Gold%20Indigo%20Moon%20Chicken%20%26%20Egg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqxq",
-    "grade": "B",
-    "final_score": 79,
+    "grade": null,
+    "final_score": null,
     "price_myr": 99,
     "price_per_protein_g": 0.1179,
     "name": "Solid Gold Indigo Moon Chicken & Egg",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "af92e449-4d43-45fb-a9d1-3ac5015bb089",
@@ -4849,12 +4857,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW2q",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Earthborn%20Holistic%20Wild%20Sea%20Catch%20Grain-Free%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqwF",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 250,
     "price_per_protein_g": null,
     "name": "Earthborn Holistic Wild Sea Catch Grain-Free Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "91e1001e-6439-4b72-8245-2dce913cd403",
@@ -4874,12 +4883,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWVT",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Earthborn%20Holistic%20Primitive%20Feline%20Grain-Free%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqxr",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 65,
     "price_per_protein_g": null,
     "name": "Earthborn Holistic Primitive Feline Grain-Free Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "a5ac2500-104e-486d-bbe9-383d95553c30",
@@ -4899,12 +4909,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWcm",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Orijen%20Six%20Fish%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqwE",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 321,
     "price_per_protein_g": null,
     "name": "Orijen Six Fish Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "b6d7da41-036d-423b-9735-7b6c4c8dd264",
@@ -4924,13 +4935,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWY1",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Carnilove%20Adult%20Salmon%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqDS",
-    "grade": "A",
-    "final_score": 84.3,
+    "grade": null,
+    "final_score": null,
     "price_myr": 98,
     "price_per_protein_g": 0.1225,
     "name": "Carnilove Adult Salmon for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "d02142c7-69a8-44a1-acac-f8c34216f818",
@@ -5025,12 +5036,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW2f",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nurture%20Pro%20Nourish%20Life%20Adult%20Chicken%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqDk",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 70,
     "price_per_protein_g": null,
     "name": "Nurture Pro Nourish Life Adult Chicken Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "d87d3d8b-3ff8-45a8-be26-b1512277bde1",
@@ -5075,12 +5087,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWdw",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Merrick%20Purrfect%20Bistro%20Grain-Free%20Real%20Chicken%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqDY",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 138,
     "price_per_protein_g": null,
     "name": "Merrick Purrfect Bistro Grain-Free Real Chicken Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "210593a3-9004-4f3d-9561-7cdda15164d0",
@@ -5100,13 +5113,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWVJ",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Farmina%20N%26D%20Grain-Free%20Chicken%20%26%20Pomegranate&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqwL",
-    "grade": "A",
-    "final_score": 83.8,
+    "grade": null,
+    "final_score": null,
     "price_myr": 140,
     "price_per_protein_g": 0.1909,
     "name": "Farmina N&D Grain-Free Chicken & Pomegranate",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "d8c78fee-697a-4abc-9042-544c29035140",
@@ -5151,12 +5164,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWUu",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Orijen%20Cat%20%26%20Kitten%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqwy",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 200,
     "price_per_protein_g": null,
     "name": "Orijen Cat & Kitten Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "ae58720d-d2e2-43df-9ddd-2c58112aaa60",
@@ -5226,12 +5240,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWhC",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Go!%20Solutions%20Skin%20%2B%20Coat%20Care%20Salmon%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqxw",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 84.3,
     "price_myr": 72,
     "price_per_protein_g": null,
     "name": "Go! Solutions Skin + Coat Care Salmon Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "9a3848f8-3aa9-48db-8502-5f6c30d34dd2",
@@ -5276,13 +5291,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWSo",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Whiskas%20Adult%20Tuna%20in%20Gravy&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqCc",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 2.3,
     "price_per_protein_g": 0.0676,
     "name": "Whiskas Adult Tuna in Gravy",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "d8181fd4-3330-4917-a9b7-348ceb795248",
@@ -5302,13 +5317,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW7M",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Iams%20ProActive%20Health%20Adult%20Original&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqCd",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 65,
     "price_per_protein_g": 0.1147,
     "name": "Iams ProActive Health Adult Original",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "1ed438f7-aea1-4eef-b38e-21d970bb8465",
@@ -5328,13 +5343,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWij",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nekko%20Tuna%20in%20Jelly&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqCT",
-    "grade": "S",
-    "final_score": 95,
+    "grade": null,
+    "final_score": null,
     "price_myr": 1.7,
     "price_per_protein_g": 0.0516,
     "name": "Nekko Tuna in Jelly",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "d83f4efe-711a-4fe4-89ea-5a5ec9694cc3",
@@ -5354,13 +5369,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWRO",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Whiskas%20Adult%20Ocean%20Fish%20in%20Jelly&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqC7",
-    "grade": "A",
-    "final_score": 86.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 2.2,
     "price_per_protein_g": 0.0582,
     "name": "Whiskas Adult Ocean Fish in Jelly",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "83d8efaf-394a-4eff-8801-eb3347ec28ea",
@@ -5380,13 +5395,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWRE",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Kit%20Cat%20Tuna%20in%20Jelly&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqCS",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 3.8,
     "price_per_protein_g": null,
     "name": "Kit Cat Tuna in Jelly",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "d4947b91-4969-4350-bba5-bd9421b9cf6a",
@@ -5406,12 +5421,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWQV",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Addiction%20Grain-Free%20Salmon%20Bleu%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqCm",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 84.3,
     "price_myr": 96.3,
     "price_per_protein_g": null,
     "name": "Addiction Grain-Free Salmon Bleu Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "f9c2b657-30e5-4a56-862e-cb03d0405a19",
@@ -5456,13 +5472,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCW8A",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Me-O%20Tuna%20%26%20Whitebait%20in%20Jelly&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqCN",
-    "grade": "S",
-    "final_score": 95,
+    "grade": null,
+    "final_score": null,
     "price_myr": 1.8,
     "price_per_protein_g": 0.051,
     "name": "Me-O Tuna & Whitebait in Jelly",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "8c9de8ea-fca1-4c3b-a7d2-6532fbb820a1",
@@ -5982,13 +5998,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWPj",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Applaws%20Chicken%20Breast%20with%20Seaweed&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqCC",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 4.5,
     "price_per_protein_g": null,
     "name": "Applaws Chicken Breast with Seaweed",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "a1a374dd-f2d0-4095-a38a-55b3f75aebf0",
@@ -6014,7 +6030,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Kitten Dry Cat Food 2kg",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "b769cc7b-adff-4e07-8778-a2b369a558bb",
@@ -6110,12 +6126,12 @@
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Fussie%20Cat%20Premium%20Tuna%20with%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqyY",
     "grade": "S",
-    "final_score": 100,
+    "final_score": 95,
     "price_myr": 4.8,
     "price_per_protein_g": 0.09,
     "name": "Fussie Cat Premium Tuna with Chicken",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "e5db640a-e3b7-470e-8b91-598207a303eb",
@@ -6185,13 +6201,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWmU",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Josera%20Josicat%20Poultry&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqye",
-    "grade": "B",
-    "final_score": 79,
+    "grade": null,
+    "final_score": null,
     "price_myr": 78,
     "price_per_protein_g": 0.1064,
     "name": "Josera Josicat Poultry",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "cfa90f42-973d-4725-ab45-d3292c2bc928",
@@ -6211,13 +6227,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWNd",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Growling%20Tummy%20Kitten%20Salmon&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqyl",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 42,
     "price_per_protein_g": 0.0875,
     "name": "Growling Tummy Kitten Salmon",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "db61ae26-f4f4-4140-8bf3-8b363eb03c73",
@@ -6287,13 +6303,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWwc",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Inaba%20Churu%20Tuna%20%26%20Shrimp%20Pur%C3%A9e&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqzn",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 8.9,
     "price_per_protein_g": null,
     "name": "Inaba Churu Tuna & Shrimp Purée",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "cd6eeb65-c1ed-4e53-88ed-253f024a420c",
@@ -6388,12 +6404,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWNk",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=FirstMate%20Pacific%20Ocean%20Fish%20Meal%20Grain-Free%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqyj",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 80.7,
     "price_myr": 82,
     "price_per_protein_g": null,
     "name": "FirstMate Pacific Ocean Fish Meal Grain-Free Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "92ad0734-f49d-486f-ad75-302b46d72db6",
@@ -6438,13 +6455,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWzd",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Ciao%20Churu%20Tuna%20%26%20Clam%20Puree&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAk",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 1.5,
     "price_per_protein_g": 0.1837,
     "name": "Ciao Churu Tuna & Clam Puree",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "de3fd7f9-6769-404d-afa8-6d979bdac046",
@@ -6489,13 +6506,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWnv",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Kit%20Cat%20Signature%20Grain-Free%20Tuna%20%26%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqyt",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 38.9,
     "price_per_protein_g": null,
     "name": "Kit Cat Signature Grain-Free Tuna & Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "1442d5b1-841f-4019-94c0-b84cfa0315da",
@@ -6540,13 +6557,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWot",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Brit%20Care%20Grain-Free%20Salmon%20%26%20Potato&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqyU",
-    "grade": "A",
-    "final_score": 85.6,
+    "grade": null,
+    "final_score": null,
     "price_myr": 88,
     "price_per_protein_g": 0.1389,
     "name": "Brit Care Grain-Free Salmon & Potato",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "7750ad92-f6ad-4c9a-907b-afe4f7799654",
@@ -6591,13 +6608,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWvZ",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Inaba%20Churu%20Chicken%20%26%20Scallop%20Pur%C3%A9e&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqzi",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 8.9,
     "price_per_protein_g": null,
     "name": "Inaba Churu Chicken & Scallop Purée",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "247c89dc-016a-4e1a-9748-6f83981a89aa",
@@ -6617,13 +6634,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWLY",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Me-O%20Adult%20Tuna%20in%20Jelly&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqyu",
-    "grade": "S",
-    "final_score": 95,
+    "grade": null,
+    "final_score": null,
     "price_myr": 1.9,
     "price_per_protein_g": 0.0611,
     "name": "Me-O Adult Tuna in Jelly",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "cd43a1bb-b724-417b-a97e-0ccb15edeefd",
@@ -6668,12 +6685,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWp3",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Koha%20Limited%20Ingredient%20Diet%20Chicken%20Entree%20Wet%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqyw",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 15.9,
     "price_per_protein_g": null,
     "name": "Koha Limited Ingredient Diet Chicken Entree Wet Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "5744a83b-672b-40ce-8708-0bac1bd7a48f",
@@ -6693,13 +6711,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3Wz",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Purina%20Pro%20Plan%20FortiFlora%20Cat%20Probiotic%20Supplement&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJaF",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 88,
     "price_per_protein_g": 8.1961,
     "name": "Purina Pro Plan FortiFlora Cat Probiotic Supplement",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "acde8955-b4bb-4854-a44f-fe8746390123",
@@ -6819,12 +6837,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWpj",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Natural%20Balance%20Limited%20Ingredient%20Duck%20%26%20Green%20Pea%20Dry&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqB3",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 305.76,
     "price_per_protein_g": null,
     "name": "Natural Balance Limited Ingredient Duck & Green Pea Dry",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "81159f97-fdac-4eb6-8f0c-98f0a96abfc8",
@@ -7169,12 +7188,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWrR",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Addiction%20Wild%20Kangaroo%20%26%20Apples%20Dry%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqBi",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 82.2,
     "price_myr": 106.4,
     "price_per_protein_g": null,
     "name": "Addiction Wild Kangaroo & Apples Dry Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "4aba6dde-f1f8-462f-babb-31c1b38fccbe",
@@ -7194,13 +7214,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWrz",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Aixia%20Miaw%20Miaw%20Tuna%20with%20Shrimp&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqBj",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 3.2,
     "price_per_protein_g": 0.0686,
     "name": "Aixia Miaw Miaw Tuna with Shrimp",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "b696187c-236e-45ff-a496-75232b8ae7a7",
@@ -7220,12 +7240,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4014550896.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Instinct%20Original%20Grain-Free%20Recipe%20With%20Real%20Chicken%20For%20Kittens%20to%20Care%20Skin%20and%20Coat%204.5%20lb%2F2kg%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": null,
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 82.4,
     "price_myr": 275,
     "price_per_protein_g": null,
     "name": "Instinct Original Grain-Free Recipe With Real Chicken For Kittens to Care Skin and Coat 4.5 lb/2kg Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "52c1812a-b877-478d-b98d-3c8319b5c6d9",
@@ -7245,12 +7266,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i3866995301.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Instinct%20Original%204.5%20Lb%2F10Ib%20Bag%20Beauty%20Hair%20Gluten-free%20High%20Protein%20Salmon%20Hy",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJlo",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 82.4,
     "price_myr": 452,
     "price_per_protein_g": null,
     "name": "Instinct Original 4.5 Lb/10Ib Bag Beauty Hair Gluten-free High Protein Salmon Hypoallergenic Complete Cat Food for Adult Cats and Kittens",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "71fdc989-59e3-44a7-81b3-6ff6fe4b87c4",
@@ -7320,12 +7342,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdmg",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Primal%20Freeze-Dried%20Nuggets%20Chicken%20%26%20Salmon%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqvm",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 158,
     "price_per_protein_g": null,
     "name": "Primal Freeze-Dried Nuggets Chicken & Salmon Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "df7adb6d-9e5f-4732-80c6-69b4392cf0bf",
@@ -7495,12 +7518,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4780021117.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=ORIJEN%20Original%20Cat%201.8kg",
     "affiliate_lazada": "https://www.lazada.com.my/products/pdp-i4780021117.html",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 151.05,
     "price_per_protein_g": null,
     "name": "ORIJEN Original Cat 1.8kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "2412a702-b701-4dfd-b0aa-db1d1ae17a19",
@@ -7545,12 +7569,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4780055039.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=ORIJEN%20Guardian%20Cat%201.8kg",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAraK",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 168.9,
     "price_per_protein_g": null,
     "name": "ORIJEN Guardian Cat 1.8kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "989a0219-90a9-44ef-a42b-fb3f7e89a952",
@@ -7570,12 +7595,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4775828628.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Orijen%20Cat%20(Original%20Cat)%20Complete%20All%20Life%20Stages%20Food(1.8KG)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": null,
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 142,
     "price_per_protein_g": null,
     "name": "Orijen Cat (Original Cat) Complete All Life Stages Food(1.8KG)",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "d007cffa-5c1f-455e-866c-b5feb3cb2747",
@@ -7670,13 +7696,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWtT",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Purina%20Cat%20Chow%20Complete&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqBA",
-    "grade": "B",
-    "final_score": 73.8,
+    "grade": null,
+    "final_score": null,
     "price_myr": 40,
     "price_per_protein_g": 0.0782,
     "name": "Purina Cat Chow Complete",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "19c04baf-94f9-4e53-b081-a413b10b9f91",
@@ -7821,12 +7847,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i18273671.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Brit%20Premium%20by%20Nature%20Cat%20Adult%20Salmon%20(8kg)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": null,
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 130.99,
     "price_per_protein_g": null,
     "name": "Brit Premium by Nature Cat Adult Salmon (8kg)",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "a844485c-2eb9-4349-ba4c-9d3a5aefbb79",
@@ -7896,12 +7923,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i1920668479.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Brit%20Care%20Cat%20Grain-Free%20HairCare%20Healthy%20And%20Shiny%20Coat%20Dry%20Food%20(7KG)%20(ADD%20ON%20RM1.00%20GET%20MY%20BIO%20POTTY%20PROMOTION%20)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AArUC",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 76,
     "price_per_protein_g": null,
     "name": "Brit Care Cat Grain-Free HairCare Healthy And Shiny Coat Dry Food (7KG) (ADD ON RM1.00 GET MY BIO POTTY PROMOTION )",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "0eee2403-0272-4362-aa31-fc9abf96f70d",
@@ -8072,13 +8100,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWuO",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Wellness%20Complete%20Health%20Adult%20Chicken%20%26%20Salmon&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqzV",
-    "grade": "A",
-    "final_score": 84.3,
+    "grade": null,
+    "final_score": null,
     "price_myr": 92,
     "price_per_protein_g": 0.1353,
     "name": "Wellness Complete Health Adult Chicken & Salmon",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "337a0cfc-fdb5-4e56-b0a4-1865b2f70ad2",
@@ -8154,7 +8182,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Persian Adult Dry Cat Food",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "c12e5e80-e429-43f1-bca1-e6591563e3e8",
@@ -8174,13 +8202,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWEe",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Dreamies%20Cat%20Treats%20Salmon&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqz8",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 9.5,
     "price_per_protein_g": 0.475,
     "name": "Dreamies Cat Treats Salmon",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "a899914e-15ff-4384-a8e8-42d3ecfef996",
@@ -8200,13 +8228,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWvk",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Dreamies%20Cat%20Treats%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqzR",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 10,
     "price_per_protein_g": 0.5,
     "name": "Dreamies Cat Treats Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "d979ac7b-7813-4c17-a337-2f3513953370",
@@ -8307,7 +8335,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Instinctive Adult Wet (85g x 12 Pouches) Cat Food Makanan Kucing - Feline Health Nutrition",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "0bc1a0c9-699d-4d5b-87fa-4138d8d185a6",
@@ -8577,13 +8605,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWD7",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Aixia%20Miaw%20Miaw%20Tuna%20%26%20Crab&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqzv",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 4,
     "price_per_protein_g": 0.0923,
     "name": "Aixia Miaw Miaw Tuna & Crab",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "702164b3-3274-42c7-90cf-e6293c05cb66",
@@ -8628,12 +8656,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i3471160738.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Leonardo%20Cat%20Food%20-%20Adult%20Grain%20Free%20Salmon%20Dry%20Food%20(7.5KG)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJDJ",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 289,
     "price_per_protein_g": null,
     "name": "Leonardo Cat Food - Adult Grain Free Salmon Dry Food (7.5KG)",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "76bd216f-7a80-4680-9229-54f2abbb7ee3",
@@ -8703,12 +8732,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i3773905652.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Leonardo%20Fresh%20Series%20Duck%20Cat%20Food%20%E9%AB%98%E7%AB%AF%20(1.5KG%2F4KG)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJDx",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 356,
     "price_per_protein_g": null,
     "name": "Leonardo Fresh Series Duck Cat Food 高端 (1.5KG/4KG)",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "54a6c1a7-dc6f-427c-a4ca-c3a7f58653db",
@@ -8728,12 +8758,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i2131095393.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Leonardo%20Cat%20Food%20-%20Adult%20Complete%2032%2F16%20Dry%20Food%20(15KG)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJDh",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 80.7,
     "price_myr": 399,
     "price_per_protein_g": null,
     "name": "Leonardo Cat Food - Adult Complete 32/16 Dry Food (15KG)",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "291cd71e-7d4d-4588-bbfa-6278dedcd1cf",
@@ -8878,12 +8909,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWyA",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Whiskas%20Adult%201%2B%20Dry%20Cat%20Food%20Ocean%20Fish%203.8kg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAd",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 76.7,
     "price_myr": 39,
     "price_per_protein_g": null,
     "name": "Whiskas Adult 1+ Dry Cat Food Ocean Fish 3.8kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "e247adb0-c926-4f81-8117-acbcb8e65d43",
@@ -9128,12 +9160,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4799935857.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=PURINA%20One%206.6kg%20Premium%20(Adult%20Indoor)%20Advantage%20With%20Chicken%20Dry%20Cat%20Food%20All%20Breeds%20Makanan%20Kering%20Kucing&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAr22",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 80.7,
     "price_myr": 209,
     "price_per_protein_g": null,
     "name": "PURINA One 6.6kg Premium (Adult Indoor) Advantage With Chicken Dry Cat Food All Breeds Makanan Kering Kucing",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "449f4498-c2a0-4353-8895-fe2aee544332",
@@ -9328,12 +9361,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4586340273.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Purina%20One%20Adult%20Salmon%20%26%20Tuna%20Cat%20Food%206.6kg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AArYH",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 80.7,
     "price_myr": 80.66,
     "price_per_protein_g": null,
     "name": "Purina One Adult Salmon & Tuna Cat Food 6.6kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "04f9f341-b6ea-455a-b08f-d216b7876fe2",
@@ -9403,13 +9437,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWA7",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Smoliv%20Tuna%20%26%20Pumpkin&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAo",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 5.5,
     "price_per_protein_g": 0.1076,
     "name": "Smoliv Tuna & Pumpkin",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "a6135cb6-327c-4a9f-91ec-8deded0e637e",
@@ -9554,13 +9588,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3aI",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Zesty%20Paws%20Urinary%20Tract%20Support%20Bites%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAr",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 62,
     "price_per_protein_g": 3.7281,
     "name": "Zesty Paws Urinary Tract Support Bites for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "2eff0e46-83f1-499f-a9fc-8d3170a614e0",
@@ -9580,13 +9614,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3ab",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=VetriScience%20Probiotic%20Everyday%20Bite-Sized%20Cat%20Supplement&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAv",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 72,
     "price_per_protein_g": 6.6909,
     "name": "VetriScience Probiotic Everyday Bite-Sized Cat Supplement",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "04e7f8ee-e073-4f90-b2b5-64b5b18e669f",
@@ -9606,13 +9640,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWx7",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Temptations%20Classic%20Treats%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAb",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 10.5,
     "price_per_protein_g": 0.3882,
     "name": "Temptations Classic Treats Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "f6d7f03c-3ea6-4c1a-8405-6a2f243b4ee5",
@@ -9632,13 +9666,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3aj",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Zesty%20Paws%20Senior%20Advanced%20Mobility%20Bites%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAI",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 68,
     "price_per_protein_g": 3.3455,
     "name": "Zesty Paws Senior Advanced Mobility Bites for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "e0222749-2aa4-4047-aa5a-850e96b3fb33",
@@ -9658,12 +9692,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCdOa",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Primal%20Freeze-Dried%20Nuggets%20Rabbit%20Cat%20Food&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqv6",
-    "grade": null,
-    "final_score": null,
+    "grade": "S",
+    "final_score": 100,
     "price_myr": 160,
     "price_per_protein_g": null,
     "name": "Primal Freeze-Dried Nuggets Rabbit Cat Food",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "fbe112ba-12db-44d2-a379-dd466efa628c",
@@ -9683,13 +9718,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3Z3",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=NaturVet%20All-in-One%20Cat%20Multivitamin%20Soft%20Chew&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAs",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 72,
     "price_per_protein_g": 2.8552,
     "name": "NaturVet All-in-One Cat Multivitamin Soft Chew",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "4ad42b9e-b3dd-497e-8c02-d1452f88fd92",
@@ -9709,13 +9744,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3Zy",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Missing%20Link%20Feline%20Skin%20%26%20Coat%20Formula&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAE",
-    "grade": "A",
-    "final_score": 86,
+    "grade": null,
+    "final_score": null,
     "price_myr": 68,
     "price_per_protein_g": 1.9,
     "name": "Missing Link Feline Skin & Coat Formula",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "cd62c4ce-51b7-4011-bd77-19f5ba62a74d",
@@ -9735,13 +9770,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC35T",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Greenies%20Feline%20Dental%20Treats%20Chicken&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJZf",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 24,
     "price_per_protein_g": 1.5,
     "name": "Greenies Feline Dental Treats Chicken",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "ea702bcb-bfa4-4e9f-906e-82b5b6849845",
@@ -9761,13 +9796,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3Zn",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Zesty%20Paws%208-in-1%20Immune%20Defense%20Bites%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAJ",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 62,
     "price_per_protein_g": 3.3553,
     "name": "Zesty Paws 8-in-1 Immune Defense Bites for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "ee9217f0-b285-4560-aab7-27d0fca3b7f5",
@@ -9812,13 +9847,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC30d",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nupro%20All%20Natural%20Cat%20Supplement&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAw",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 82,
     "price_per_protein_g": 1.3727,
     "name": "Nupro All Natural Cat Supplement",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "32ed5281-07d7-49d6-831d-4c3101556136",
@@ -9838,12 +9873,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4480434835.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=ACANA%20PACIFICA%20CAT%20-%20SALTWATER%20FISH%201.8kg",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJPz",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 134,
     "price_per_protein_g": null,
     "name": "ACANA PACIFICA CAT - SALTWATER FISH 1.8kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "7389c173-9006-4a25-96f0-ba13dc84c73c",
@@ -9863,12 +9899,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4779752494.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=ACANA%20Wild%20Prairie%20Cat%201.8kg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AArNy",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 120.65,
     "price_per_protein_g": null,
     "name": "ACANA Wild Prairie Cat 1.8kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "358eb246-61f9-4ee2-b4fd-7e6b31706b06",
@@ -9888,12 +9925,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4262869237.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Acana%20Cat%20Dry%20Food%20Wild%20Prairie%204.5kg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJxt",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 240.7,
     "price_per_protein_g": null,
     "name": "Acana Cat Dry Food Wild Prairie 4.5kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "8cc58b58-420c-4fb3-8e9f-289087dfdfcc",
@@ -9913,12 +9951,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4779738860.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=ACANA%20Pacifica%20Cat%204.5kg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJSK",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 272.7,
     "price_per_protein_g": null,
     "name": "ACANA Pacifica Cat 4.5kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "657838c1-3752-40e0-9a82-66da5950e941",
@@ -10069,7 +10108,7 @@
     "price_per_protein_g": null,
     "name": "ROYAL CANIN Cat Dry Food Complete Nutrition Urinary Tract Care for All Breeds Adult Cats 1.5kg/3.5kg/6kg",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "856a8682-c01e-47ba-958b-7a476b74f3d8",
@@ -10089,13 +10128,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3bf",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Monge%20Grill%20Tuna%20with%20Shrimp&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJa0",
-    "grade": "S",
-    "final_score": 100,
+    "grade": null,
+    "final_score": null,
     "price_myr": 5,
     "price_per_protein_g": 0.0893,
     "name": "Monge Grill Tuna with Shrimp",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "35fad215-d2dc-455e-a671-e0157ba9bbaf",
@@ -10340,13 +10379,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3eF",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Nutramax%20Cosequin%20for%20Cats%20(30%20Capsules)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJaC",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 82,
     "price_per_protein_g": 79.54,
     "name": "Nutramax Cosequin for Cats (30 Capsules)",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "83280f27-e55a-446e-8c17-ad31819e110f",
@@ -10366,13 +10405,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3Yy",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Hartz%20Hairball%20Remedy%20Plus%20Paste%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJaV",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 28,
     "price_per_protein_g": 25.4545,
     "name": "Hartz Hairball Remedy Plus Paste for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "ff8dc46c-f514-4f68-9fe1-f537b3b3fc95",
@@ -10392,13 +10431,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC32b",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Tomlyn%20Laxatone%20Tuna%20Flavor%20Hairball%20Remedy%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJaf",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 40,
     "price_per_protein_g": 26.2857,
     "name": "Tomlyn Laxatone Tuna Flavor Hairball Remedy for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "26bd8f91-a9e0-420c-8c92-e3197516b4ad",
@@ -10418,13 +10457,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3e3",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=NaturVet%20L-Lysine%20Powder%20Cat%20Supplement%20(8%20oz)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJaD",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 48,
     "price_per_protein_g": 0.7174,
     "name": "NaturVet L-Lysine Powder Cat Supplement (8 oz)",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "7771efee-51f7-471a-b5ed-b30a7ed34c54",
@@ -10444,13 +10483,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3cd",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=VetriScience%20Vetri%20Lysine%20Plus%20Cat%20Supplement&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJal",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 65,
     "price_per_protein_g": 4.1528,
     "name": "VetriScience Vetri Lysine Plus Cat Supplement",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "589f6685-032c-4eea-b518-02f3da300428",
@@ -10470,13 +10509,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC31O",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Vetri-Mega%20Probiotic%20Cat%20Skin%20%26%20Coat%20Supplement&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJa5",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 78,
     "price_per_protein_g": 7.8857,
     "name": "Vetri-Mega Probiotic Cat Skin & Coat Supplement",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "3aa0c1c3-7bd9-4f03-a27a-110234ce5ca9",
@@ -10496,13 +10535,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3W8",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Rx%20Vitamins%20Rx%20Biotic%20Probiotic%20%26%20Prebiotic%20Powder%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJav",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 115,
     "price_per_protein_g": 18.2083,
     "name": "Rx Vitamins Rx Biotic Probiotic & Prebiotic Powder for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "df69efec-6c08-4f6b-9967-f1e3600815dd",
@@ -10522,13 +10561,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CCWzM",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Vet's%20Best%20Dental%20Gel%20Toothpaste%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAqAO",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 32,
     "price_per_protein_g": 8.8889,
     "name": "Vet's Best Dental Gel Toothpaste for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "a8082c5d-7a19-4079-a175-6d197fd49433",
@@ -10548,13 +10587,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3Xi",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=ProDen%20PlaqueOff%20Powder%20for%20Cats&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJaU",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 98,
     "price_per_protein_g": 28.175,
     "name": "ProDen PlaqueOff Powder for Cats",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "f6230d01-65e8-43b5-8878-dab69aeef4aa",
@@ -10574,13 +10613,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC3cG",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=NaturVet%20Digestive%20Enzymes%20Cat%20Supplement&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJa4",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 52,
     "price_per_protein_g": 2.7977,
     "name": "NaturVet Digestive Enzymes Cat Supplement",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "cb5a8ae1-27ae-4a0b-ab2b-5e87a57d2a94",
@@ -10600,13 +10639,13 @@
     "lazada_url": "https://s.lazada.com.my/s.CC32m",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=VetriScience%20Bladder%20Strength%20Cat%20Urinary%20Supplement&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJaP",
-    "grade": "C",
-    "final_score": 65,
+    "grade": null,
+    "final_score": null,
     "price_myr": 72,
     "price_per_protein_g": 7.36,
     "name": "VetriScience Bladder Strength Cat Urinary Supplement",
-    "score_status": "current",
-    "score_version": "4.3.0"
+    "score_status": "unverified",
+    "score_version": null
   },
   {
     "id": "0d22bbbf-5755-468f-ae2e-ebc32855fe75",
@@ -10757,7 +10796,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Indoor 27 Twin Pack 0.4kg x 2 Dry Cat Food",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "04d54011-7ea3-4f76-8333-baf66dadc0c2",
@@ -10902,12 +10941,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4206448826.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Cindy%E2%80%99s%20Recipe%20Naturelle%20Holistic%20Superpremium%20Cat%20Food%20Chicken%20Salmon%20Cat%20Recipe%2013kg%20%2F%20Makanan%20Kucing%2F%20%E7%8C%AB%E7%B2%AE&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJ7H",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 215,
     "price_per_protein_g": null,
     "name": "Cindy’s Recipe Naturelle Holistic Superpremium Cat Food Chicken Salmon Cat Recipe 13kg / Makanan Kucing/ 猫粮",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "09c655cb-ad12-4086-9dfe-92c84cbc9c34",
@@ -11702,12 +11742,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4791405414.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Cindy%E2%80%99s%20Recipe%20Makanan%20Kucing%20Chicken%20Salmon%20Urinary%20Recipe%20Naturelle%20Holistic%20Superpremium%20Cat%20Food%207kg%20EXTRA%201KG%20INSIDE%20%E7%8C%AB%E7%B2%AE&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": null,
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 131,
     "price_per_protein_g": null,
     "name": "Cindy’s Recipe Makanan Kucing Chicken Salmon Urinary Recipe Naturelle Holistic Superpremium Cat Food 7kg EXTRA 1KG INSIDE 猫粮",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "250c6ccc-16d6-4de2-a583-038606e5e013",
@@ -11727,12 +11768,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i3745630663.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Cindy's%20Recipe%20Delight%20Dry%20Food%202kg%20-Chicken%2FSalmon%20%2FMakanan%20Kering%20Berkualiti%20Kucing%20%2FAnak%20Kucing&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJ7E",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 78.9,
     "price_myr": 43.5,
     "price_per_protein_g": null,
     "name": "Cindy's Recipe Delight Dry Food 2kg -Chicken/Salmon /Makanan Kering Berkualiti Kucing /Anak Kucing",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "25511771-f3ae-4490-acd3-b95af67a54a4",
@@ -11827,12 +11869,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4578426756.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Royal%20Canin%20Cat%20-%20Hair%20and%20Skin%20(400g%2F2kg%2F4kg)&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AArkL",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 77,
     "price_myr": 110.2,
     "price_per_protein_g": null,
     "name": "Royal Canin Cat - Hair and Skin (400g/2kg/4kg)",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "27eed8b4-2766-498e-a106-6535810c5fce",
@@ -11858,7 +11901,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Cat - Indoor 27 (2kg)",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "286dc404-4aa9-4dc9-b876-4891ba7ba5e7",
@@ -12603,12 +12646,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i1771274226.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=%5B%20PAPAYA%20GROUP%20%5D%20Royal%20Canin%20Fit%2032%20(4kg)%20Adult%20Dry%20Cat%20Food%20Makanan%20Kucing%20-%20Feline%20Health%20Nutrition%20-%20Cat%20Food%20%2F%20Pet%20Food%20%2F%20Cat%20Dry%20Food%20%2F%20Makanan%20Kucing%20%2F%20Cat%20Food%20Dry%20Food%20%2F%20Makanan%20Kucing%20Kering%20&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJDo",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 77,
     "price_myr": null,
     "price_per_protein_g": null,
     "name": "[ PAPAYA GROUP ] Royal Canin Fit 32 (4kg) Adult Dry Cat Food Makanan Kucing - Feline Health Nutrition - Cat Food / Pet Food / Cat Dry Food / Makanan Kucing / Cat Food Dry Food / Makanan Kucing Kering ",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "4c50ccf1-95be-40a0-9b8b-9536a4aa1278",
@@ -12628,12 +12672,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4579100045.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=WHISKAS%20Pocket%20Skin%20%26%20Coat%201.1kg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAr0R",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 76.7,
     "price_myr": 16.9,
     "price_per_protein_g": null,
     "name": "WHISKAS Pocket Skin & Coat 1.1kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "4c9ec0f1-093f-45b8-ad9f-283d0095f6c6",
@@ -13178,12 +13223,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i435863344.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Royal%20Canin%20Mother%20%26%20Babycat%20(4kg)%20Dry%20Cat%20Food%20Makanan%20Kucing%20-%20Feline%20Health%20Nutrition&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAr1m",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 77,
     "price_myr": 110.2,
     "price_per_protein_g": null,
     "name": "Royal Canin Mother & Babycat (4kg) Dry Cat Food Makanan Kucing - Feline Health Nutrition",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "64606e58-9190-43c1-89bd-31e1209d2547",
@@ -13203,12 +13249,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4586381353.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Royal%20Canin%20Hair%20%26%20Skin%20Care%20Adult%20(2kg)%20Dry%20Cat%20Food%20Makanan%20Kucing%20-%20Feline%20Care%20Nutrition&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AArUi",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 77,
     "price_myr": 157.85,
     "price_per_protein_g": null,
     "name": "Royal Canin Hair & Skin Care Adult (2kg) Dry Cat Food Makanan Kucing - Feline Care Nutrition",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "64bca6d1-b64d-475c-a9bc-26770da9a77d",
@@ -13453,12 +13500,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i3270938835.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Cindy's%20Recipe%20Naturelle%20Holistic%20Super%20Premium%20Cat%20Food%20-%20Country%20Chicken%20Indoo",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJPW",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 132,
     "price_per_protein_g": null,
     "name": "Cindy's Recipe Naturelle Holistic Super Premium Cat Food - Country Chicken Indoor Recipe 7kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "6cc78694-a664-4c49-9d98-9e1a1c2aecff",
@@ -14978,12 +15026,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i3347058135.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=%5B%20PAPAYA%20GROUP%20%5D%20Royal%20Canin%20Persian%20Adult%20(2KG)%20Dry%20Cat%20Food%20Makanan%20Kucing%20%E2%80%93%20Feline%20Breed%20Nutrition%20-%20Cat%20Food%20%2F%20Pet%20Food%20%2F%20Cat%20Dry%20Food%20%2F%20Makanan%20Kucing%20%2F%20Cat%20Food%20Dry%20Food%20%2F%20Makanan%20Kucing%20Kering%20&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": null,
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 77,
     "price_myr": 84.5,
     "price_per_protein_g": null,
     "name": "[ PAPAYA GROUP ] Royal Canin Persian Adult (2KG) Dry Cat Food Makanan Kucing – Feline Breed Nutrition - Cat Food / Pet Food / Cat Dry Food / Makanan Kucing / Cat Food Dry Food / Makanan Kucing Kering ",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "a58411f0-9aed-4cdd-8605-e1351af7f9f6",
@@ -15628,12 +15677,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i1492508464.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=%5BRAYA%20DEAL%5D%20Royal%20Canin%20Kitten%20Cat%20Dry%20Food%204kg",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJlC",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 77,
     "price_myr": 140.7,
     "price_per_protein_g": null,
     "name": "[RAYA DEAL] Royal Canin Kitten Cat Dry Food 4kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "c0f7bf56-3a94-4b2f-befb-e681cabb7535",
@@ -15684,7 +15734,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Hairball Intense Care Cat Dry Food 4kg",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "c1e82da5-80bc-41f3-a363-5702ef94bcc0",
@@ -15904,12 +15954,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4791667139.html",
     "affiliate_shopee": null,
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJ6p",
-    "grade": null,
-    "final_score": null,
+    "grade": "A",
+    "final_score": 85.6,
     "price_myr": 122.5,
     "price_per_protein_g": null,
     "name": "Cindy’s Recipe Makanan Kucing Naturelle Kitten Chicken Salmon Recipe Holistic Superpremium Cat Food 7kg EXTRA 1KG INSIDE 猫粮",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "d3d97045-e460-413c-9713-3a6baf7143e7",
@@ -15929,12 +15980,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i2211821485.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=WHISKAS%20Cat%20Dry%20Food%20Jr%20Ocean%20Fish%201.1kg&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://www.lazada.com.my/products/pdp-i2211821485.html",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 76.7,
     "price_myr": 14.89,
     "price_per_protein_g": null,
     "name": "WHISKAS Cat Dry Food Jr Ocean Fish 1.1kg",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "d49845e8-a5cc-49c1-954f-ea95414f73a2",
@@ -16585,7 +16637,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Fit 32 Adult Cats Food 4kg",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "ec31a233-405a-4f60-8987-d8f93bdbfd6e",
@@ -16611,7 +16663,7 @@
     "price_per_protein_g": null,
     "name": "Royal Canin Fit 32 Adult (10kg) Dry Cat Food Makanan Kucing - Feline Health Nutrition",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "edb8c69d-2e1c-4e22-a565-b280b0914285",
@@ -17162,7 +17214,7 @@
     "price_per_protein_g": null,
     "name": "ROYAL CANIN 4kg Indoor 27 Cat Food 4KG Makanan Kucing Royal Canin RC 4kg Cat Food",
     "score_status": "current",
-    "score_version": "4.3.0"
+    "score_version": "4.4.0"
   },
   {
     "id": "fc16c5e2-ddb8-40ef-bce1-e25141fbcdd6",
@@ -17207,12 +17259,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i4065873978.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=Cute%20pet%2C%20supplies%20store%20ROYAL%20CANIN%20FELINE%20HAIR%20%26%20SKIN%204KG",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJPN",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 77,
     "price_myr": 229.49,
     "price_per_protein_g": null,
     "name": "Cute pet, supplies store ROYAL CANIN FELINE HAIR & SKIN 4KG",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "fcd42be8-dca8-4e14-a5ed-bef0b8a83ea4",
@@ -17232,12 +17285,13 @@
     "lazada_url": "https://www.lazada.com.my/products/pdp-i3778915730.html",
     "affiliate_shopee": "https://shopee.com.my/search?keyword=GUN%20PET%20Cindy's%20Recipe%20Delight%20Dry%20Food%2015kg%20Cindy%20Delight%20Chicken%20Salmon%20Makanan%20Kering%20Kucing%20Anak%20Kucing%20%E5%AE%A0%E7%89%A9%E5%B9%B2%E7%B2%AE%E7%8C%AB%E7%B2%AE&mmp_pid=an_12354800147&utm_medium=affiliates&utm_source=an_12354800147",
     "affiliate_lazada": "https://s.lazada.com.my/s.AAJSr",
-    "grade": null,
-    "final_score": null,
+    "grade": "B",
+    "final_score": 78.9,
     "price_myr": 233,
     "price_per_protein_g": null,
     "name": "GUN PET Cindy's Recipe Delight Dry Food 15kg Cindy Delight Chicken Salmon Makanan Kering Kucing Anak Kucing 宠物干粮猫粮",
-    "score_status": "unverified"
+    "score_status": "current",
+    "score_version": "4.4.0"
   },
   {
     "id": "fdbbd1d2-b222-4014-b49b-f538e02e0a57",
