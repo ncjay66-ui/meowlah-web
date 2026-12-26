@@ -213,6 +213,9 @@ const T: Record<string, Record<Lang, string>> = {
   'dim.moisture':          { en: 'Moisture',          zh: '水分',     bm: 'Kelembapan'       },
   'dim.moisture_adequacy': { en: 'Moisture',          zh: '水分充足',  bm: 'Kecukupan Air'    },
   'dim.ingredient_quality':{ en: 'Ingredient Quality',zh: '食材品质', bm: 'Kualiti Bahan'    },
+  'dim.label_transparency':{ en: 'Label transparency',zh: '标签透明度',bm: 'Ketelusan Label' },
+  'dim.protein_source':    { en: 'Protein source',    zh: '蛋白来源', bm: 'Sumber Protein'   },
+  'dim.ingredient_purity': { en: 'Ingredient purity', zh: '成分纯净度',bm: 'Ketulenan Bahan'  },
   'dim.quality':           { en: 'Ingredient Quality',zh: '食材品质', bm: 'Kualiti Bahan'    },
   'dim.value_for_money':   { en: 'Value for Money',   zh: '性价比',   bm: 'Nilai Wang'       },
   'dim.value':             { en: 'Value for Money',   zh: '性价比',   bm: 'Nilai Wang'       },
@@ -229,9 +232,9 @@ const T: Record<string, Record<Lang, string>> = {
     bm: '* % Karbohidrat dikira atas asas bahan kering (DM) — boleh dibanding dengan makanan kering.',
   },
   'detail.scoreNote': {
-    en: '* Each dimension is scored /100. Final score is a weighted average.',
-    zh: '* 各维度满分100分，综合分为加权平均值。',
-    bm: '* Setiap dimensi dinilai /100. Skor akhir ialah purata berwajaran.',
+    en: '* Each dimension is scored /100. The final score is their weighted average, minus any ingredient flags.',
+    zh: '* 各维度满分 100 分，综合分为加权平均值，再减去争议成分扣分（如有）。',
+    bm: '* Setiap dimensi dinilai /100. Skor akhir ialah purata berwajaran, ditolak bahan yang ditanda (jika ada).',
   },
   'detail.priceDisclaimer': {
     en: '* Price is indicative. Actual price may vary on Shopee & Lazada.',

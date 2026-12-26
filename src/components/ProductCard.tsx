@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Product } from '@/lib/api';
 import { useLang, useTrans } from '@/lib/language';
-import { hasPublishedScore, scorePendingLabel } from '@/lib/shopping';
+import { hasPublishedScore, scoreGroupLabel, scorePendingLabel } from '@/lib/shopping';
 import { parseApprovedImageUrl } from '@/lib/image-url';
 
 const CAT_EMOJI: Record<string, string> = {
@@ -80,7 +80,7 @@ export default function ProductCard({ product }: Props) {
               className="absolute bottom-2 right-2 text-[11px] font-bold px-2 py-0.5 rounded-full leading-none text-white shadow-sm"
               style={{ backgroundColor: gradeBg }}
             >
-              {product.grade}
+              {scoreGroupLabel(product, lang)} {product.grade}
             </span>
           )}
         </div>

@@ -9,8 +9,7 @@
  *   静态 JSON 原本没有 score_status / score_version 字段，导致前端的
  *   hasPublishedScore() 对所有条目返回 false —— 卡片上永远不显示评分。
  *
- * ⚠️ 只同步评分相关的 4 个字段：
- *      final_score / grade / score_status / score_version
+ * ⚠️ 只同步评分、分类、价格和重量（见下方 SCORE_FIELDS）：
  *
  *    绝不碰 image_url（静态库用的是本地 /products/media/*.webp 路径，
  *    和 API 返回的外链不一样）、affiliate_* 、name_* 等可能人工调过的字段。
@@ -37,7 +36,9 @@ const FILE = path.join(ROOT, 'src', 'data', 'product-library.json');
  * is_prescription 也在内：处方粮标记直接决定前端是否显示评分和「🩺 处方粮」标记，
  * 不同步的话静态目录会一直停留在旧值（踩过这个坑）。
  */
-const SCORE_FIELDS = ['final_score', 'grade', 'score_status', 'score_version', 'is_prescription'];
+const SCORE_FIELDS = ['final_score', 'grade', 'score_status', 'score_version', 'is_prescription',
+  // 评分分组（湿粮/干粮/零食）和卡片单价都读这几个字段，后端改了就要跟着同步
+  'category', 'food_purpose', 'price_myr', 'weight_g'];
 
 async function fetchAll() {
   const out = [];

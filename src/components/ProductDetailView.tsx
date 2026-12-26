@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import BuyingOptions from './BuyingOptions';
 import MarketEvidence from './MarketEvidence';
 import ShoppingImage from './ShoppingImage';
-import { referencePrice, purpose, words } from '@/lib/shopping';
+import { referencePrice, purpose, scoreGroupLabel, SCORED_DIMENSIONS, words } from '@/lib/shopping';
 import { ProductDetail, CATEGORY_COLORS } from '@/lib/api';
 import { isCatSupply } from '@/lib/catalogue';
 import { useLang, useTrans, getCategoryLabel, getDimLabel, Lang } from '@/lib/language';
@@ -206,6 +206,8 @@ export default function ProductDetailView({ product }: Props) {
 
   const displayPrice = referencePrice(product);
   const w = (en: string, zh: string, bm: string) => words(lang, en, zh, bm);
+  // 详情接口的 score 里不一定带 food_purpose，以产品本身的分类为准
+  const isComplementary = (score?.food_purpose ?? product?.food_purpose) === 'complementary';
 
   const isWet = (nutrition?.moisture_pct ?? 0) > 25;
 
@@ -330,13 +332,13 @@ export default function ProductDetailView({ product }: Props) {
       {score ? (
         <div className="bg-white rounded-2xl p-5" style={{ boxShadow: '0 1px 6px rgba(0,0,0,0.08)' }}>
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-[18px]">{score.food_purpose === 'complementary' ? '🍬' : '🐾'}</span>
+            <span className="text-[18px]">{isComplementary ? '🍬' : '🐾'}</span>
             <h2 className="text-[15px] font-bold text-gray-800">
-              {score.food_purpose === 'complementary'
+              {isComplementary
                 ? (lang === 'zh' ? '零食评价' : lang === 'bm' ? 'Penilaian Makanan Ringan' : 'Snack Evaluation')
                 : tr('detail.score')}
             </h2>
-            {score.food_purpose === 'complementary' && (
+            {isComplementary && (
               <span className="ml-auto text-[10px] text-purple-400 font-medium">
                 {lang === 'zh' ? '专属权重' : lang === 'bm' ? 'Pemberat Khas' : 'Snack weights'}
               </span>
@@ -353,7 +355,7 @@ export default function ProductDetailView({ product }: Props) {
                 <span className="text-[32px] font-black text-gray-900 leading-none">{Math.round(score.final_score)}</span>
                 <span className="text-[14px] text-gray-400 font-medium">/ 100</span>
               </div>
-              <p className="text-[12px] text-gray-500 mt-0.5">{gradeStyle?.label}</p>
+              <p className="text-[12px] text-gray-500 mt-0.5">{scoreGroupLabel(product, lang)} · {gradeStyle?.label}</p>
             </div>
             <div className="ml-auto flex gap-0.5">
               {[1, 2, 3, 4, 5].map(i => <PawIcon key={i} filled={i <= paws} />)}
@@ -361,7 +363,7 @@ export default function ProductDetailView({ product }: Props) {
           </div>
 
           {/* Complementary label + hydration badge */}
-          {score.food_purpose === 'complementary' && (score.complementary_label || (score.hydration_score != null && score.hydration_score >= 70)) && (
+          {isComplementary && (score.complementary_label || (score.hydration_score != null && score.hydration_score >= 70)) && (
             <div className="flex flex-wrap gap-2 mb-4">
               {score.complementary_label && (
                 <span className="text-[12px] font-semibold px-3 py-1 rounded-full bg-purple-50 text-purple-700">
@@ -395,14 +397,22 @@ export default function ProductDetailView({ product }: Props) {
           {score.dimension_scores && Object.keys(score.dimension_scores).length > 0 && (
             <div>
               <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-3">{tr('detail.scoreBreakdown')}</p>
-              {Object.entries(score.dimension_scores).map(([key, val]) => (
-                <ScoreBar
-                  key={key}
-                  label={getDimLabel(key, lang)}
-                  value={val}
-                />
-              ))}
+              {SCORED_DIMENSIONS[isComplementary ? 'complementary' : 'complete']
+                .filter(key => score.dimension_scores[key] != null)
+                .map(key => (
+                  <ScoreBar
+                    key={key}
+                    label={getDimLabel(key, lang)}
+                    value={score.dimension_scores[key]}
+                  />
+                ))}
               <p className="text-[10px] text-gray-400 mt-2">{tr('detail.scoreNote')}</p>
+              {!isComplementary && (
+                <p className="text-[10px] text-gray-400 mt-1">{w(
+                  '* Wet and dry foods are graded separately; do not compare grades across the two. Label transparency (20%) checks whether ash, calcium and phosphorus are declared, whether main ingredients are named with percentages, and whether “and/or” is used. It does not say which food is more nutritious.',
+                  '* 湿粮与干粮分开评级，两者的等级不宜直接比较。标签透明度占 20%：看有没有申报灰分、钙、磷，主料是否写明名称与比例，有没有用 and/or 含糊带过；不代表哪款更营养。',
+                  '* Makanan basah dan kering digred berasingan; jangan banding gred antara keduanya. Ketelusan label (20%) menyemak sama ada abu, kalsium dan fosforus dinyatakan, bahan utama dinamakan dengan peratusan, dan sama ada “and/or” digunakan. Ia tidak menunjukkan makanan mana lebih berkhasiat.')}</p>
+              )}
             </div>
           )}
         </div>

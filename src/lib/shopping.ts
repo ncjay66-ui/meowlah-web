@@ -17,6 +17,21 @@ export function hasPublishedScore(product: ScoreCard) {
     ['S', 'A', 'B', 'C', 'D', 'F'].includes(product.grade ?? '');
 }
 
+/** 评分属于哪一组。湿粮、干粮、冻干、零食各用各的标准，等级旁边必须写明，避免被跨组比较。 */
+export function scoreGroupLabel(product: Pick<Product, 'category' | 'food_purpose'>, lang: Lang) {
+  if (product.food_purpose === 'complementary') return words(lang, 'Treat', '零食', 'Snek');
+  if (product.category === 'wet') return words(lang, 'Wet', '湿粮', 'Basah');
+  if (product.category === 'dry') return words(lang, 'Dry', '干粮', 'Kering');
+  if (product.category === 'freeze_dried') return words(lang, 'Freeze-dried', '冻干', 'Kering beku');
+  return words(lang, 'Score', '评分', 'Skor');
+}
+
+/** 真正影响总分的维度（对应后端 config.json 的 scoring_weights，权重为 0 的不列）。 */
+export const SCORED_DIMENSIONS = {
+  complete: ['protein', 'fat', 'ingredient_quality', 'calcium_phosphorus', 'label_transparency'],
+  complementary: ['protein_source', 'ingredient_purity'],
+};
+
 export function scorePendingLabel(product: ScoreCard, lang: Lang) {
   const status = scorePublicationStatus(product);
   if (status === 'stale') return words(lang, 'Old score · review pending', '旧版评分待复核', 'Skor lama · semakan');
