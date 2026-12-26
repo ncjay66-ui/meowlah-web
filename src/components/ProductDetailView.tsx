@@ -3,14 +3,16 @@ import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import BuyingOptions from './BuyingOptions';
 import FlavourLinks from './FlavourLinks';
+import LabelReading from './LabelReading';
 import MarketEvidence from './MarketEvidence';
 import ShoppingImage from './ShoppingImage';
 import { referencePrice, purpose, scoreGroupLabel, SCORED_DIMENSIONS, words } from '@/lib/shopping';
 import { localePath } from '@/lib/locale';
+import { lifeStageOf } from '@/lib/scan-match';
 import { priceSource } from '@/lib/prices';
 import { ProductDetail, CATEGORY_COLORS } from '@/lib/api';
 import { isCatSupply } from '@/lib/catalogue';
-import { useLang, useTrans, getCategoryLabel, getDimLabel, Lang } from '@/lib/language';
+import { useLang, useTrans, getCategoryLabel, getDimLabel } from '@/lib/language';
 
 const CAT_EMOJI: Record<string, string> = {
   wet: '🐟', dry: '🌾', freeze_dried: '❄️', treat: '🍬', supplement: '💊',
@@ -24,15 +26,6 @@ const GRADE_STYLES: Record<string, { bg: string; text: string; label: string }> 
   D: { bg: 'bg-orange-500',  text: 'text-white', label: '较低 Lower' },
   F: { bg: 'bg-red-500',     text: 'text-white', label: '低 Low' },
 };
-
-// Good animal protein ingredients to highlight green
-const GOOD_PROTEINS = [
-  'tuna', 'salmon', 'chicken', 'turkey', 'beef', 'duck', 'lamb',
-  'mackerel', 'sardine', 'herring', 'cod', 'shrimp', 'clam', 'oyster',
-  'crab', 'anchovy', 'fish meal', 'pork', 'liver', 'deboned', 'boneless',
-  'squid', 'octopus', 'scallop', 'prawn', 'tilapia', 'snapper', 'seabass',
-  'catfish', 'meat',
-];
 
 function PawIcon({ filled }: { filled: boolean }) {
   return (
@@ -56,68 +49,18 @@ function scoreToPaws(score: number) {
   return 1;
 }
 
-// ── Qualitative hints ───────────────────────────────────────────────────────
-
-interface Hint { label: string; color: string; bg: string }
-
-function proteinHint(pct: number, isWet: boolean, lang: Lang): Hint | null {
-  // Thresholds on as-fed basis
-  const thresholds = isWet
-    ? [{ min: 0, max: 5,  label: { en: 'Low',     zh: '偏低', bm: 'Rendah'  }, color: 'text-red-500',    bg: 'bg-red-50'    },
-       { min: 5, max: 9,  label: { en: 'Average',  zh: '一般', bm: 'Sedang'  }, color: 'text-amber-500',  bg: 'bg-amber-50'  },
-       { min: 9, max: 14, label: { en: 'Good',     zh: '良好', bm: 'Baik'    }, color: 'text-lime-600',   bg: 'bg-lime-50'   },
-       { min: 14,max: 999,label: { en: 'Excellent',zh: '优秀', bm: 'Cemerlang'},color: 'text-emerald-600',bg: 'bg-emerald-50'}]
-    : [{ min: 0, max: 25, label: { en: 'Low',      zh: '偏低', bm: 'Rendah'  }, color: 'text-red-500',    bg: 'bg-red-50'    },
-       { min: 25,max: 35, label: { en: 'Average',  zh: '一般', bm: 'Sedang'  }, color: 'text-amber-500',  bg: 'bg-amber-50'  },
-       { min: 35,max: 45, label: { en: 'Good',     zh: '良好', bm: 'Baik'    }, color: 'text-lime-600',   bg: 'bg-lime-50'   },
-       { min: 45,max: 999,label: { en: 'Excellent',zh: '优秀', bm: 'Cemerlang'},color: 'text-emerald-600',bg: 'bg-emerald-50'}];
-  const t = thresholds.find(t => pct >= t.min && pct < t.max);
-  if (!t) return null;
-  return { label: t.label[lang] ?? t.label.en, color: t.color, bg: t.bg };
-}
-
-function fatHint(pct: number, isWet: boolean, lang: Lang): Hint | null {
-  const thresholds = isWet
-    ? [{ min: 0,  max: 1.5,label: { en: 'Low',  zh: '偏低', bm: 'Rendah'  }, color: 'text-blue-500',  bg: 'bg-blue-50'  },
-       { min: 1.5,max: 6,  label: { en: 'Normal',zh: '正常', bm: 'Normal'  }, color: 'text-emerald-600',bg:'bg-emerald-50'},
-       { min: 6,  max: 999,label: { en: 'High',  zh: '偏高', bm: 'Tinggi'  }, color: 'text-orange-500',bg: 'bg-orange-50'}]
-    : [{ min: 0,  max: 8,  label: { en: 'Low',  zh: '偏低', bm: 'Rendah'  }, color: 'text-blue-500',  bg: 'bg-blue-50'  },
-       { min: 8,  max: 18, label: { en: 'Normal',zh: '正常', bm: 'Normal'  }, color: 'text-emerald-600',bg:'bg-emerald-50'},
-       { min: 18, max: 999,label: { en: 'High',  zh: '偏高', bm: 'Tinggi'  }, color: 'text-orange-500',bg: 'bg-orange-50'}];
-  const t = thresholds.find(t => pct >= t.min && pct < t.max);
-  if (!t) return null;
-  return { label: t.label[lang] ?? t.label.en, color: t.color, bg: t.bg };
-}
-
-function carbHint(pct: number, lang: Lang): Hint | null {
-  // Carbs are on DM basis — lower is better for cats
-  const thresholds = [
-    { min: 0,  max: 15, label: { en: 'Low ✓', zh: '低 ✓',  bm: 'Rendah ✓'  }, color: 'text-emerald-600', bg: 'bg-emerald-50' },
-    { min: 15, max: 30, label: { en: 'Medium', zh: '中等',  bm: 'Sederhana'  }, color: 'text-amber-500',   bg: 'bg-amber-50'   },
-    { min: 30, max: 999,label: { en: 'High',   zh: '偏高',  bm: 'Tinggi'     }, color: 'text-red-500',     bg: 'bg-red-50'     },
-  ];
-  const t = thresholds.find(t => pct >= t.min && pct < t.max);
-  if (!t) return null;
-  return { label: t.label[lang] ?? t.label.en, color: t.color, bg: t.bg };
-}
-
 // ── Components ───────────────────────────────────────────────────────────────
 
-function NutritionBar({ label, value, color, max = 100, hint, isDm }:
-  { label: string; value: number; color: string; max?: number; hint?: Hint | null; isDm?: boolean }) {
+function NutritionBar({ label, value, color, max = 100 }:
+  { label: string; value: number; color: string; max?: number }) {
   const pct = Math.min((value / max) * 100, 100);
   return (
     <div className="mb-3">
       <div className="flex justify-between items-center mb-1 gap-1.5">
         <span className="text-[12px] font-medium text-gray-600 shrink-0">
-          {label}{isDm && <span className="text-[9px] text-gray-400 ml-0.5">DM</span>}
+          {label}
         </span>
         <div className="flex items-center gap-1.5">
-          {hint && (
-            <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${hint.color} ${hint.bg}`}>
-              {hint.label}
-            </span>
-          )}
           <span className="text-[12px] font-bold text-gray-800 shrink-0">{value.toFixed(1)}%</span>
         </div>
       </div>
@@ -144,35 +87,6 @@ function ScoreBar({ label, value }: { label: string; value: number }) {
         <div className={`h-full rounded-full transition-all duration-700 ${color}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
-  );
-}
-
-function HighlightIngredients({ raw, flagged }: { raw: string; flagged: string[] | null }) {
-  if (!raw) return null;
-
-  const lowerFlagged = (flagged ?? []).map(f => f.toLowerCase());
-  const lowerGood = GOOD_PROTEINS.map(g => g.toLowerCase());
-
-  const parts = raw.split(',');
-  return (
-    <p className="text-[13px] text-gray-600 leading-relaxed">
-      {parts.map((part, i) => {
-        const trimmed = part.trim().toLowerCase();
-        const isBad  = lowerFlagged.some(f => trimmed.includes(f));
-        const isGood = !isBad && lowerGood.some(g => trimmed.includes(g));
-        return (
-          <span key={i}>
-            {i > 0 && ', '}
-            {isBad
-              ? <span className="bg-red-50 text-red-600 font-medium px-0.5 rounded" title="Flagged ingredient">{part.trim()}</span>
-              : isGood
-              ? <span className="bg-emerald-50 text-emerald-700 font-medium px-0.5 rounded" title="Quality animal protein">{part.trim()}</span>
-              : <span>{part.trim()}</span>
-            }
-          </span>
-        );
-      })}
-    </p>
   );
 }
 
@@ -215,18 +129,8 @@ export default function ProductDetailView({ product }: Props) {
   const isComplementary = (score?.food_purpose ?? product?.food_purpose) === 'complementary';
 
   const isWet = (nutrition?.moisture_pct ?? 0) > 25;
-
-  // Carbs: show DM note when wet food
-  const carbDm = nutrition?.carb_pct_calc;
-  const showCarbDmNote = carbDm != null && isWet;
-
-  // Nutrition hints
-  const pHint = nutrition ? proteinHint(nutrition.protein_pct, isWet, lang) : null;
-  const fHint = nutrition ? fatHint(nutrition.fat_pct, isWet, lang) : null;
-  const cHint = carbDm != null ? carbHint(carbDm, lang) : null;
-
-  // Recommendation
-
+  // 旧资料是名称，审核入库的可能是整条记录；一律只取名称
+  const flagged = (nutrition?.flagged_ingredients ?? []).map(f => typeof f === 'string' ? f : f.name_en).filter(Boolean);
 
   return (
     <div className="space-y-3">
@@ -465,33 +369,16 @@ export default function ProductDetailView({ product }: Props) {
 
           <div className="grid grid-cols-2 gap-x-6">
             <div>
-              <NutritionBar label={tr('nutr.protein')} value={nutrition.protein_pct} color="bg-emerald-500" max={isWet ? 20 : 60} hint={pHint} />
-              <NutritionBar label={tr('nutr.fat')} value={nutrition.fat_pct} color="bg-amber-400" max={isWet ? 15 : 40} hint={fHint} />
+              <NutritionBar label={tr('nutr.protein')} value={nutrition.protein_pct} color="bg-emerald-500" max={isWet ? 20 : 60} />
+              <NutritionBar label={tr('nutr.fat')} value={nutrition.fat_pct} color="bg-amber-400" max={isWet ? 15 : 40} />
               <NutritionBar label={tr('nutr.moisture')} value={nutrition.moisture_pct} color="bg-sky-400" max={100} />
             </div>
             <div>
               {nutrition.fiber_pct != null && <NutritionBar label={tr('nutr.fiber')} value={nutrition.fiber_pct} color="bg-lime-500" max={10} />}
               {nutrition.ash_pct != null && <NutritionBar label={tr('nutr.ash')} value={nutrition.ash_pct} color="bg-gray-400" max={15} />}
               {nutrition.ash_pct == null && <p className="text-[11px] text-gray-400">{w('Ash: not declared on label', '灰分：标签未申报', 'Abu: tidak dinyatakan pada label')}</p>}
-              {carbDm != null && (
-                <NutritionBar
-                  label={tr('nutr.carbs')}
-                  value={carbDm}
-                  color="bg-orange-300"
-                  max={50}
-                  hint={cHint}
-                  isDm={showCarbDmNote}
-                />
-              )}
             </div>
           </div>
-
-          {/* DM explanation note */}
-          {showCarbDmNote && (
-            <p className="text-[10px] text-gray-400 mt-1 pt-2 border-t border-gray-50">
-              {tr('detail.dmNote')}
-            </p>
-          )}
 
           {/* Extra nutrients */}
           {(nutrition.calcium_pct || nutrition.phosphorus_pct || nutrition.taurine_mg) && (
@@ -516,42 +403,20 @@ export default function ProductDetailView({ product }: Props) {
         </div>
       )}
 
+      {/* ── 标签讲解：与拍照结果页共用同一个组件 ── */}
+      {nutrition?.ingredients_raw && (
+        <div className="read-embed">
+          <LabelReading lang={lang} ingredients={nutrition.ingredients_raw} complete={product.food_purpose === 'complete' && !product.is_prescription} kitten={lifeStageOf(product.name_en) === 'kitten'}
+            numbers={{ protein: nutrition.protein_pct, fat: nutrition.fat_pct, moisture: nutrition.moisture_pct, ash: nutrition.ash_pct, fiber: nutrition.fiber_pct }} />
+        </div>
+      )}
+
       {/* ── Ingredients Card ── */}
       {nutrition?.ingredients_raw && (
         <div className="bg-white rounded-2xl p-5" style={{ boxShadow: '0 1px 6px rgba(0,0,0,0.08)' }}>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-[18px]">📋</span>
-            <h2 className="text-[15px] font-bold text-gray-800">{tr('detail.ingredients')}</h2>
-            {nutrition.flagged_ingredients && nutrition.flagged_ingredients.length > 0 && (
-              <span className="ml-auto text-[10px] font-semibold text-red-500 bg-red-50 px-2 py-0.5 rounded-full">
-                ⚠️ {nutrition.flagged_ingredients.length} {tr('detail.flaggedCount')}
-              </span>
-            )}
-          </div>
-          <HighlightIngredients raw={nutrition.ingredients_raw} flagged={nutrition.flagged_ingredients} />
-
-          {/* Legend */}
-          <div className="flex gap-3 mt-3 pt-2.5 border-t border-gray-50">
-            <div className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-sm bg-emerald-200 shrink-0" />
-              <span className="text-[10px] text-gray-400">{tr('detail.goodProtein')}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-sm bg-red-200 shrink-0" />
-              <span className="text-[10px] text-gray-400">{tr('detail.flaggedLabel')}</span>
-            </div>
-          </div>
-
-          {nutrition.flagged_ingredients && nutrition.flagged_ingredients.length > 0 && (
-            <div className="mt-3 pt-3 border-t border-gray-50">
-              <p className="text-[11px] text-gray-400 mb-1.5">{tr('detail.flaggedTitle')}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {nutrition.flagged_ingredients.map((f, i) => (
-                  <span key={i} className="text-[11px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full font-medium">{f}</span>
-                ))}
-              </div>
-            </div>
-          )}
+          <h2 className="text-[15px] font-bold text-gray-800 mb-2">{w('Full ingredient list', '完整配料表', 'Senarai penuh bahan')}</h2>
+          <p className="text-[13px] text-gray-600 leading-relaxed">{nutrition.ingredients_raw}</p>
+          {flagged.length > 0 && <p className="text-[12px] text-gray-500 mt-3">{tr('detail.flaggedTitle')} {flagged.join(', ')}</p>}
         </div>
       )}
 

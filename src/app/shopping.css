@@ -606,11 +606,14 @@ label.scan-text-button{width:max-content;max-width:100%}
 .scan-links button,.scan-links .scan-file{padding:9px 13px;border-radius:10px;border:1px solid #c9d1c6;font-weight:700;font-size:13px}
 .scan-ask>div{display:grid;gap:10px}
 .scan-ask button{min-height:54px;border-radius:12px;border:2px solid #3e7a57;font-weight:700;font-size:16px;background:#fff}
+.read-embed .scan-block{border:0;border-radius:16px;padding:20px;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+.read-embed .scan-block:last-child{margin-bottom:0}
+.read-embed h2{font-size:15px;font-weight:700;margin-bottom:10px;color:#1f2937}
 .read-points{list-style:none;padding:0;font-size:15px;line-height:1.5}
 .read-points li{padding:10px 12px 10px 38px;border-radius:10px;margin-bottom:7px;position:relative}
 .read-points li::before{position:absolute;left:13px;font-weight:800}
 .read-good{background:#eaf4ec;color:#1f5a38}.read-good::before{content:"\2713"}
-.read-note{background:#fff5dc;color:#6b4c00}.read-note::before{content:"!"}
+.read-note{background:#f3f6f1;color:#33443a}.read-note::before{content:"\2022"}
 .read-bar{display:flex;gap:2px;height:30px;border-radius:9px;overflow:hidden;margin-bottom:12px}
 .read-bar i{min-width:3px}
 .read-protein{background:#2f7a52}.read-fat{background:#d9902f}.read-fiber{background:#8aa35a}.read-ash{background:#8a8f98}.read-rest{background:#c8b48c}

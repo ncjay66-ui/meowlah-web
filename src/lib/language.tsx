@@ -239,7 +239,6 @@ const T: Record<string, Record<Lang, string>> = {
     zh: '* 价格仅供参考，实际价格以 Shopee 及 Lazada 为准。',
     bm: '* Harga adalah anggaran. Harga sebenar mungkin berbeza di Shopee & Lazada.',
   },
-  'detail.goodProtein': { en: 'Quality animal protein', zh: '优质动物蛋白', bm: 'Protein haiwan berkualiti' },
   'detail.flaggedLabel':{ en: 'Ingredient to note',     zh: '需留意成分',    bm: 'Bahan untuk perhatian'          },
   'detail.summary':     { en: 'MeowLah Verdict', zh: 'MeowLah 总结', bm: 'Rumusan MeowLah' },
   'detail.summaryPros': { en: 'Strengths',        zh: '优点',         bm: 'Kelebihan'       },

@@ -13,6 +13,7 @@ export default function LabelReading({ lang, numbers, ingredients, complete, kit
   const list = useMemo(() => parseIngredients(ingredients), [ingredients]);
   const dm = dryMatter(numbers), top = firstFive(list);
   const round = (n: number) => n >= 10 ? Math.round(n) : Math.round(n * 10) / 10;
+  // good 只用于有公认标准可对照的（AAFCO）；其余一律中性陈述，不暗示好坏
   const good: string[] = [], note: string[] = [];
 
   if (dm && complete) {
@@ -20,14 +21,14 @@ export default function LabelReading({ lang, numbers, ingredients, complete, kit
     const who = kitten ? w('kittens', '幼猫', 'anak kucing') : w('adult cats', '成猫', 'kucing dewasa');
     (dm.protein >= min ? good : note).push(dm.protein >= min
       ? w(`Protein is ${p}% without water, above the AAFCO minimum of ${min}% for ${who}.`, `去掉水分后蛋白质 ${p}%，高于 AAFCO ${who}最低标准 ${min}%。`, `Protein ${p}% tanpa air, melebihi minimum AAFCO ${min}% untuk ${who}.`)
-      : w(`Protein is ${p}% without water, below the AAFCO minimum of ${min}% for ${who}.`, `去掉水分后蛋白质 ${p}%，低于 AAFCO ${who}最低标准 ${min}%。`, `Protein ${p}% tanpa air, di bawah minimum AAFCO ${min}% untuk ${who}.`));
-    if (dm.fat < AAFCO.fat) note.push(w(`Fat is ${f}% without water, below the AAFCO minimum of ${AAFCO.fat}%.`, `去掉水分后脂肪 ${f}%，低于 AAFCO 最低标准 ${AAFCO.fat}%。`, `Lemak ${f}% tanpa air, di bawah minimum AAFCO ${AAFCO.fat}%.`));
+      : w(`The label guarantees at least ${p}% protein without water. The AAFCO minimum for ${who} is ${min}%. The real figure may be higher.`, `按标签保证的最低值换算，去水后蛋白质至少 ${p}%；AAFCO ${who}最低标准是 ${min}%。实际含量可能更高。`, `Label menjamin sekurang-kurangnya ${p}% protein tanpa air. Minimum AAFCO untuk ${who} ialah ${min}%. Kandungan sebenar mungkin lebih tinggi.`));
+    if (dm.fat < AAFCO.fat) note.push(w(`The label guarantees at least ${f}% fat without water. The AAFCO minimum is ${AAFCO.fat}%. The real figure may be higher.`, `按标签保证的最低值换算，去水后脂肪至少 ${f}%；AAFCO 最低标准是 ${AAFCO.fat}%。实际含量可能更高。`, `Label menjamin sekurang-kurangnya ${f}% lemak tanpa air. Minimum AAFCO ialah ${AAFCO.fat}%. Kandungan sebenar mungkin lebih tinggi.`));
   }
   if (top.total >= 3) {
     const { animal, total } = top;
-    (animal * 2 > total ? good : note).push(w(`${animal} of the first ${total} ingredients come from animals.`, `前 ${total} 种配料里，有 ${animal} 种来自动物。`, `${animal} daripada ${total} bahan pertama berasal daripada haiwan.`));
+    note.push(w(`${animal} of the first ${total} ingredients come from animals.`, `前 ${total} 种配料里，有 ${animal} 种来自动物。`, `${animal} daripada ${total} bahan pertama berasal daripada haiwan.`));
   }
-  if (top.first && !isAnimal(top.first) && top.first.kind !== 'unknown') note.push(w(`The largest ingredient is ${top.first.text} (${KIND_COPY[top.first.kind].en[0].toLowerCase()}), not meat or fish.`, `分量最多的是 ${top.first.text}（${KIND_COPY[top.first.kind].zh[0]}），不是肉或鱼。`, `Bahan terbanyak ialah ${top.first.text} (${KIND_COPY[top.first.kind].bm[0].toLowerCase()}), bukan daging atau ikan.`));
+  if (top.first && !isAnimal(top.first) && top.first.kind !== 'unknown') note.push(w(`The largest ingredient is ${top.first.text} (${KIND_COPY[top.first.kind].en[0].toLowerCase()}).`, `分量最多的是 ${top.first.text}（${KIND_COPY[top.first.kind].zh[0]}）。`, `Bahan terbanyak ialah ${top.first.text} (${KIND_COPY[top.first.kind].bm[0].toLowerCase()}).`));
   if (top.unnamed.length) note.push(w(`Animal source not specific: ${top.unnamed.map(i => i.text).join(', ')}.`, `动物来源写得不具体：${top.unnamed.map(i => i.text).join('、')}。`, `Sumber haiwan tidak khusus: ${top.unnamed.map(i => i.text).join(', ')}.`));
   if (list.some(i => i.kind === 'additive')) note.push(w('Contains added colour, sugar or similar.', '含有色素、糖或类似添加物。', 'Mengandungi pewarna, gula atau bahan tambahan seumpamanya.'));
   if (!top.percent) note.push(w('The label does not say how much of the main ingredients it contains.', '标签没有写主要配料各占多少。', 'Label tidak menyatakan jumlah bahan utama.'));

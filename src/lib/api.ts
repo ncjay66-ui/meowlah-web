@@ -22,7 +22,7 @@ export interface ProductNutritionDetail {
   ash_pct: number | null; fiber_pct: number | null; // null = 标签未申报
   calcium_pct: number | null; phosphorus_pct: number | null;
   taurine_mg: number | null; carb_pct_calc: number | null;
-  ingredients_raw: string | null; flagged_ingredients: string[] | null;
+  ingredients_raw: string | null; flagged_ingredients: (string | { name_en: string })[] | null;
   verified: boolean; source: string | null; source_url?: string | null;
 }
 
