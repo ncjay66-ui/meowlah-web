@@ -1,5 +1,8 @@
 'use client';
-import { useTrans } from '@/lib/language';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useLang, useTrans } from '@/lib/language';
+import { localePath } from '@/lib/locale';
 
 // Community features remain available at /community after the root becomes the product page.
 const go = (hash: string) => { window.location.href = `/community${hash}`; };
@@ -28,6 +31,8 @@ const itemStyle = { fontSize: 10, fontWeight: 700, fontFamily: 'inherit' } as co
 
 export default function BottomNav() {
   const tr = useTrans();
+  const { lang } = useLang();
+  const scanning = /^(\/(ms|zh))?\/scan\/?$/.test(usePathname());
 
   return (
     <nav
@@ -40,11 +45,11 @@ export default function BottomNav() {
         paddingInline: `max(0px, calc((100% - ${NAV_MAX}px) / 2))`,
       }}
     >
-      {/* Products — 当前页，选中态 */}
+      {/* Products — 除拍照页外都是选中态 */}
       <button
         onClick={() => { window.location.href = '/products?scope=recommended'; }}
         className={itemCls}
-        style={{ ...itemStyle, color: ACTIVE }}
+        style={{ ...itemStyle, color: scanning ? IDLE : ACTIVE }}
       >
         <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="none">
           <rect x="3" y="3" width="8" height="8" rx="2" />
@@ -64,24 +69,25 @@ export default function BottomNav() {
         {tr('nav.home')}
       </button>
 
-      {/* Create — 中央 FAB。圆角方形而不是圆形，和 community.html 对齐 */}
+      {/* 拍照分析 — 中央 FAB，全站主打功能。圆角方形而不是圆形，和 community.html 对齐 */}
       <div className="flex-1 flex items-center justify-center h-full">
-        <button
-          onClick={() => go('#create')}
+        <Link
+          href={localePath('/scan', lang)}
+          aria-current={scanning ? 'page' : undefined}
           className="flex flex-col items-center justify-center transition-transform active:scale-95"
           style={{
             width: 60, height: 48, gap: 2, borderRadius: 14,
-            background: ACTIVE, border: 'none', cursor: 'pointer',
+            background: ACTIVE, textDecoration: 'none',
             boxShadow: '0 3px 10px rgba(27,42,65,.32)',
           }}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
-            <path d="M12 5v14M5 12h14" />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>
           </svg>
           <span style={{ fontSize: 10, fontWeight: 800, lineHeight: 1, color: '#fff' }}>
-            {tr('nav.create')}
+            {tr('nav.scan')}
           </span>
-        </button>
+        </Link>
       </div>
 
       {/* Cats */}

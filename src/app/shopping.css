@@ -592,6 +592,9 @@ html{scroll-behavior:auto}
 .scan-links .scan-buy-lazada{background:#10156f}
 .scan-candidates{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
 .scan-candidates button{border:1px solid #d7ddd4;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;text-align:center}
-.shop-scan-entry{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:16px 20px;border-radius:16px;background:#253f31;color:#fff}
-.shop-scan-entry strong{display:block;font-size:17px}
-.shop-scan-entry small{opacity:.85;font-size:13px}
+.shop-camera{width:19px;height:19px;flex:none}
+.shop-hero-scan a{display:block}
+.shop-hero-scan svg{width:46px;height:46px;color:#3e7a57;margin-bottom:10px}
+.shop-hero-scan strong{display:block;font-size:19px;line-height:1.3}
+.shop-hero-scan a:hover strong{text-decoration:underline}
+@media(max-width:640px){.shop-hero-scan svg,.shop-hero-scan strong{display:none}}

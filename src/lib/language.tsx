@@ -126,10 +126,8 @@ const T: Record<string, Record<Lang, string>> = {
   'nav.products':   { en: 'Products', zh: '产品',   bm: 'Produk'   },
   'nav.cats':       { en: 'Cats',     zh: '猫咪',   bm: 'Kucing'   },
   'nav.me':         { en: 'Me',       zh: '我',     bm: 'Saya'     },
-  // 和 community.html 的 create_cta 取同一组译文，两边底栏文字必须一致
-  // bm 用 Cipta（创建），不能用 Kongsi —— 那是 nav.home 的译文，
-  // 两个都叫 Kongsi 的话底栏会出现两个一样的词
-  'nav.create':     { en: 'Create',   zh: '发布',   bm: 'Cipta'    },
+  // 和 community.html 的 nav_scan 取同一组译文，两边底栏文字必须一致
+  'nav.scan':       { en: 'Scan',     zh: '拍照',   bm: 'Imbas'    },
   // Category tabs
   'cat.all':          { en: 'All',          zh: '全部', bm: 'Semua'           },
   'cat.wet':          { en: 'Wet Food',     zh: '湿粮', bm: 'Makanan Basah'   },
