@@ -21,7 +21,7 @@ interface ReadResult extends Partial<Record<NumberKey, number | null>> {
 interface Report {
   not_applicable?: boolean; grade: string; final_score: number; dimension_scores: Record<string, number>;
   dm_protein: number; dm_fat: number; not_declared: string[];
-  flagged: { name_en: string; name_zh: string | null; name_bm: string | null }[];
+  flagged: { name_en: string; name_zh: string | null; name_bm: string | null; reason_en?: string | null; reason_zh?: string | null; reason_bm?: string | null }[];
 }
 const EMPTY: Form = { brand: '', product_name: '', category: '', food_purpose: '', weight_g: '', ingredients: '', protein: '', fat: '', moisture: '', ash: '', fiber: '', calcium: '', phosphorus: '', is_prescription: false };
 
@@ -333,7 +333,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
         <ul>
           {undeclared.length > 0 && <li>{w('Not shown on the label: ', '标签没有写：', 'Tiada pada label: ')}{list(undeclared)}</li>}
           {doubtful.length > 0 && <li>{w('On the label but not clear in the photo: ', '标签上有，但照片里看不清：', 'Ada pada label tetapi tidak jelas dalam gambar: ')}{list(doubtful)}</li>}
-          {report.flagged.length > 0 && <li>{w('Ingredients to note: ', '需要留意的成分：', 'Bahan untuk diberi perhatian: ')}{report.flagged.map(f => words(lang, f.name_en, f.name_zh || f.name_en, f.name_bm || f.name_en)).join(w(', ', '、', ', '))}</li>}
+          {report.flagged.map(f => { const note = words(lang, f.reason_en ?? '', f.reason_zh ?? '', f.reason_bm ?? ''); return <li key={f.name_en}><b>{words(lang, f.name_en, f.name_zh || f.name_en, f.name_bm || f.name_en)}</b>{note && w(`: ${note}`, `：${note}`, `: ${note}`)}</li>; })}
         </ul>
       </div>}
 
