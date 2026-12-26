@@ -118,6 +118,13 @@ const run = async () => {
   const published = lib.filter((p) => p.score_status === 'current').length;
   console.log(`\n  product-library now has ${published} / ${lib.length} publishable scores`);
 
+  // 目录里有、后端没有的产品，详情页会是 404。说明后端的新增步骤还没跑成功。
+  if (missing && !process.argv.includes('--force')) {
+    console.error(`\n❌ 有 ${missing} 款产品后端还没有，现在推送会出现打不开的页面。没有写入任何东西。`);
+    console.error('   先在 meowlah-prod 跑 publish_official_scores.py --publish-new，看到「失败 0」后再重跑本脚本。');
+    process.exit(1);
+  }
+
   // 后端刚升版、还没重新评分时，所有评分都是 stale。这时同步会把网站上的评分全部清空。
   if (lostPublished.length > 10 && lostPublished.length > published && !process.argv.includes('--force')) {
     console.error(`\n❌ 有 ${lostPublished.length} 款会失去评分，多半是后端还没重新评分。没有写入任何东西。`);
