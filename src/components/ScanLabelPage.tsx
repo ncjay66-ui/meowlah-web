@@ -14,7 +14,7 @@ const LIMITS = { protein: 95, fat: 70, moisture: 99, ash: 20, fiber: 15, calcium
 type NumberKey = typeof NUMBERS[number];
 type Form = Record<NumberKey | 'brand' | 'product_name' | 'category' | 'food_purpose' | 'weight_g' | 'ingredients', string> & { is_prescription: boolean };
 interface ReadResult extends Partial<Record<NumberKey, number | null>> {
-  readable: boolean; animal: string; brand: string; product_name: string; category: string | null;
+  readable: boolean; impossible?: boolean; unit?: string; animal: string; brand: string; product_name: string; category: string | null;
   food_purpose: string | null; is_prescription: boolean; weight_g: number | null; ingredients: string;
 }
 interface Report {
@@ -73,6 +73,8 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
   const [noCamera, setNoCamera] = useState(false);
   const [preview, setPreview] = useState('');
   const [unclear, setUnclear] = useState(false);
+  const [impossible, setImpossible] = useState(false);
+  const [converted, setConverted] = useState(false);
   const [fromPhoto, setFromPhoto] = useState(false);
   const [form, setForm] = useState<Form>(EMPTY);
   const [notice, setNotice] = useState('');
@@ -158,7 +160,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
         stay(); return;
       }
       setForm(filled); setFromPhoto(true);
-      setUnclear(!d.readable);
+      setUnclear(!d.readable); setImpossible(!!d.impossible); setConverted(['per_serving', 'g_per_kg'].includes(d.unit ?? ''));
       // 还缺配料或主要数字：说明缺什么，请客人再拍那一面，不丢整张表格给客人
       if (REQUIRED.slice(2).some(k => !filled[k].trim())) { go('more'); return; }
       if (!filled.category || !filled.food_purpose) { go('ask'); return; }
@@ -221,7 +223,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
     window.addEventListener('meowlah:scan', listen);
     return () => window.removeEventListener('meowlah:scan', listen);
   }, []);
-  const manual = () => { setNotice(''); setUnclear(false); if (step === 'photo') setFromPhoto(false); go('check'); };
+  const manual = () => { setNotice(''); setUnclear(false); setImpossible(false); if (step === 'photo') setFromPhoto(false); go('check'); };
   const names: Record<NumberKey, string> = {
     protein: w('Protein', '蛋白质', 'Protein'), fat: w('Fat', '脂肪', 'Lemak'), moisture: w('Moisture', '水分', 'Kelembapan'),
     ash: w('Ash', '灰分', 'Abu'), fiber: w('Fibre', '纤维', 'Serat'), calcium: w('Calcium', '钙', 'Kalsium'), phosphorus: w('Phosphorus', '磷', 'Fosforus'),
@@ -234,7 +236,8 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
   const noIngredients = !form.ingredients.trim();
   const missingNumbers = (['protein', 'fat', 'moisture'] as const).filter(k => !form[k].trim());
   const missingHint = noIngredients && missingNumbers.length ? w('Move close to the ingredients and analysis table', '靠近配料表和营养表，拍满画面', 'Dekatkan pada senarai bahan dan jadual analisis')
-    : noIngredients ? w('Now the ingredient list', '现在拍配料表', 'Sekarang senarai bahan') : w('Now the analysis table (protein, fat, moisture)', '现在拍营养表（蛋白质、脂肪、水分）', 'Sekarang jadual analisis (protein, lemak, kelembapan)');
+    : noIngredients ? w('Now the ingredient list', '现在拍配料表', 'Sekarang senarai bahan')
+    : missingNumbers.length === 1 && missingNumbers[0] === 'moisture' ? w('Now the side that shows moisture', '现在拍写有水分（Moisture）的那一面', 'Sekarang sisi yang menunjukkan kelembapan (Moisture)') : w('Now the analysis table (protein, fat, moisture)', '现在拍营养表（蛋白质、脂肪、水分）', 'Sekarang jadual analisis (protein, lemak, kelembapan)');
   const set = (k: keyof Form, v: string | boolean) => setForm(f => ({ ...f, [k]: v }));
   const published = match && hasPublishedScore(match) ? match : null;
   const compareScore = published?.final_score ?? report?.final_score ?? null;
@@ -281,6 +284,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
     </section>}
 
     {step === 'more' && <section className="scan-block"><h2>{w('One more photo needed', '还差一张照片', 'Perlu satu gambar lagi')}</h2>
+      {impossible && <div className="scan-warn" role="status"><strong>{w('The numbers on this label do not add up.', '这张标签的数字不合理。', 'Nombor pada label ini tidak munasabah.')}</strong><p>{w('Protein, fat, carbohydrate and the rest come to more than 100% of the food, so we cannot score it. Photograph the analysis table on the actual pack.', '蛋白质、脂肪、碳水等加起来超过了食品本身的 100%，所以不能评分。请拍实物包装上的营养表。', 'Jumlah protein, lemak, karbohidrat dan lain-lain melebihi 100% makanan, jadi kami tidak dapat memberi skor. Ambil gambar jadual analisis pada pek sebenar.')}</p></div>}
       <ul className="scan-found">
         <li className={noIngredients ? '' : 'scan-ok'}>{noIngredients ? w('Ingredient list: not found yet', '配料表：还没读到', 'Senarai bahan: belum ditemui') : w('Ingredient list: read', '配料表：已读到', 'Senarai bahan: telah dibaca')}</li>
         {(['protein', 'fat', 'moisture'] as const).map(k => <li key={k} className={form[k].trim() ? 'scan-ok' : ''}>{names[k]}{form[k].trim() ? `: ${form[k]}%` : w(': not found yet', '：还没读到', ': belum ditemui')}</li>)}
@@ -330,6 +334,7 @@ export default function ScanLabelPage({ lang }: { lang: Lang }) {
       {fromPhoto && unclear && <div className="scan-warn"><strong>{w('Some text was hard to read.', '有些字看不太清楚。', 'Sesetengah teks sukar dibaca.')}</strong><p>{w('Compare the numbers below with the pack, or take a clearer photo.', '请拿下面的数字和包装对一下，或再拍清楚一点。', 'Bandingkan nombor di bawah dengan pek, atau ambil gambar yang lebih jelas.')}</p></div>}
       <div className="scan-block"><h2>{w('On the label', '标签上写的', 'Pada label')}</h2>
         <ul className="scan-values">{NUMBERS.filter(k => label[k] != null).map(k => <li key={k}><span>{names[k]}</span><b>{label[k]}%</b></li>)}</ul>
+        {fromPhoto && converted && <p className="scan-tip">{w('This label lists grams, not percentages. We converted them.', '这张标签写的是克数，已换算成百分比。', 'Label ini menggunakan gram, bukan peratus. Kami telah menukarkannya.')}</p>}
         <details><summary>{w('Ingredients', '配料表', 'Bahan')}</summary><p>{label.ingredients}</p></details>
         <div className="scan-links"><button onClick={() => { setNotice(''); go('check'); }}>{w('Something wrong? Correct it', '有错？点这里修改', 'Ada kesilapan? Betulkan')}</button>
           {fromPhoto && !photos.front && allowed && (noCamera ? <label className="scan-file">{w('Add front photo', '加拍正面找同款', 'Tambah gambar depan')}<input type="file" accept="image/*" capture="environment" onChange={e => { void pick('front', e.target.files?.[0]); e.target.value = ''; }} /></label>
