@@ -117,6 +117,13 @@ const run = async () => {
   const published = lib.filter((p) => p.score_status === 'current').length;
   console.log(`\n  product-library now has ${published} / ${lib.length} publishable scores`);
 
+  // 后端刚升版、还没重新评分时，所有评分都是 stale。这时同步会把网站上的评分全部清空。
+  if (lostPublished.length > 10 && lostPublished.length > published && !process.argv.includes('--force')) {
+    console.error(`\n❌ 有 ${lostPublished.length} 款会失去评分，多半是后端还没重新评分。没有写入任何东西。`);
+    console.error('   先在 meowlah-prod 跑 publish_official_scores.py --publish，再重跑本脚本。');
+    process.exit(1);
+  }
+
   console.log('\n[3/3] Writing…');
   if (DRY) {
     console.log('  dry run — nothing written.');
